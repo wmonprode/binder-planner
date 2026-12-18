@@ -1,8 +1,17 @@
 {
- "version": 25,
+ "version": 26,
  "date": "2026-12-18",
- "title": "Safer saving and sync",
+ "title": "Profile files load again",
  "notes": [
+  {
+   "v": 26,
+   "d": "2026-12-18",
+   "t": "Profile files load again",
+   "n": [
+    "Fixed: loading a profile file with price history stopped with \"Couldn't read that profile\". Your files were fine; version 25 had a mistake in it.",
+    "A damaged price history entry is now skipped instead of stopping your binders from loading."
+   ]
+  },
   {
    "v": 25,
    "d": "2026-12-18",
