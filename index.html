@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://wmonprode.github.io/binder-planner/ https://apis.google.com 'sha256-Wbbd6ml9fOoR63FSvQuTyrgkQAC0gnlOpLNkXGJWtPI=' 'sha256-H/ZvxAcp3KdfNuIlGP9UbaQIr6aj7LbmQqhlZ742ECU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; frame-src https://binder-planner-c9afe.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#d4102e">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -743,6 +744,12 @@ html.wopen{overflow:hidden}
   <div class="dfoot"><button class="pri" id="sSave" value="ok">Save</button><button value="cancel">Close</button></div>
 </form></dialog>
 
+<dialog id="dlgLoad" aria-label="Load a profile"><form method="dialog">
+  <h2>Load this profile?</h2>
+  <div id="loadMsg" style="display:grid;gap:10px"></div>
+  <div class="dfoot"><button class="pri" value="add">Add to my binders</button><button value="replace" class="danger">Replace everything</button><button value="cancel">Cancel</button></div>
+</form></dialog>
+
 <dialog id="dlgCharts" class="charts" aria-label="Price charts"><form method="dialog">
   <h2 id="chTitle">Price charts</h2>
   <label class="chk"><input type="checkbox" id="chProg" checked> Follow my progress: cards count from the day they were added to the binder or marked owned</label>
@@ -788,8 +795,38 @@ const GENS=[[1,151],[152,251],[252,386],[387,493],[494,649],[650,721],[722,809],
 const SPEC={'nidoran-f':'Nidoran♀','nidoran-m':'Nidoran♂','mr-mime':'Mr. Mime','mime-jr':'Mime Jr.','mr-rime':'Mr. Rime',farfetchd:"Farfetch'd",sirfetchd:"Sirfetch'd",'type-null':'Type: Null','ho-oh':'Ho-Oh','porygon-z':'Porygon-Z','jangmo-o':'Jangmo-o','hakamo-o':'Hakamo-o','kommo-o':'Kommo-o',flabebe:'Flabébé','wo-chien':'Wo-Chien','chien-pao':'Chien-Pao','ting-lu':'Ting-Lu','chi-yu':'Chi-Yu'};
 
 /* ---------- storage ---------- */
-let S={ownedAt:{},pday:{},chProg:true,ins:false,split:true,img:'tdx',pref:'rev',fam:false,binders:[],cur:null,key:'',status:{},cats:[],mode:'binders',plan:{sets:[],series:[],gens:[],types:['Pokémon','Trainer','Energy'],q:'',sort:'set',show:'all',exp:false,cat:null,rg:{en:true,ja:false,zh:false},rsets:[],rser:[],xr:[],xtags:false},view:innerWidth<760?'single':'spread',filter:'all',grey:true,tab:'cards'};
-try{const j=JSON.parse(localStorage.getItem(LS));if(j&&Array.isArray(j.binders))S=Object.assign(S,j)}catch(e){}
+const newState=()=>({ownedAt:{},pday:{},chProg:true,ins:false,split:true,img:'tdx',pref:'rev',fam:false,binders:[],cur:null,key:'',status:{},cats:[],mode:'binders',plan:{sets:[],series:[],gens:[],types:['Pokémon','Trainer','Energy'],q:'',sort:'set',show:'all',exp:false,cat:null,rg:{en:true,ja:false,zh:false},rsets:[],rser:[],xr:[],xtags:false},view:innerWidth<760?'single':'spread',filter:'all',grey:true,tab:'cards'});let S=newState();
+/* ---------- v25: one check for every binder that comes in (saved copy, file, snapshot, sync and, later, shared).
+   A well-formed binder passes through unchanged, so nothing is re-synced because of it. ---------- */
+const MAXSHEETS=5000,MAXSLOTS=160000;
+const plainText=(v,n)=>String(v).replace(/[<>"`]/g,'').slice(0,n);
+const intIn=(v,a,z,d)=>{const n=typeof v==='number'?v:typeof v==='string'&&/^\d+$/.test(v)?+v:NaN;return Number.isInteger(n)&&n>=a&&n<=z?n:d};
+function cleanSlot(s){if(!s||typeof s!=='object'||Array.isArray(s))return null;const o={};
+ for(const k of Object.keys(s)){const v=s[k];if(k==='__proto__')continue;
+  if(k==='c'||k==='v'||k==='x'){if(v===null)o[k]=null;else if(typeof v==='string'||typeof v==='number')o[k]=plainText(v,200)}
+  else if(k==='d'){const n=intIn(v,1,9999,0);if(n)o.d=n}
+  else if(k==='s'){o.s=Array.isArray(v)?v.filter(x=>typeof x==='string').map(x=>plainText(x,4)).slice(0,12):[]}
+  else if(k==='at'){if(Number.isFinite(v))o.at=v}
+  else if(typeof v==='string')o[k]=v.slice(0,20000);else if(typeof v==='number'||typeof v==='boolean'||v===null)o[k]=v}
+ return o}
+function cleanBinder(b){if(!b||typeof b!=='object'||!Array.isArray(b.slots)||(typeof b.id!=='string'&&typeof b.id!=='number'))return null;const o={};
+ for(const k of Object.keys(b)){const v=b[k];if(k==='__proto__')continue;
+  if(k==='id')o.id=plainText(v,120).replace(/[\/]/g,'-')||'b'+Math.random().toString(36).slice(2,9);else if(k==='name')o.name=String(v??'Binder').slice(0,200);
+  else if(k==='rows'||k==='cols')o[k]=intIn(v,1,4,3);else if(k==='sheets')o.sheets=intIn(v,1,MAXSHEETS,1);
+  else if(k==='slots')o.slots=v.slice(0,MAXSLOTS).map(cleanSlot);else if(k==='ds')o.ds=!!v;else if(k==='at')o.at=intIn(v,0,1e6,0);
+  else if(k==='mode')o.mode=['custom','master','dex','cat'].includes(v)?v:'custom';else if(k==='tpl')o.tpl=typeof v==='string'&&/^vx\w{0,12}$/.test(v)?v:'';
+  else if(k==='meta')o.meta=v&&typeof v==='object'&&!Array.isArray(v)?v:{};else if(typeof v==='string')o[k]=v.slice(0,20000);else if(typeof v==='number'||typeof v==='boolean'||v===null)o[k]=v}
+ o.name??='Binder';o.rows??=3;o.cols??=3;o.sheets??=1;o.mode??='custom';return o}
+const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},arr=v=>Array.isArray(v)?v:[];
+function cleanMarks(m){const o={};for(const [k,v] of Object.entries(obj(m)))if(v==='h'||v==='w')o[plainText(k,320)]=v;return o}
+const cleanTimes=m=>{const o={};for(const [k,v] of Object.entries(obj(m)))if(Number.isFinite(v))o[plainText(k,320)]=v;return o};
+const PLLIST=['sets','series','gens','types','tags','rsets','rser','xr'];
+function cleanCats(l){return arr(l).filter(c=>c&&typeof c==='object'&&c.id).map(c=>{const o={...c,id:plainText(c.id,60),name:String(c.name??'Category').slice(0,120)};for(const k of PLLIST)if(k in o||k==='sets'||k==='series'||k==='gens'||k==='types')o[k]=arr(o[k]);return o})}
+function cleanPresets(l){return arr(l).filter(p=>p&&typeof p==='object'&&p.id&&p.o&&typeof p.o==='object').map(p=>({...p,id:plainText(p.id,60),name:String(p.name??'Preset').slice(0,120),o:{...p.o,on:obj(p.o.on),noR:arr(p.o.noR),grp:obj(p.o.grp)}}))}
+function cleanState(j){j=obj(j);const o={...j};o.binders=arr(j.binders).map(cleanBinder).filter(Boolean);o.status=cleanMarks(j.status);if(j.ownedAt)o.ownedAt=cleanTimes(j.ownedAt);o.cats=cleanCats(j.cats);if(j.mpre)o.mpre=cleanPresets(j.mpre);
+ for(const k of['rimg','xov'])if(j[k])o[k]=obj(j[k]);const p=newState().plan;if(j.plan){o.plan={...p,...obj(j.plan)};for(const k of PLLIST)if(k in o.plan)o.plan[k]=arr(o.plan[k])}return o}
+try{const j=JSON.parse(localStorage.getItem(LS));if(j&&Array.isArray(j.binders))S=Object.assign(S,cleanState(j))}catch(e){}
+const HADLS=(()=>{try{return!!localStorage.getItem(LS)}catch(e){return false}})(),LOADED_T=S._t||0; // when the copy we just loaded was saved
 S.status??={};S.cats??=[];if(S.plan){S.plan.rsets??=[];S.plan.rser??=[];S.plan.xr??=[]}S.xov??={};S.rimg??={};S.rcol??={};
 const vkey=s=>s.v==='error'?'error:'+s.x:s.v==='custom'?'custom:'+(s.vl||''):s.v,skey=(c,v)=>c+'|'+v;
 const isOwn=s=>s?.c?S.status[skey(s.c,vkey(s))]==='h':!!s?.o;
@@ -797,18 +834,27 @@ function setOwn(s,val){if(s.c){const k=skey(s.c,vkey(s));if(val)S.status[k]='h';
 for(const b of S.binders)for(const s of b.slots||[])if(s?.c&&s.o){S.status[skey(s.c,vkey(s))]='h';delete s.o}
 const MS=new Set();let MSMODE=false,MSANCHOR=null,DRAG=null,flipT=null;
 function syncOwnedAt(){S.ownedAt??={};const now=Date.now();for(const k in S.status)if(S.status[k]==='h'&&!S.ownedAt[k])S.ownedAt[k]=now;for(const k in S.ownedAt)if(S.status[k]!=='h')delete S.ownedAt[k]}
-let saveT,dirty=false;function save(){dirty=true;clearTimeout(saveT);saveT=setTimeout(()=>{syncOwnedAt();const json=JSON.stringify(S);let ok=true;try{localStorage.setItem(LS,json)}catch(e){ok=false}
-  DB.set('state',{t:Date.now(),json});if(!ok)toast('This browser\'s quick storage is full; your data was saved to its database instead. Save a profile file to be safe.');
-  dirty=false;S._changed=Date.now();schedFileSave();dailySnap(json);renderSaveBar();if(typeof syncKick==='function')syncKick()},150)}
-addEventListener('beforeunload',e=>{if(dirty){clearTimeout(saveT);syncOwnedAt();try{localStorage.setItem(LS,JSON.stringify(S))}catch(x){}}});
-const DB={p:null,open(){return this.p??=new Promise(r=>{try{const q=indexedDB.open('binderPlannerCache',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})},
- async get(k){const d=await this.open();if(!d)return;return new Promise(r=>{try{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}})},
- async set(k,v){const d=await this.open();if(!d)return;try{d.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch(e){}},
- async clear(){const d=await this.open();if(d)try{d.transaction('kv','readwrite').objectStore('kv').clear()}catch(e){}},
- async entries(prefix){const d=await this.open();if(!d)return[];return new Promise(r=>{const out=[];try{const q=d.transaction('kv').objectStore('kv').openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return r(out);if(String(c.key).startsWith(prefix))out.push([c.key,c.value]);c.continue()};q.onerror=()=>r(out)}catch(e){r(out)}})},
- async del(k){const d=await this.open();if(d)try{d.transaction('kv','readwrite').objectStore('kv').delete(k)}catch(e){}},
- // Clears cached card data only: keeps price history, snapshots, the saved state and the auto-save file link
- async clearCache(){const d=await this.open();if(!d)return;const keep=k=>/^(ph:|snap:|state$|fsHandle$)/.test(k);await new Promise(r=>{try{const t=d.transaction('kv','readwrite');const q=t.objectStore('kv').openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return;if(!keep(String(c.key)))c.delete();c.continue()};t.oncomplete=r;t.onerror=r}catch(e){r()}})}};
+let saveT,dirty=false;function save(){dirty=true;clearTimeout(saveT);saveT=setTimeout(saveNow,150)}
+// Writes both copies. _t says which copy is newer if one of them couldn't be written.
+function persist(){S._t=Math.max(Date.now(),(S._t||0)+1);syncOwnedAt();const json=JSON.stringify(S);let ok=true;try{localStorage.setItem(LS,json)}catch(e){ok=false}return{json,ok,p:DB.set('state',{t:S._t,json})}}
+function saveNow(){clearTimeout(saveT);const {json,ok}=persist();
+  if(!ok)toast('This browser\'s quick storage is full; your data was saved to its database instead. Save a profile file to be safe.');
+  dirty=false;schedFileSave();dailySnap(json);renderSaveBar();if(typeof syncKick==='function')syncKick()}
+const leaving=()=>{if(dirty)saveNow();if(typeof linked==='function'&&linked()&&typeof pushAll==='function'){clearTimeout(PUSHT);pushAll()}};
+// iPhones often skip beforeunload, so also save when the app is hidden or closed
+addEventListener('beforeunload',()=>{if(dirty)saveNow()});addEventListener('pagehide',leaving);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')leaving()});
+const DB={p:null,open(){return this.p??=new Promise(r=>{try{const q=indexedDB.open('binderPlannerCache',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>{const d=q.result;d.onclose=()=>{this.p=null};d.onversionchange=()=>{d.close();this.p=null};r(d)};q.onerror=()=>{this.p=null;r(null)}}catch(e){this.p=null;r(null)}})},
+ // iPhones can drop the database connection while the app is in the background: open it again when that happens
+ async ready(){const d=await this.open();if(!d)return null;try{d.transaction('kv');return d}catch(e){this.p=null;return this.open()}},
+ async get(k){const d=await this.ready();if(!d)return;return new Promise(r=>{try{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}})},
+ async set(k,v){const d=await this.ready();if(!d)return false;return new Promise(r=>{try{const t=d.transaction('kv','readwrite');t.oncomplete=()=>r(true);t.onerror=t.onabort=()=>r(false);t.objectStore('kv').put(v,k)}catch(e){r(false)}})},
+ async entries(prefix){const d=await this.ready();if(!d)return[];return new Promise(r=>{const out=[];try{const q=d.transaction('kv').objectStore('kv').openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return r(out);if(String(c.key).startsWith(prefix))out.push([c.key,c.value]);c.continue()};q.onerror=()=>r(out)}catch(e){r(out)}})},
+ async del(k){const d=await this.ready();if(d)try{d.transaction('kv','readwrite').objectStore('kv').delete(k)}catch(e){}},
+ // Clears cached card data only: keeps price history, snapshots, the saved state, sync's copies and the auto-save file link
+ clearCache(){return this.prune(k=>/^(ph:|snap:|sync:|state$|fsHandle$)/.test(k))},
+ // Clears everything personal, for a shared computer: keeps only public card data
+ clearPersonal(){return this.prune(k=>!/^(ph:|snap:|sync:|graded:|state$|fsHandle$)/.test(k))},
+ async prune(keep){const d=await this.ready();if(!d)return;await new Promise(r=>{try{const t=d.transaction('kv','readwrite');const q=t.objectStore('kv').openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return;if(!keep(String(c.key)))c.delete();c.continue()};t.oncomplete=r;t.onerror=r}catch(e){r()}})}};
 async function cached(k,ttl,fn){const c=await DB.get(k);if(c&&Date.now()-c.t<ttl)return c.v;try{const v=await fn();DB.set(k,{t:Date.now(),v});return v}catch(e){if(c)return c.v;throw e}}
 
 /* ---------- network ---------- */
@@ -964,6 +1010,7 @@ const toTop=el=>{try{if(el.matches(':popover-open'))el.hidePopover();el.showPopo
 const offTop=el=>{try{if(el.matches(':popover-open'))el.hidePopover()}catch(e){}};
 let toastT,toastH;function toast(m,act){const t=$('#toast');t.innerHTML='';const sp=document.createElement('span');sp.textContent=m;t.append(sp);if(act){const b=document.createElement('button');b.type='button';b.textContent=act.label;b.className='tact';b.onclick=()=>{act.fn();t.classList.remove('on')};t.append(b)}t.classList.toggle('act',!!act);clearTimeout(toastH);toTop(t);t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>{t.classList.remove('on');toastH=setTimeout(()=>offTop(t),250)},act?7000:3200)}
 function busy(on,t='',s='',p=null){const el=$('#busy');if(on){if(!el.classList.contains('on')){el.classList.add('on');toTop(el)}}else{el.classList.remove('on');offTop(el)}$('#busyT').textContent=t;$('#busyS').textContent=s;$('#busyB').style.width=p==null?'0':Math.round(p*100)+'%'}
+const webUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
 const money=v=>v==null?'':'$'+(v<100?v.toFixed(2):Math.round(v).toLocaleString());
 function priceOf(slot){const c=slot?.c&&CARDS.get(slot.c);if(!c)return null;if(c.pr[slot.v]!=null)return c.pr[slot.v];return null}
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
@@ -979,11 +1026,11 @@ function renderStats(){const b=B();if(!b){$('#stats').innerHTML='';return}
  $('#stats').innerHTML=`<div class="stat main"><b>${own.toLocaleString()} <small>/ ${tot.toLocaleString()}</small></b><span>at target version (${Math.floor(pct*100)}%)${part?` · ${part} more in another version`:''}</span><div class="bar" aria-hidden="true"><i style="width:${pct*100}%"></i></div></div>
  <div class="stat"><b>${money(vOwn)||'$0'}</b><span>value of every version you own here</span></div>
  <div class="stat"><b>${money(vMiss)||'$0'}</b><span>to finish at target versions${noP?` · ${noP} without a price`:''}</span></div>
- <div class="stat"><b>${used.toLocaleString()} <small>/ ${cap(b).toLocaleString()}</small></b><span>pockets · ${TPL[b.tpl]?esc(TPL[b.tpl].name)+(b.sheets>TPL[b.tpl].sheets?` · <span class="need">needs ${Math.ceil(b.sheets/TPL[b.tpl].sheets)} binders</span>`:'')+' · ':''}${b.rows}×${b.cols}, ${b.sheets} ${TPL[b.tpl]?'pages':'sheets'}${b.ds?' double-sided':''}</span></div><span class="sp"></span><div class="statbtns"><button type="button" class="statbtn" data-ownall="1" title="Mark many cards owned or not owned at once"><svg class="ic" aria-hidden="true"><use href="#i-sel"/></svg>Mark owned / not owned</button><button type="button" class="statbtn" data-charts="1"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Price charts</button></div>`}
+ <div class="stat"><b>${used.toLocaleString()} <small>/ ${cap(b).toLocaleString()}</small></b><span>pockets · ${TPL[b.tpl]?esc(TPL[b.tpl].name)+(b.sheets>TPL[b.tpl].sheets?` · <span class="need">needs ${Math.ceil(b.sheets/TPL[b.tpl].sheets)} binders</span>`:'')+' · ':''}${+b.rows}×${+b.cols}, ${+b.sheets} ${TPL[b.tpl]?'pages':'sheets'}${b.ds?' double-sided':''}</span></div><span class="sp"></span><div class="statbtns"><button type="button" class="statbtn" data-ownall="1" title="Mark many cards owned or not owned at once"><svg class="ic" aria-hidden="true"><use href="#i-sel"/></svg>Mark owned / not owned</button><button type="button" class="statbtn" data-charts="1"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Price charts</button></div>`}
 function pocket(i,s,b){if(!filled(s))return`<div class="pk empty${S.sel===i?' sel':''}${MS.has(i)?' msel':''}" data-i="${i}" tabindex="0" aria-label="Empty pocket ${i+1}"${MS.has(i)?' draggable="true"':''} title="Pocket ${i+1}${MS.has(i)?' (selected gap)':''}"><span class="pn">${i+1}</span></div>`;
  const c=s.c&&CARDS.get(s.c);let inner='',title='';
  if(c){inner=imgTag(c,'class="art" loading="lazy" decoding="async" draggable="false"');title=`${c.name} · ${c.setName} ${c.num}`}
- else if(s.d&&!s.c){const nm=SPECIES?.[s.d]||'';inner=`<div class="dexph"><img loading="lazy" src="${sprite(s.d)}" alt=""><b>No.${String(s.d).padStart(4,'0')}</b><span>${esc(nm)}</span></div>`;title=`#${s.d} ${nm} — choose a card`}
+ else if(s.d&&!s.c){const nm=SPECIES?.[s.d]||'';inner=`<div class="dexph"><img loading="lazy" src="${esc(sprite(s.d))}" alt=""><b>No.${esc(String(s.d).padStart(4,'0'))}</b><span>${esc(nm)}</span></div>`;title=`#${s.d} ${nm} — choose a card`}
  else if(s.c)inner=FAILED.has(s.c)?`<div class="txt fail" title="${MISSING.has(s.c)?(isReg(s.c)?'This card is no longer in the regional data':'pokemontcg.io has no card with this ID'):'pokemontcg.io couldn\'t be reached; this card is tried again when you turn the page'}"><b>${esc(s.t||s.c)}</b><span>Couldn't load</span></div>`:`<div class="txt">Loading…</div>`;else{inner=`<div class="txt">${esc(s.t||'Custom card')}</div>`;title=s.t||''}
  const v=s.v&&!['normal','holo','auto'].includes(s.v)&&!String(s.v).startsWith('x.')?`<span class="vt${s.v==='error'?' err':''}">${esc(s.v==='custom'?(s.vl||'Custom'):String(s.v).startsWith('x.')?(XSHORT[s.v]||VAR[s.v]||s.v):VAR[s.v]||s.v)}</span>`:'';
  const p=priceOf(s);const n=(s.s||[]).length;
@@ -1034,24 +1081,24 @@ async function renderSlot(){const el=$('#pane-slot'),b=B(),i=S.sel;const n=++slo
  const acts=`<div class="acts"><button data-act="insert">Insert blank before</button><button data-act="remove">Remove &amp; shift up</button>${filled(s)?'<button data-act="clear">Empty this pocket</button>':''}<label class="small" style="display:flex;gap:6px;align-items:center">Move to # <input id="moveTo" type="number" min="1" max="${cap(b)}" style="width:80px"></label></div>`;
  const head=`<div class="crumb"><span class="mono">Pocket ${i+1}</span><span class="small mute">page ${page}, slot ${pos}</span></div>`;
  if(!filled(s)){el.innerHTML=head+'<h2>Empty pocket</h2><p class="mute">Pick a card in the Cards tab and it goes here. Error cards can be added from the Errors &amp; variants tab.</p>'+acts;return}
- if(s.d&&!s.c){const nm=SPECIES?.[s.d]||'';el.innerHTML=head+`<div class="dexno">No.${String(s.d).padStart(4,'0')}</div><h2>${esc(nm||'#'+s.d)}</h2><p class="mute">Choose which card fills this Pokédex slot:</p><div class="res" id="dexRes"><p class="mute">Loading cards…</p></div>${noteBox(s)}${acts}`;
+ if(s.d&&!s.c){const nm=SPECIES?.[s.d]||'';el.innerHTML=head+`<div class="dexno">No.${esc(String(s.d).padStart(4,'0'))}</div><h2>${esc(nm||'#'+s.d)}</h2><p class="mute">Choose which card fills this Pokédex slot:</p><div class="res" id="dexRes"><p class="mute">Loading cards…</p></div>${noteBox(s)}${acts}`;
   try{const j=await ptcg(`cards?q=${encodeURIComponent('nationalPokedexNumbers:'+s.d)}&orderBy=-set.releaseDate&pageSize=120&select=${SEL}`);if(n!==slotN)return;const l=keep(j.data.map(compact));await ensureThumbs(l.map(c=>c.set));if(n!==slotN)return;$('#dexRes').innerHTML=l.length?l.map(resItem).join(''):'<p class="mute">No cards found.</p>'}catch(e){if(n===slotN)$('#dexRes').innerHTML=`<p class="mute">Couldn't load cards: ${esc(e.message)}</p>`}return}
  if(s.c){await ensureCards([s.c]);await ensureThumbs([CARDS.get(s.c)?.set])}if(n!==slotN)return;const c=s.c&&CARDS.get(s.c);
  if(!c){el.innerHTML=head+`<h2>${esc(s.t||'Custom card')}</h2>${s.x?errBlock(s):''}${ownBox(s)}${noteBox(s)}${acts}`;return}
  const opts=new Set([...c.pv,...curatedFor(c),s.v,'normal','holo','reverse','first']);const p=priceOf(s);const errs=ERRBY.get(c.id)||[];
- el.innerHTML=head+`<div class="screen">${imgTag(c,'class="big"',true)}</div>${c.dex.length?`<div class="dexno">No.${String(c.dex[0]).padStart(4,'0')}</div>`:''}<h2>${esc(c.name)}</h2>
+ el.innerHTML=head+`<div class="screen">${imgTag(c,'class="big"',true)}</div>${c.dex.length?`<div class="dexno">No.${esc(String(c.dex[0]).padStart(4,'0'))}</div>`:''}<h2>${esc(c.name)}</h2>
  <dl><dt>Set</dt><dd>${esc(c.setName)} · #${esc(c.num)}</dd><dt>Rarity</dt><dd>${esc(c.rarity||'—')}</dd>
- <dt>Target version</dt><dd><select id="varSel">${VORD.filter(v=>opts.has(v)).map(v=>`<option value="${v}"${v===s.v?' selected':''}>${esc(v==='custom'?(s.vl||'Custom…'):VAR[v])}</option>`).join('')}</select></dd>
+ <dt>Target version</dt><dd><select id="varSel">${VORD.filter(v=>opts.has(v)).map(v=>`<option value="${esc(v)}"${v===s.v?' selected':''}>${esc(v==='custom'?(s.vl||'Custom…'):VAR[v])}</option>`).join('')}</select></dd>
  ${s.v==='custom'?`<dt>Custom label</dt><dd><input id="vlab" value="${esc(s.vl||'')}" placeholder="e.g. Prerelease stamp"></dd>`:''}
  <dt>Market price</dt><dd>${p!=null?money(p)+(c.upd?` <span class="small mute">(${esc(c.upd)})</span>`:''):'<span class="mute">not listed for this version</span>'}</dd></dl>
  ${s.v==='error'||s.v==='custom'?ownBox(s):verTable(c,s)}${s.x?errBlock(s):''}
  ${c.reg?regBox(c):`<h3 class="sub">Confirmed by</h3><ul class="srcl" id="srcl">${srcList(s,c,null)}</ul>`}
  ${errs.length&&s.v!=='error'?`<h3 class="sub">Known errors for this card (Bulbapedia)</h3>${errs.map(e=>`<div class="er"><p>${esc(e.desc)}</p><div class="row"><button data-adderr="${esc(e.k)}">Add error version to binder</button></div></div>`).join('')}`:''}
  ${noteBox(s)}
- <p class="small">${c.url?`<a href="${esc(c.url)}">TCGplayer</a> · `:''}<a href="https://bulbapedia.bulbagarden.net/w/index.php?search=${encodeURIComponent(c.name+' '+c.setName+' '+c.num)}">Bulbapedia</a> · <a href="https://www.google.com/search?q=${encodeURIComponent('site:serebii.net/card '+c.name+' '+c.setName)}">Serebii</a></p>${acts}`;
+ <p class="small">${webUrl(c.url)?`<a href="${esc(c.url)}">TCGplayer</a> · `:''}<a href="https://bulbapedia.bulbagarden.net/w/index.php?search=${encodeURIComponent(c.name+' '+c.setName+' '+c.num)}">Bulbapedia</a> · <a href="https://www.google.com/search?q=${encodeURIComponent('site:serebii.net/card '+c.name+' '+c.setName)}">Serebii</a></p>${acts}`;
  if(!c.reg)tdxForCard(c).then(r=>{if(n!==slotN)return;const has=r.found&&r.card.vars.includes(s.v);if(has&&!(s.s||[]).includes('t')){s.s=[...(s.s||[]),'t'];save();renderStage()}$('#srcl').innerHTML=srcList(s,c,r)}).catch(()=>{if(n===slotN)$('#srcl').innerHTML=srcList(s,c,{found:false,reason:'net'})})}
 function verTable(c,s){const vs=[...new Set([...varsOf(c),s.v])].filter(v=>VAR[v]&&v!=='error'&&v!=='custom'&&v!=='auto');
- return`<h3 class="sub">Versions — mark what you want and own</h3><table class="vtab"><tbody>${vs.map(v=>{const st=S.status[skey(c.id,v)];return`<tr class="${v===s.v?'tg':''}"><td>${esc(VAR[v])}${patSpan(c,v)}</td><td>${c.pr[v]!=null?money(c.pr[v]):'<span class="mute">—</span>'}</td><td style="text-align:right;white-space:nowrap"><button type="button" class="${st==='w'?'w':''}" data-vst="${v}:w" aria-pressed="${st==='w'}">★ Want</button> <button type="button" class="${st==='h'?'h':''}" data-vst="${v}:h" aria-pressed="${st==='h'}">✓ Own</button>${v===s.v?'':` <button type="button" data-vtarget="${v}">Make target</button>`}</td></tr>`}).join('')}</tbody></table>`}
+ return`<h3 class="sub">Versions — mark what you want and own</h3><table class="vtab"><tbody>${vs.map(v=>{const st=S.status[skey(c.id,v)];return`<tr class="${v===s.v?'tg':''}"><td>${esc(VAR[v])}${patSpan(c,v)}</td><td>${c.pr[v]!=null?money(c.pr[v]):'<span class="mute">—</span>'}</td><td style="text-align:right;white-space:nowrap"><button type="button" class="${st==='w'?'w':''}" data-vst="${esc(v)}:w" aria-pressed="${st==='w'}">★ Want</button> <button type="button" class="${st==='h'?'h':''}" data-vst="${esc(v)}:h" aria-pressed="${st==='h'}">✓ Own</button>${v===s.v?'':` <button type="button" data-vtarget="${esc(v)}">Make target</button>`}</td></tr>`}).join('')}</tbody></table>`}
 const ownBox=s=>`<label class="chk" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="ownChk"${isOwn(s)?' checked':''}> I own this card</label>`;
 const noteBox=s=>`<h3 class="sub">Notes</h3><textarea id="noteTx" placeholder="Condition, grade, where you got it…">${esc(s.n||'')}</textarea>`;
 function errBlock(s){const e=errByKey(s.x);return`<div class="er"><b>Error version</b><p>${esc(e?e.desc:'Error entry from Bulbapedia (loading or no longer listed).')}</p><a class="small" href="https://bulbapedia.bulbagarden.net/wiki/Error_cards">Source: Bulbapedia</a></div>`}
@@ -1274,14 +1321,19 @@ async function doRebuild(){const b=rebuilding;const rows=+$('#bRows').value,cols
   (lost?`<p class="small warnbox">${lost} ${lost===1?'pocket holds':'pockets hold'} a Pokédex placeholder or a hand-written card. ${lost===1?'It':'They'} will be removed.</p>`:'')+
   `<p class="small mute" style="margin:0">Pockets are laid out again in the new order (${esc(mPages(neu.length))}). Notes on cards that stay are kept. You can undo right after.</p>`+list(add,'Added')+list(rem,'Removed');
  const d=$('#dlgPrev');d.returnValue='';d.showModal();d.onclose=()=>{d.onclose=null;if(d.returnValue!=='ok'){rebuilding=null;return}
+  
   const snap=JSON.parse(JSON.stringify({slots:b.slots,meta:b.meta,rows:b.rows,cols:b.cols,ds:b.ds,tpl:b.tpl,sheets:b.sheets,name:b.name}));
-  const notes=new Map();for(const s of old)if(s.n&&!notes.has(slotKey(s)))notes.set(slotKey(s),s.n);for(const s of nb.slots)if(s?.c&&notes.has(slotKey(s))){s.n=notes.get(slotKey(s));notes.delete(slotKey(s))}
+  if(!S.binders.includes(b)){rebuilding=null;toast('That binder was removed on another device, so it wasn\'t rebuilt');return}
+  // cards that stay keep their note and the day they were added (the price charts use it)
+  const was=new Map();for(const s of old){const k=slotKey(s);if(!was.has(k))was.set(k,[]);was.get(k).push(s)}for(const s of nb.slots)if(s?.c){const o=was.get(slotKey(s))?.shift();if(o){if(o.n)s.n=o.n;if(o.at)s.at=o.at}}
   Object.assign(b,{slots:nb.slots,meta:nb.meta,rows:nb.rows,cols:nb.cols,ds:nb.ds,tpl:nb.tpl,sheets:nb.sheets,name:nb.name});rebuilding=null;S.sel=null;save();render();
   toast(`Rebuilt ${b.name}: ${add.length} added, ${rem.length} removed`,{label:'Undo',fn:()=>{Object.assign(b,snap);save();render()}})}}
 $('#bRebuild').onclick=()=>{const b=editing;if(!b)return;$('#dlgBinder').close();openRebuild(b)};
 
 /* ---------- dialogs ---------- */
 let editing=null;
+// True when the open binder was removed meanwhile (on another device or in another tab)
+function goneBinder(b){if(S.binders.includes(b))return false;$('#dlgBinder').close();toast(`"${b.name}" was removed on another device`);render();return true}
 function fillSetSelect(sel,blank){const by={};for(const s of SETS)(by[s.series]??=[]).push(s);sel.innerHTML=(blank?'<option value="">All sets</option>':'')+Object.entries(by).map(([k,v])=>`<optgroup label="${esc(k)}">${v.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.releaseDate?.slice(0,4))})</option>`).join('')}</optgroup>`).join('')}
 // Vault X pages are double-sided sheets: 'sheets' = their page count, pockets = rows×cols per side
 const TPL={vx4:{name:'Vault X 4-Pocket Zip',rows:2,cols:2,sheets:20},vx9:{name:'Vault X 9-Pocket Zip',rows:3,cols:3,sheets:20},vx12:{name:'Vault X 12-Pocket Zip',rows:3,cols:4,sheets:20},vx12xl:{name:'Vault X 12-Pocket XL Zip',rows:3,cols:4,sheets:26},vx16xxl:{name:'Vault X 16-Pocket XXL Zip',rows:4,cols:4,sheets:34}};
@@ -1303,7 +1355,7 @@ $('#fBinder').addEventListener('submit',async ev=>{if(ev.submitter?.value!=='ok'
  if(rebuilding){await doRebuild();return}
  const rows=+$('#bRows').value,cols=+$('#bCols').value,ds=$('#bDs').checked,name=$('#bName').value.trim()||'Binder',sheets=Math.max(1,Math.min(300,+$('#bSheets').value||1));
  const tpl=$('#bTpl').value||'';
- if(editing){const b=editing;const items=b.slots;Object.assign(b,{name,rows,cols,ds,sheets,tpl});b.slots=items;normalize(b);d.close();save();render();return}
+ if(editing){const b=editing;if(goneBinder(b))return;const items=b.slots;Object.assign(b,{name,rows,cols,ds,sheets,tpl});b.slots=items;normalize(b);d.close();save();render();return}
  const mode=$('input[name=mode]:checked').value;const b={id:uid(),name,mode,rows,cols,ds,sheets,tpl,slots:[],at:0,created:Date.now()};
  if(mode==='master'&&!$('#bSet').value){toast('Pick a set first');return}
  d.close();
@@ -1330,7 +1382,7 @@ $('#xCopy').onclick=async()=>{const b=B();await allCards(b);const r=exportPicks(
  try{await navigator.clipboard.writeText(t);toast(`Copied ${r.length} card${r.length===1?'':'s'}`)}catch(e){toast('Your browser blocked the clipboard')}};
 function loadScript(src){return new Promise((res,rej)=>{if([...document.scripts].some(x=>x.src===src))return res();const el=document.createElement('script');el.src=src;el.onload=res;el.onerror=()=>rej(new Error('Couldn\'t load '+src));document.head.append(el)})}
 $('#xZip').onclick=async()=>{const b=B();await allCards(b);const idx=exportPicks(b).idx.filter(i=>b.slots[i].c);if(!idx.length){toast('No cards with pictures match these export settings');return}
- try{busy(true,'Preparing images','Loading the zip tool…',.02);await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');const zip=new JSZip();let done=0,fail=[];
+ try{busy(true,'Preparing images','Loading the zip tool…',.02);await loadScript(APP_BASE+'jszip.min.js');const zip=new JSZip();let done=0,fail=[];
   await pool(idx,6,async i=>{const s=b.slots[i],c=CARDS.get(s.c);const urls=[thumb(c,true),c.l,c.s].filter(Boolean);let blob=null;for(const u of urls){try{const r=await fetch(u);if(r.ok){blob=await r.blob();break}}catch(e){}}
    const P=per(b);const ext=blob&&/webp/.test(blob.type)?'webp':blob&&/jpe?g/.test(blob.type)?'jpg':'png';const nm=fname(`${String(i+1).padStart(4,'0')} p${Math.floor(i/P)+1}-${i%P+1} ${c.name} (${c.setName} ${c.num}) ${String(s.v).startsWith('x.')?xbadgeTxt(s.v):VAR[s.v]||''}`).slice(0,150)+'.'+ext;
    if(blob)zip.file(nm,blob);else fail.push(c.name);busy(true,'Preparing images',`Downloading ${++done} of ${idx.length}…`,done/idx.length*.9)});
@@ -1353,7 +1405,7 @@ $('#xPrint').onclick=async()=>{const b=B();await allCards(b);const art=$('#xArt'
  const sel=new Set(idx);const nm=s=>{const d=s.c&&CARDS.get(s.c);return d?.name||(s.d?`#${s.d} ${SPECIES?.[s.d]||''}`:s.t||'')};const ver=s=>s.v==='custom'?(s.vl||''):String(s.v).startsWith('x.')?xbadgeTxt(s.v):VAR[s.v]||'';let h='';
  if(lay==='pages'){for(let f=1;f<=faces(b);f++){if(pages&&!pages.has(f))continue;let c='',any=false;for(let i=(f-1)*P;i<f*P;i++){const s=b.slots[i];if(!filled(s)||!sel.has(i)){c+='<div class="pc"></div>';continue}any=true;const d=s.c&&CARDS.get(s.c);
    c+=`<div class="pc">${art&&d?`<img src="${esc(thumb(d)||d.s)}" data-fb="${esc(d.s)}" alt="">`:`<b>${esc(nm(s))}</b><br>${esc(d?d.setName+' '+d.num:'')}<br>${esc(ver(s))}`}<span class="o">${isOwn(s)?'✓ owned':'☐'}</span></div>`}
-  if(any||!pages)h+=`<section class="pf"><h4>${esc(b.name)} — page ${f}${which==='missing'?' (missing cards)':''}</h4><div class="pg" style="grid-template-columns:repeat(${b.cols},1fr);width:${Math.min(180,b.cols*45)}mm">${c}</div></section>`}}
+  if(any||!pages)h+=`<section class="pf"><h4>${esc(b.name)} — page ${f}${which==='missing'?' (missing cards)':''}</h4><div class="pg" style="grid-template-columns:repeat(${+b.cols},1fr);width:${Math.min(180,b.cols*45)}mm">${c}</div></section>`}}
  else if(lay==='cut'){for(let k=0;k<idx.length;k+=9){h+=`<section class="cutp"><h4>${esc(b.name)}${which==='missing'?' — missing cards':''} · sheet ${k/9+1} of ${Math.ceil(idx.length/9)}</h4><div class="cutg">${idx.slice(k,k+9).map(i=>{const s=b.slots[i],d=s.c&&CARDS.get(s.c);const pg=Math.floor(i/P)+1;
    return`<div class="cut">${art&&d?`<img src="${esc(thumb(d,true)||d.l||d.s)}" data-fb="${esc(d.l||d.s)}" alt="">`:`<div class="txt"><b>${esc(nm(s))}</b><span>${esc(d?d.setName+' #'+d.num:'')}</span><span>${esc(ver(s))}</span></div>`}<div class="cap">Page ${pg}, pocket ${i%P+1} · ${esc(nm(s))} · ${esc(ver(s))}</div></div>`}).join('')}</div></section>`}}
  else{h=`<h4 style="font:600 12pt Rubik,sans-serif">${esc(b.name)} — ${idx.length} cards${which==='missing'?' missing':which==='owned'?' owned':''}</h4><table class="plist"><thead><tr>${art?'<th></th>':''}<th>Page</th><th>Card</th><th>Set</th><th>Version</th><th>Price</th><th>Have</th></tr></thead><tbody>${idx.map(i=>{const s=b.slots[i],d=s.c&&CARDS.get(s.c),p=priceOf(s);return`<tr>${art?`<td>${d?`<img src="${esc(thumb(d)||d.s)}" data-fb="${esc(d.s)}" alt="">`:''}</td>`:''}<td>${Math.floor(i/P)+1}</td><td>${esc(nm(s))}</td><td>${esc(d?d.setName+' '+d.num:'')}</td><td>${esc(ver(s))}</td><td>${p!=null?esc(money(p)):''}</td><td>${isOwn(s)?'✓':'☐'}</td></tr>`}).join('')}</tbody></table>`}
@@ -1370,7 +1422,7 @@ function fromPkmnBindr(j){const b=j.binder||j;if(!b?.cards)return null;const mis
  for(let i=0;i<slots.length;i++)slots[i]??=null;
  return{binders:[{id:'pkb-'+(b.id||uid()),name:b.metadata?.name||'Imported binder',mode:'custom',rows:ra,cols:ca,ds:true,sheets:1,slots,at:0,created:Date.now(),meta:{from:'pkmnbindr'}}],status,ownedAt}}
 $('#sRestore').onclick=()=>$('#sFile').click();
-$('#sFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let j=JSON.parse(await f.text());if(!Array.isArray(j.binders))j=fromPkmnBindr(j)||j;const list=Array.isArray(j.binders)?j.binders:[];
+$('#sFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let j=JSON.parse(await f.text());if(!Array.isArray(j.binders))j=fromPkmnBindr(j)||j;j={...j,...cleanState(j)};const list=j.binders;
  if(j.ownedAt&&typeof j.ownedAt==='object'){S.ownedAt??={};for(const [k,t] of Object.entries(j.ownedAt))if(+t&&(!S.ownedAt[k]||t<S.ownedAt[k]))S.ownedAt[k]=+t}
  if(j.status&&typeof j.status==='object')for(const [k,v] of Object.entries(j.status))if(v==='h'||v==='w'&&S.status[k]!=='h')S.status[k]=v;
  if(Array.isArray(j.cats))for(const c of j.cats)if(c?.id&&!S.cats.some(x=>x.id===c.id))S.cats.push(c);let n=0;for(const b of list){if(!b||!Array.isArray(b.slots))continue;const ex=S.binders.findIndex(x=>x.id===b.id);if(ex>=0){if(confirm(`You already have "${S.binders[ex].name}". OK replaces it with the copy in this file. Cancel keeps your layout and only adds the file's dates and ★/✓ marks.`))S.binders[ex]=b;else{const old=S.binders[ex];const byC={};for(const x of b.slots)if(x?.c&&x.at)byC[x.c]??=x.at;for(const x of old.slots){if(!x?.c||!byC[x.c])continue;if(!x.at)x.at=byC[x.c];const ak=skey(x.c,'auto');let own=false;for(const v of VORD){const k=skey(x.c,v);if(S.status[k]==='h'){own=true;S.ownedAt[k]=Math.min(S.ownedAt[k]||Infinity,byC[x.c])}}if(own){delete S.status[ak];delete S.ownedAt[ak]}}}}else S.binders.push(b);n++}if(n){for(const b of list)if(b?.slots)normalize(b);S.cur=list[0].id;S.sel=null;if(S.mode!=='binders')setMode('binders');save();render()}toast(`Restored ${n} binder${n===1?'':'s'}`)}catch(x){toast('That file isn\'t a binder backup')}e.target.value=''};
@@ -1572,7 +1624,7 @@ function tile(it){const c=it.c,vs=it.v?[it.v]:baseVars(c);const xv=String(it.v||
  const inb=xv?(INBV.get(c.id+'|'+xv)||0):(INB.get(c.id)||0);
  return`<div class="pt${has?' has':want?' want':''}" data-tc="${esc(c.id)}" data-card="${esc(c.id)}" data-tv="${esc(it.v||'')}" draggable="true"><button class="ptimg" data-zc="${esc(c.id)}" data-tv="${esc(it.v||'')}" aria-label="Enlarge ${esc(c.name)} ${esc(c.setName)} ${esc(c.num)} (${has?'owned':want?'wanted':'not marked'})">${imgTag(c,'loading="lazy" decoding="async"')}${c.reg?`<span class="rgb ${c.reg}${isExcl(c)?' x':''}">${REGS[c.reg]}${isExcl(c)?' exclusive':''}</span>`:''}${xv?`<span class="xbadge" title="${esc(VAR[xv])}. Shown with the regular card's picture; no photo of this printing is available.">${esc(xbadgeTxt(xv))}</span>`:''}${has?'<span class="mk">✓</span>':want?'<span class="mk">★</span>':''}</button>
  <div class="ptn">${esc(c.name)}${c.jn&&c.jn!==c.name?`<span class="jn" lang="ja">${esc(c.jn)}</span>`:''}${xv?`<span class="small mute" style="display:block;font-weight:400">${esc(VAR[xv])}</span>`:''}${inb?`<span class="inb" title="Already in this binder">In binder${inb>1?' ×'+inb:''}</span><button type="button" class="inbx" data-unbind="${esc(c.id)}" data-uv="${esc(xv||'')}" aria-label="Remove ${esc(c.name)} from the binder" title="Remove from binder">✕</button>`:''}</div><div class="mute">${esc(c.reg?RSET.get(c.set)?.code||c.setName:c.setName)} · ${esc(c.num)}${p.length?' · '+money(Math.min(...p)):''}</div>
- <div class="chips">${vs.map(v=>{const s=S.status[skey(c.id,v)],pp=patternOf(c,v);return`<button class="vc${s?' '+s:''}" data-cyc="${esc(c.id)}" data-v="${v}" title="${esc(VAR[v])}${c.pr[v]!=null?' · '+money(c.pr[v]):''}">${s==='h'?'✓ ':s==='w'?'★ ':''}${esc(SHORT[v]||XSHORT[v]||VAR[v])}${pp?' ✦'+esc(patTxt(pp)):''}</button>`}).join('')}</div><button class="padd" data-add="${esc(c.id)}" data-v="${esc(it.v||'')}">+ Add to binder</button></div>`}
+ <div class="chips">${vs.map(v=>{const s=S.status[skey(c.id,v)],pp=patternOf(c,v);return`<button class="vc${s?' '+s:''}" data-cyc="${esc(c.id)}" data-v="${esc(v)}" title="${esc(VAR[v])}${c.pr[v]!=null?' · '+money(c.pr[v]):''}">${s==='h'?'✓ ':s==='w'?'★ ':''}${esc(SHORT[v]||XSHORT[v]||VAR[v])}${pp?' ✦'+esc(patTxt(pp)):''}</button>`}).join('')}</div><button class="padd" data-add="${esc(c.id)}" data-v="${esc(it.v||'')}">+ Add to binder</button></div>`}
 function renderGrid(){const g=$('#pgrid');const F=PS();calcINB();
  if(!(RG(F).en&&selIds().length)&&!rselIds().length){renderXNote([]);LAST=[];$('#psum').innerHTML='';g.innerHTML=`<div class="pempty"><b>Pick the sets you want to plan.</b><p class="mute" style="margin:4px 0 0">Tick a whole era (series) or single sets on the left, add a Pokémon generation if you like, then mark cards ★ want or ✓ own as you go. Save any combination as a category.</p><div class="row"><button data-qs="Base">Original (Base) era</button><button data-qs="Neo">Neo</button><button data-qs="Scarlet & Violet">Scarlet &amp; Violet</button><button data-qs="*">Every set ever</button></div><p class="small mute">"Every set ever" loads about 20,000 cards the first time, which can take a few minutes. Artwork still loads only as you scroll.</p></div>`;return}
  const items=itemsFor(F);LAST=items;
@@ -1777,7 +1829,7 @@ $('#fOwn').addEventListener('submit',async e=>{if(e.submitter?.value!=='ok')retu
 
 
 /* ---------- version, updates, What's new, Home Screen install ---------- */
-const APP_VER=24,NOTES=[{"v": 24, "d": "2026-12-18", "t": "Accounts and sync", "n": ["Create a free account to keep your binders on every device: changes on your phone show up on your PC within seconds, and the other way round.", "Only you can read or change your binders. Friends will see your username, never your email.", "New welcome page for first-time visitors, also at the #join link, to share with friends.", "Everything still saves on your device first and works offline; it syncs when you're back online.", "If the same binder changes on two devices while offline, both versions are kept.", "Account panel in Data & backup: sync status, sign out (optionally clearing a shared computer) and delete account."]}, {"v": 23, "d": "2026-12-18", "t": "Master sets your way", "n": ["Build a master set now has five levels, each with a short description: Base, Complete, Master, Grandmaster and Completionist.", "Tick exactly what to include: reverse holos, pattern reverses, stamped versions, box and blister exclusives, error cards, jumbos, and same-name reprints from later sets (like Ascended Heroes), which you can untick one by one.", "Rarity checklist split into Pokémon, Trainer and Energy. For example, keep Trainer special illustration rares but skip the Pokémon ones.", "Keep full arts, golds, illustration rares and promos next to the regular card with the same name.", "Save your mix as a named preset and make it the default. Rebuild an existing master set from Binder settings, with a preview of what changes and Undo.", "Fixed: Ascended Heroes cards with two pattern reverses (Energy and a ball, or Team Rocket) now show both."]}, {"v": 22, "d": "2026-12-18", "t": "Dialogs fit your phone", "n": ["Windows like Data & backup no longer slide sideways on iPhone.", "The Save and Close buttons now stay at the bottom of the window while you scroll, above Safari's toolbar.", "Long windows fit the visible screen, even when Safari's address bar is showing."]}, {"v": 21, "d": "2026-12-18", "t": "Install it and get updates", "n": ["The planner now lives at a web address, so everyone always has the latest version.", "When an update is out, a bar at the top says so. Reload to get it, and see what changed under What's new.", "On iPhone, add it to your Home Screen (Share, then Add to Home Screen). It opens like an app and keeps your binders saved.", "Works offline after your first visit. Card pictures you've already seen stay available.", "Your version number and these notes are under Data & backup."]}, {"v": 20, "d": "2026-12-18", "t": "Mark many cards owned or not owned", "n": ["New Mark owned / not owned button next to Price charts. Set a whole binder, the pages on screen, selected pockets or every binder at once.", "It can also clear the marks an imported binder put on the wrong version of a card.", "Everything can be undone right after."]}, {"v": 19, "d": "2026-12-18", "t": "Japanese and Chinese cards", "n": ["Plan view now has English, Japanese and Simplified Chinese blocks. Switch each on or off; ones that are off fold away.", "Regional exclusives: mix in cards whose art was never printed in English, from the same eras you've picked.", "Japanese and Chinese cards can go in binders and show JP or CN badges (with a star when the art is exclusive)."]}, {"v": 18, "d": "2026-12-17", "t": "New look and fixes", "n": ["Cleaner Pokédex-style design. The open binder fits your screen, with a spine between the pages.", "Binders can be duplicated or deleted (with Undo) from Binder settings.", "Undo for replacing, emptying and removing cards. Pressing Enter in a dialog now saves it.", "Light or dark theme under Data & backup. Fixed the PNG export and messages hidden behind dialogs."]}],UPDATE_URL="https://wmonprode.github.io/binder-planner/",SCHEMA=1;
+const APP_VER=25,NOTES=[{"v": 25, "d": "2026-12-18", "t": "Safer saving and sync", "n": ["Turning pages no longer syncs. Each device keeps its own place, so browsing on your phone and PC can't create duplicate binders.", "Delete always removes the binder you opened, even if another device changes it at that moment.", "Loading a profile file or snapshot while signed in now asks whether to add it to your binders or replace everything on every device.", "Categories and presets made on different devices are combined instead of overwriting each other.", "Changes are saved when you switch apps on iPhone, and the newest copy always loads, even if the browser's storage filled up.", "Signing out sends your last changes first and tells you if anything hasn't been saved. Clearing a shared computer now removes snapshots and API keys too.", "Sync starts again by itself if the app was opened without signal. A binder that's too big to sync no longer holds up the others.", "Rebuilding a master set keeps the day each card was added, so price charts stay right.", "Every binder is checked when it's loaded or synced, ready for sharing with friends."]}, {"v": 24, "d": "2026-12-18", "t": "Accounts and sync", "n": ["Create a free account to keep your binders on every device: changes on your phone show up on your PC within seconds, and the other way round.", "Only you can read or change your binders. Friends will see your username, never your email.", "New welcome page for first-time visitors, also at the #join link, to share with friends.", "Everything still saves on your device first and works offline; it syncs when you're back online.", "If the same binder changes on two devices while offline, both versions are kept.", "Account panel in Data & backup: sync status, sign out (optionally clearing a shared computer) and delete account."]}, {"v": 23, "d": "2026-12-18", "t": "Master sets your way", "n": ["Build a master set now has five levels, each with a short description: Base, Complete, Master, Grandmaster and Completionist.", "Tick exactly what to include: reverse holos, pattern reverses, stamped versions, box and blister exclusives, error cards, jumbos, and same-name reprints from later sets (like Ascended Heroes), which you can untick one by one.", "Rarity checklist split into Pokémon, Trainer and Energy. For example, keep Trainer special illustration rares but skip the Pokémon ones.", "Keep full arts, golds, illustration rares and promos next to the regular card with the same name.", "Save your mix as a named preset and make it the default. Rebuild an existing master set from Binder settings, with a preview of what changes and Undo.", "Fixed: Ascended Heroes cards with two pattern reverses (Energy and a ball, or Team Rocket) now show both."]}, {"v": 22, "d": "2026-12-18", "t": "Dialogs fit your phone", "n": ["Windows like Data & backup no longer slide sideways on iPhone.", "The Save and Close buttons now stay at the bottom of the window while you scroll, above Safari's toolbar.", "Long windows fit the visible screen, even when Safari's address bar is showing."]}, {"v": 21, "d": "2026-12-18", "t": "Install it and get updates", "n": ["The planner now lives at a web address, so everyone always has the latest version.", "When an update is out, a bar at the top says so. Reload to get it, and see what changed under What's new.", "On iPhone, add it to your Home Screen (Share, then Add to Home Screen). It opens like an app and keeps your binders saved.", "Works offline after your first visit. Card pictures you've already seen stay available.", "Your version number and these notes are under Data & backup."]}, {"v": 20, "d": "2026-12-18", "t": "Mark many cards owned or not owned", "n": ["New Mark owned / not owned button next to Price charts. Set a whole binder, the pages on screen, selected pockets or every binder at once.", "It can also clear the marks an imported binder put on the wrong version of a card.", "Everything can be undone right after."]}, {"v": 19, "d": "2026-12-18", "t": "Japanese and Chinese cards", "n": ["Plan view now has English, Japanese and Simplified Chinese blocks. Switch each on or off; ones that are off fold away.", "Regional exclusives: mix in cards whose art was never printed in English, from the same eras you've picked.", "Japanese and Chinese cards can go in binders and show JP or CN badges (with a star when the art is exclusive)."]}, {"v": 18, "d": "2026-12-17", "t": "New look and fixes", "n": ["Cleaner Pokédex-style design. The open binder fits your screen, with a spine between the pages.", "Binders can be duplicated or deleted (with Undo) from Binder settings.", "Undo for replacing, emptying and removing cards. Pressing Enter in a dialog now saves it.", "Light or dark theme under Data & backup. Fixed the PNG export and messages hidden behind dialogs."]}],UPDATE_URL="https://wmonprode.github.io/binder-planner/",SCHEMA=1;
 const APP_BASE=/^https?:$/.test(location.protocol)?new URL('.',location.href).href:(UPDATE_URL?UPDATE_URL.replace(/[^/]*$/,''):'');
 S.schema??=SCHEMA;
 function newsHTML(list,cur){return list.map(n=>`<h3>${esc(n.t)} <span class="mono">v${n.v} · ${esc(n.d)}</span>${n.v===cur?' <span class="now">You have this</span>':''}</h3><ul>${n.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
@@ -1792,7 +1844,7 @@ function renderUpdBar(){const bar=$('#updBar'),j=UPD;if(!j||sessionStorage.getIt
 $('#updBar').addEventListener('click',async e=>{const a=e.target.closest('[data-upd]')?.dataset.upd;if(!a)return;
  if(a==='notes')showNews((UPD?.notes||[]).filter(n=>n.v>APP_VER),`New in version ${UPD.version}`);
  if(a==='later'){sessionStorage.setItem('bp-upd-later',String(UPD.version));renderUpdBar()}
- if(a==='reload'){$('#updBar').innerHTML='<span>Updating…</span>';if(dirty){clearTimeout(saveT);syncOwnedAt();try{localStorage.setItem(LS,JSON.stringify(S))}catch(x){}await DB.set('state',{t:Date.now(),json:JSON.stringify(S)})}
+ if(a==='reload'){$('#updBar').innerHTML='<span>Updating…</span>';if(dirty){clearTimeout(saveT);dirty=false;await persist().p}
   try{const reg=await navigator.serviceWorker?.getRegistration();await reg?.update()}catch(x){}location.reload()}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-updAt>6*3600e3)checkUpdate()});
 $('#btnNews').onclick=()=>showNews(NOTES);$('#btnUpd').onclick=()=>checkUpdate(true);$('#verNo').textContent='v'+APP_VER;
@@ -1859,11 +1911,11 @@ $('#bRetarget').onclick=async()=>{const b=editing;if(!b)return;$('#dlgBinder').c
  let n=0;for(const s of b.slots){if(!s?.c||s.v==='error'||s.v==='custom')continue;const c=CARDS.get(s.c);if(!c)continue;const v=pickBest(c);if(v!==s.v){s.v=v;s.s=[...srcFor(c,v),...(curatedFor(c).includes(v)?['c']:[])];n++}}save();render();toast(n?`Switched ${n} pocket${n>1?'s':''} to your preferred version`:'Every pocket is already at your preferred version')};
 function blankBinder(){const b={id:uid(),name:'My binder',mode:'custom',rows:3,cols:3,sheets:10,ds:true,slots:[],at:0,created:Date.now()};normalize(b);return b}
 function afterBinderSwap(){S.sel=null;MS.clear();renderMsBar();save();render();if(S.mode==='plan')renderGrid()}
-$('#bDup').onclick=()=>{const b=editing;if(!b)return;const nb=JSON.parse(JSON.stringify(b));nb.id=uid();nb.name=(b.name+' (copy)').slice(0,60);nb.created=Date.now();nb.at=0;
+$('#bDup').onclick=()=>{const b=editing;if(!b||goneBinder(b))return;const nb=JSON.parse(JSON.stringify(b));nb.id=uid();nb.name=(b.name+' (copy)').slice(0,60);nb.created=Date.now();nb.at=0;
  S.binders.splice(S.binders.indexOf(b)+1,0,nb);S.cur=nb.id;$('#dlgBinder').close();afterBinderSwap();toast(`Made a copy: "${nb.name}"`)};
-$('#bDel').onclick=()=>{const b=editing;if(!b)return;const n=b.slots.filter(filled).length;
+$('#bDel').onclick=()=>{const b=editing;if(!b)return;if(goneBinder(b))return;const n=b.slots.filter(filled).length;
  if(!confirm(`Delete the binder "${b.name}"${n?` and its ${n} filled pocket${n>1?'s':''}`:''}? Your ★ and ✓ marks stay.`))return;
- const idx=S.binders.indexOf(b);S.binders.splice(idx,1);let fresh=null;if(!S.binders.length){fresh=blankBinder();S.binders.push(fresh)}
+ const idx=S.binders.indexOf(b);if(idx<0){goneBinder(b);return}S.binders.splice(idx,1);let fresh=null;if(!S.binders.length){fresh=blankBinder();S.binders.push(fresh)}
  S.cur=S.binders[Math.max(0,idx-1)].id;$('#dlgBinder').close();afterBinderSwap();
  toast(`Deleted "${b.name}"`,{label:'Undo',fn:()=>{if(fresh&&!fresh.slots.some(filled))S.binders=S.binders.filter(x=>x!==fresh);S.binders.splice(Math.min(idx,S.binders.length),0,b);S.cur=b.id;afterBinderSwap()}})};
 $('#bRefresh').onclick=()=>{const b=editing;$('#dlgBinder').close();if(b)refreshCat(b)};
@@ -1871,7 +1923,7 @@ $('#bRefresh').onclick=()=>{const b=editing;$('#dlgBinder').close();if(b)refresh
 /* ---------- profile: file save/load, auto-save, snapshots ---------- */
 let FS=null,FS_OK=false,fileT=null;
 const profileName=()=>'binder-planner-profile.json';
-async function profileData(){const st=JSON.parse(JSON.stringify(S));delete st.key;delete st.pptKey;delete st._changed;delete st.sy;delete st._pendingUser;const ph={};for(const [k,v] of await DB.entries('ph:'))ph[k.slice(3)]=v;
+async function profileData(){const st=JSON.parse(JSON.stringify(S));delete st.key;delete st.pptKey;delete st._changed;delete st._t;delete st.sy;delete st._pendingUser;const ph={};for(const [k,v] of await DB.entries('ph:'))ph[k.slice(3)]=v;
  return{app:'binder-planner',kind:'profile',v:3,savedAt:new Date().toISOString(),state:st,priceHistory:ph}}
 async function writeFile(handle){const w=await handle.createWritable();await w.write(JSON.stringify(await profileData()));await w.close();S.lastFile=Date.now();S.lastFileName=handle.name;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}renderProf();renderSaveBar()}
 function schedFileSave(){if(!FS||!FS_OK)return;clearTimeout(fileT);fileT=setTimeout(()=>writeFile(FS).catch(e=>{FS_OK=false;renderProf();renderSaveBar()}),2500)}
@@ -1895,18 +1947,31 @@ async function saveProfileFile(){const data=JSON.stringify(await profileData());
  download(profileName(),new Blob([data],{type:'application/json'}));S.lastFile=Date.now();S.lastFileName=profileName();save();toast('Profile downloaded. Keep it somewhere safe, like your Documents or a cloud folder.');renderProf();renderSaveBar()}
 async function startAuto(){try{const h=await showSaveFilePicker({suggestedName:profileName(),types:[{description:'Binder Planner profile',accept:{'application/json':['.json']}}]});FS=h;FS_OK=true;await DB.set('fsHandle',h);await writeFile(h);toast('Auto-save is on: every change is written to '+h.name);try{await navigator.storage?.persist?.()}catch(e){}renderProf();renderSaveBar()}catch(e){if(e.name!=='AbortError')toast('Couldn\'t set up auto-save: '+e.message)}}
 async function loadProfile(j){const st=j.state||j;if(!st||!Array.isArray(st.binders))throw new Error('not a profile');if((st.schema||1)>SCHEMA){toast('This profile was saved by a newer version of the planner. Update first (Data & backup, Check for updates), then load it.');return false}
- if(!confirm(`Load this profile${j.savedAt?' saved '+new Date(j.savedAt).toLocaleString():''}? It replaces the ${S.binders.length} binder${S.binders.length===1?'':'s'}, marks and categories in this browser (${st.binders.length} binder${st.binders.length===1?'':'s'} in the file). Today's snapshot of your current data stays available under Daily snapshots.`))return false;
- const keep={key:S.key,pptKey:S.pptKey,sy:S.sy,welcomed:1};await DB.set('snap:'+today()+'-before-load',{t:Date.now(),json:JSON.stringify(S)});S=Object.assign({},st,keep);
- if(j.priceHistory)for(const [id,v] of Object.entries(j.priceHistory)){const old=await DB.get('ph:'+id);if(!old)await DB.set('ph:'+id,v);else{for(const [ver,a] of Object.entries(v.v||{})){const m=new Map((old.v[ver]||[]).map(q=>[q[0],q]));for(const q of a)if(!m.has(q[0]))m.set(q[0],q);old.v[ver]=[...m.values()].sort((x,y)=>x[0]<y[0]?-1:1)}await DB.set('ph:'+id,old)}}
- localStorage.setItem(LS,JSON.stringify(S));await DB.set('state',{t:Date.now(),json:JSON.stringify(S)});location.reload();return true}
+ if(linked()){const how=await askLoad(j,st);if(!how)return false;if(how==='add')return addProfile(j,st)}
+ else if(!confirm(`Load this profile${j.savedAt?' saved '+new Date(j.savedAt).toLocaleString():''}? It replaces the ${S.binders.length} binder${S.binders.length===1?'':'s'}, marks and categories in this browser (${st.binders.length} binder${st.binders.length===1?'':'s'} in the file). Today's snapshot of your current data stays available under Daily snapshots.`))return false;
+ const keep={key:S.key,pptKey:S.pptKey,sy:S.sy,welcomed:1};await DB.set('snap:'+today()+'-before-load',{t:Date.now(),json:JSON.stringify(S)});S=Object.assign(newState(),cleanState(st),keep);
+ await addHistory(j.priceHistory);
+ await persist().p;dirty=false;location.reload();return true}
+// Signed in: loading a file can add to the account, or replace it everywhere. Adding is the default.
+function askLoad(j,st){const d=$('#dlgLoad'),ids=new Set(arr(st.binders).map(b=>String(b?.id))),gone=S.binders.filter(b=>!ids.has(b.id)&&b.slots.some(filled));
+ $('#loadMsg').innerHTML=`<p style="margin:0">This ${j.savedAt?'was saved '+esc(new Date(j.savedAt).toLocaleString())+' and ':''}has ${arr(st.binders).length} binder${arr(st.binders).length===1?'':'s'}. You're signed in as <b>@${esc(S.sy.user)}</b>, so what you choose here reaches all your devices.</p>`+
+  `<p style="margin:0"><b>Add to my binders</b> keeps everything you have now. A binder that differs is added as a copy.</p><p class="small warnbox"><b>Replace everything</b> swaps all your binders, marks and categories for the ones in the file, on every device.${gone.length?` It removes ${gone.length} binder${gone.length===1?'':'s'}: ${esc(gone.slice(0,5).map(b=>b.name).join(', '))}${gone.length>5?'…':''}.`:''}</p>`;
+ return new Promise(res=>{d.returnValue='';d.onclose=()=>{d.onclose=null;res({add:'add',replace:'replace'}[d.returnValue]||null)};d.showModal()})}
+async function addProfile(j,st){const c=cleanState(st);await DB.set('snap:'+today()+'-before-load',{t:Date.now(),json:JSON.stringify(S)});let n=0,copies=0;
+ for(const b of c.binders){const ex=S.binders.find(x=>x.id===b.id);if(ex){if(bj(ex)===bj(b))continue;b.id=uid();b.name=b.name.slice(0,60)+' (from file)';copies++}normalize(b);S.binders.push(b);n++}
+ S.ownedAt??={};for(const [k,v] of Object.entries(c.status)){if(v==='h'||!S.status[k])S.status[k]=v;const t=c.ownedAt?.[k];if(v==='h'&&t&&(!S.ownedAt[k]||t<S.ownedAt[k]))S.ownedAt[k]=t}
+ for(const x of c.cats)if(!S.cats.some(y=>y.id===x.id))S.cats.push(x);for(const x of c.mpre||[])if(!(S.mpre??=[]).some(y=>y.id===x.id))S.mpre.push(x);
+ await addHistory(j.priceHistory);regStateVersions();save();render();if(S.mode==='plan')renderPlan();toast(n?`Added ${n} binder${n===1?'':'s'}${copies?`, ${copies} as ${copies===1?'a copy':'copies'}`:''}`:'Everything in that file was already here');return true}
+async function addHistory(ph){if(ph)for(const [id,v] of Object.entries(j.priceHistory)){const old=await DB.get('ph:'+id);if(!old)await DB.set('ph:'+id,v);else{for(const [ver,a] of Object.entries(v.v||{})){const m=new Map((old.v[ver]||[]).map(q=>[q[0],q]));for(const q of a)if(!m.has(q[0]))m.set(q[0],q);old.v[ver]=[...m.values()].sort((x,y)=>x[0]<y[0]?-1:1)}await DB.set('ph:'+id,old)}}}
 $('#pSaveFile').onclick=saveProfileFile;$('#pAuto').onclick=startAuto;
 $('#pAutoOff').onclick=async()=>{FS=null;FS_OK=false;await DB.del('fsHandle');toast('Auto-save stopped. Your file stays where it is.');renderProf();renderSaveBar()};
 $('#pLoadFile').onclick=()=>$('#pFile').click();
 $('#pFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.kind!=='profile'&&!j.state){toast('That\'s not a profile file. Older backups go in "Restore from backup".');return}await loadProfile(j)}catch(x){toast('Couldn\'t read that profile: '+x.message)}};
 document.addEventListener('click',async e=>{const id=e.target.id;if(id==='pResume'||id==='sbResume'){resumeFS();return}if(id==='sbSave'){saveProfileFile();return}if(id==='sbAuto'){startAuto();return}if(id==='sbHide'){S._hideBar=today();save();renderSaveBar();return}
  const sn=e.target.closest('[data-snap]');if(sn){const v=await DB.get(sn.dataset.snap);if(!v)return;try{await loadProfile({state:JSON.parse(v.json),savedAt:new Date(v.t).toISOString()})}catch(x){toast('That snapshot couldn\'t be read')}}});
-// If quick storage was lost but the database copy survived, bring it back
-async function recoverState(){if(localStorage.getItem(LS))return;const v=await DB.get('state');if(!v)return;try{const j=JSON.parse(v.json);if(Array.isArray(j.binders)&&j.binders.length){S=Object.assign(S,j);localStorage.setItem(LS,v.json);render();toast('Recovered your binders from this browser\'s database copy')}}catch(e){}}
+// If quick storage was lost, or was full and holds an older copy, use the database copy
+async function recoverState(){const had=HADLS,v=await DB.get('state');if(!v)return;try{const j=JSON.parse(v.json);if(!Array.isArray(j.binders)||!j.binders.length)return;if(had&&!((j._t||0)>LOADED_T))return;
+ S=Object.assign(newState(),cleanState(j));regStateVersions();saveNow();render();if(S.mode==='plan')setMode('plan');if(linked()&&!AUTH)bootSync();toast(had?'Loaded your latest changes from this browser\'s database copy':'Recovered your binders from this browser\'s database copy')}catch(e){}}
 
 /* ---------- charts ---------- */
 const fmtDay=d=>{const [y,m,dd]=d.split('-');return new Date(+y,+m-1,+dd).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'2-digit'})};
@@ -1992,11 +2057,11 @@ async function zoomRender(){const it=ZL.list[ZL.i];const b=B();let cid=it.cid,v=
  await ensureCards([cid]);const c=CARDS.get(cid);if(!c)return;await ensureThumbs([c.set]);if(ZL.list[ZL.i]!==it)return;
  $('#zImg').innerHTML=imgTag(c,'',true);
  const s=pocket!=null?b.slots[pocket]:null;const vs=[...new Set([...varsOf(c),...(s&&VAR[s.v]&&!['error','custom','auto'].includes(s.v)?[s.v]:[]),...(v?[v]:[])])];
- const rows=vs.map(x=>{const st=S.status[skey(c.id,x)];const tg=s?x===s.v:x===v;return`<tr class="${tg?'tg':''}"><td>${esc(VAR[x])}${patSpan(c,x)}</td><td>${c.pr[x]!=null?money(c.pr[x]):'<span class="mute">—</span>'}</td><td style="text-align:right;white-space:nowrap"><button type="button" class="${st==='w'?'w':''}" data-zst="${x}:w">★ Want</button> <button type="button" class="${st==='h'?'h':''}" data-zst="${x}:h">✓ Own</button>${s&&!tg?` <button type="button" data-vtarget="${x}">Make target</button>`:''}${!s?` <button type="button" data-zadd="${x}">+ Add</button>`:''}</td></tr>`}).join('');
+ const rows=vs.map(x=>{const st=S.status[skey(c.id,x)];const tg=s?x===s.v:x===v;return`<tr class="${tg?'tg':''}"><td>${esc(VAR[x])}${patSpan(c,x)}</td><td>${c.pr[x]!=null?money(c.pr[x]):'<span class="mute">—</span>'}</td><td style="text-align:right;white-space:nowrap"><button type="button" class="${st==='w'?'w':''}" data-zst="${esc(x)}:w">★ Want</button> <button type="button" class="${st==='h'?'h':''}" data-zst="${esc(x)}:h">✓ Own</button>${s&&!tg?` <button type="button" data-vtarget="${esc(x)}">Make target</button>`:''}${!s?` <button type="button" data-zadd="${esc(x)}">+ Add</button>`:''}</td></tr>`}).join('');
  const inb=(b?.slots||[]).filter(x=>x?.c===c.id).length;
- $('#zInfo').innerHTML=`${c.reg?`<span class="rgb ${c.reg}${isExcl(c)?' x':''}">${esc(REGN[c.reg])}${isExcl(c)?' exclusive':''}</span>`:''}${c.dex.length?`<div class="dexno">No.${String(c.dex[0]).padStart(4,'0')}</div>`:''}<h2>${esc(c.name)}</h2><dl><dt>Set</dt><dd>${esc(c.setName)} · #${esc(c.num)}</dd><dt>Rarity</dt><dd>${esc(c.rarity||'—')}</dd>${c.reg?regRows(c):''}${s?`<dt>Pocket</dt><dd>${pocket+1} · page ${Math.floor(pocket/per(b))+1}</dd>`:''}${inb?`<dt>In binder</dt><dd>${inb}× in ${esc(b.name)}</dd>`:''}</dl>
+ $('#zInfo').innerHTML=`${c.reg?`<span class="rgb ${c.reg}${isExcl(c)?' x':''}">${esc(REGN[c.reg])}${isExcl(c)?' exclusive':''}</span>`:''}${c.dex.length?`<div class="dexno">No.${esc(String(c.dex[0]).padStart(4,'0'))}</div>`:''}<h2>${esc(c.name)}</h2><dl><dt>Set</dt><dd>${esc(c.setName)} · #${esc(c.num)}</dd><dt>Rarity</dt><dd>${esc(c.rarity||'—')}</dd>${c.reg?regRows(c):''}${s?`<dt>Pocket</dt><dd>${pocket+1} · page ${Math.floor(pocket/per(b))+1}</dd>`:''}${inb?`<dt>In binder</dt><dd>${inb}× in ${esc(b.name)}</dd>`:''}</dl>
  <table class="vtab"><tbody>${rows}</tbody></table>${c.reg?regActs(c):''}${s?'<p class="small mute">The highlighted row is this pocket\'s target version.</p>':'<p class="small mute">+ Add puts that version into the selected pocket of '+esc(b?.name||'your binder')+(S.ins?' (insert mode)':'')+'.</p>'}
- <p class="small">${c.url?`<a href="${esc(c.url)}">TCGplayer</a> · `:''}<a href="https://bulbapedia.bulbagarden.net/w/index.php?search=${encodeURIComponent(c.name+' '+c.setName+' '+c.num)}">Bulbapedia</a></p>
+ <p class="small">${webUrl(c.url)?`<a href="${esc(c.url)}">TCGplayer</a> · `:''}<a href="https://bulbapedia.bulbagarden.net/w/index.php?search=${encodeURIComponent(c.name+' '+c.setName+' '+c.num)}">Bulbapedia</a></p>
  <div class="acts">${s?'<button type="button" class="zdel" data-zdel="pocket">✕ Remove from binder</button>':inb?`<button type="button" class="zdel" data-zdel="all">✕ Remove from binder${inb>1?` (all ${inb})`:''}</button>`:''}</div>
  <h3 class="sub">Graded prices</h3><div id="zGraded"></div>
  <h3 class="sub">Price history</h3><div class="chart" id="zChart"></div>
@@ -2015,17 +2080,25 @@ let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>B()&
 /* ---------- start ---------- */
 recoverState().then(()=>{initFS();renderSaveBar()});try{navigator.storage?.persisted?.().then(p=>{if(!p&&S.binders.some(b=>b.slots.some(filled)))navigator.storage.persist?.()})}catch(e){}
 for(const b of S.binders)if(['pkb-1763595459621-a7oqb9glo','pkb-0a1NP0Y5eqt29hYYNNma'].includes(b.id)&&b.tpl===undefined){b.tpl='vx16xxl';b.rows=4;b.cols=4;b.ds=true;b.sheets=Math.max(b.sheets,34);normalize(b);save()}
-for(const k of Object.keys(S.status)){const v=k.slice(k.indexOf('|')+1);if(v.startsWith('x.'))regX(v)}
-for(const b of S.binders)for(const x of b.slots||[])if(typeof x?.v==='string'&&x.v.startsWith('x.'))regX(x.v);
+function regStateVersions(){for(const k of Object.keys(S.status)){const v=k.slice(k.indexOf('|')+1);if(v.startsWith('x.'))regX(v)}
+for(const b of S.binders)for(const x of b.slots||[])if(typeof x?.v==='string'&&x.v.startsWith('x.'))regX(x.v)}
+regStateVersions();
 if(!S.binders.length){const b={id:uid(),name:'My binder',mode:'custom',rows:3,cols:3,sheets:10,ds:true,slots:[],at:0,created:Date.now()};normalize(b);S.binders.push(b);S.cur=b.id;save()}
 applyTheme();render();if(S.mode==='plan')setMode('plan');
 loadSets().then(()=>{fillSetSelect($('#qset'),true);fillSetSelect($('#bSet'));if(S.mode==='plan')renderPlan()}).catch(()=>{$('#hint').insertAdjacentHTML('afterbegin',`<div class="empty-hint"><p><b>Can't reach the card sites from here.</b> If this page is open in a preview pane (like inside the Claude app), download the file and open it in Chrome, Edge or Firefox. Preview panes block outside websites. Otherwise, check your internet connection.</p></div>`)});
 setTimeout(loadErrors,1500);
 /* ---------- v24: accounts and cloud sync (Firebase). Binders stay on the device first; changes sync within a few seconds. ---------- */
 const FB_CFG={apiKey:'AIzaSyCWhuRmn-PF5dCzGPCGmMl6MuH4Dyf9JCU',authDomain:'binder-planner-c9afe.firebaseapp.com',projectId:'binder-planner-c9afe',storageBucket:'binder-planner-c9afe.firebasestorage.app',messagingSenderId:'1055017111713',appId:'1:1055017111713:web:feb6abca215954d630a0e0'};
-const SYNC_KEYS=['pref','img','fam','theme','cats','mpre','mpreDef','xov','chProg','grey','plan','rimg'];
+const SYNC_KEYS=['pref','img','fam','theme','cats','mpre','mpreDef','xov','chProg','grey','rimg']; // the Plan view's filters stay on each device
 const UNAME=/^[a-z0-9_]{3,20}$/;
-let FBA=null,AUTH=null,FDB=null,USER=null,UNSUB=[],PUSHT=null,PUSHING=false,PUSHAGAIN=false,SYNCST='off',SYNCERR='',MKB=null,AUTHWAIT=null,ATTACHING=false;
+let FBA=null,AUTH=null,FDB=null,USER=null,UNSUB=[],PUSHT=null,PUSHING=false,PUSHAGAIN=false,SYNCST='off',SYNCERR='',MKB=null,AUTHWAIT=null,ATTACHING=false,FBINIT=null,STB=null,TOOBIG=[];
+// What sync stores for a binder: everything except the page you're on, which each device keeps for itself
+const bj=b=>{const {at,...o}=b;return JSON.stringify(o)};
+const parseBinder=j=>{try{const b=cleanBinder(JSON.parse(j));if(b)delete b.at;return b}catch(e){return null}};
+// Put a binder from sync in place of the one with the same ID, keeping the same object so open dialogs and Undo still point at it
+function adopt(id,nb){const o=S.binders.find(x=>x.id===id);if(!o){nb.at=0;S.binders.push(nb);return nb}const at=o.at||0;for(const k of Object.keys(o))delete o[k];Object.assign(o,nb);o.at=at;for(const s of o.slots)if(typeof s?.v==='string'&&s.v.startsWith('x.'))regX(s.v);return o}
+// Redraw after a change from elsewhere without interrupting a note being typed
+function redraw(){const id=document.activeElement?.id;if(id==='noteTx'||id==='vlab'){renderTop();renderStats();renderStage()}else render()}
 const DEVID=(()=>{try{let d=localStorage.getItem('binderPlanner.dev');if(!d){d=uid();localStorage.setItem('binderPlanner.dev',d)}return d}catch(e){return'dev'}})();
 const hstr=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+':'+s.length};
 const linked=()=>!!(S.sy&&S.sy.uid);
@@ -2035,86 +2108,123 @@ async function loadBase(){BASE.clear();try{for(const [k,v] of await DB.entries('
 /* three-way merge: keep each side's change to a different field or pocket; null when both changed the same one differently */
 function merge3(bj,lj,rj){let b,l,r;try{b=JSON.parse(bj);l=JSON.parse(lj);r=JSON.parse(rj)}catch(e){return null}const J=JSON.stringify;const out={};
  const pick=(bv,lv,rv)=>{const B=J(bv),L=J(lv),R=J(rv);if(L===B)return[true,rv];if(R===B||R===L)return[true,lv];return[false]};
- for(const k of new Set([...Object.keys(b),...Object.keys(l),...Object.keys(r)])){if(k==='slots')continue;const x=pick(b[k],l[k],r[k]);if(!x[0])return null;if(x[1]!==undefined)out[k]=x[1]}
+ for(const k of new Set([...Object.keys(b),...Object.keys(l),...Object.keys(r)])){if(k==='slots'||k==='at')continue;const x=pick(b[k],l[k],r[k]);if(!x[0])return null;if(x[1]!==undefined)out[k]=x[1]}
  const bs=b.slots||[],ls=l.slots||[],rs=r.slots||[],n=Math.max(bs.length,ls.length,rs.length),sl=[];
  for(let i=0;i<n;i++){const x=pick(bs[i]??null,ls[i]??null,rs[i]??null);if(!x[0])return null;sl.push(x[1]??null)}
  while(sl.length>Math.max(ls.length,rs.length)&&sl[sl.length-1]===null)sl.pop();out.slots=sl;return out}
 const canGoogle=()=>!(IOS&&STANDALONE);
 function loadFBX(){if(window.FBX)return Promise.resolve(window.FBX);return new Promise((res,rej)=>{const s=document.createElement('script');s.src=APP_BASE+'fb.js?v='+APP_VER;s.async=true;
  const t=setTimeout(()=>rej(new Error('timeout')),20000);addEventListener('fbx-ready',()=>{clearTimeout(t);res(window.FBX)},{once:true});s.onerror=()=>{clearTimeout(t);rej(new Error('Couldn\'t load the sign-in code. Check your connection.'))};document.head.append(s)})}
-async function fbInit(){if(AUTH)return;const F=await loadFBX();FBA=F.initializeApp(FB_CFG);
- AUTH=F.initializeAuth(FBA,{persistence:[F.indexedDBLocalPersistence,F.browserLocalPersistence],popupRedirectResolver:F.browserPopupRedirectResolver});
- FDB=F.initializeFirestore(FBA,{localCache:F.memoryLocalCache()});
+function fbInit(){if(AUTH)return Promise.resolve();return FBINIT??=fbStart().catch(e=>{FBINIT=null;throw e})}
+const bootSync=()=>fbInit().catch(e=>setSync('offline',e));
+async function fbStart(){const F=await loadFBX();FBA??=F.initializeApp(FB_CFG);
+ const au=F.initializeAuth(FBA,{persistence:[F.indexedDBLocalPersistence,F.browserLocalPersistence],popupRedirectResolver:F.browserPopupRedirectResolver});
+ FDB=F.initializeFirestore(FBA,{localCache:F.memoryLocalCache()});AUTH=au;
  AUTHWAIT=new Promise(r=>{let first=true;F.onAuthStateChanged(AUTH,u=>{USER=u;if(first){first=false;r(u)}onAuth(u)})})}
 const fref=(...p)=>FBX.doc(FDB,'users',USER.uid,...p);
+const syncOK=()=>TOOBIG.length?setSync('error',`${TOOBIG.map(n=>`"${n}"`).join(', ')} ${TOOBIG.length===1?'is':'are'} too big to sync (over 900 KB), so ${TOOBIG.length===1?'it stays':'they stay'} on this device only. Everything else is synced.`):setSync('on');
 function setSync(st,err){SYNCST=st;SYNCERR=err?(err.message||String(err)):'';renderAcct()}
-function onAuth(u){if(!linked())return;if(u&&u.uid===S.sy.uid){if(!UNSUB.length)startSync()}else{stopSync();setSync('signedout')}}
+function onAuth(u){if(!linked())return;if(u&&u.uid===S.sy.uid){if(!UNSUB.length&&!WBUSY&&!ATTACHING)startSync()}else{stopSync();setSync('signedout')}}
 function stopSync(){for(const f of UNSUB)try{f()}catch(e){}UNSUB=[];clearTimeout(PUSHT)}
 function syncKick(){if(!linked()||SYNCST==='signedout')return;clearTimeout(PUSHT);PUSHT=setTimeout(()=>pushAll(),2500)}
 function pickSettings(){const o={};for(const k of SYNC_KEYS)if(S[k]!==undefined)o[k]=S[k];return o}
 const mkKey=()=>'sync:mk:'+(S.sy?.uid||'');
 async function loadMkb(){MKB=(await DB.get(mkKey()))||{m:{},o:{}}}
 function saveMkb(){DB.set(mkKey(),MKB)}
-async function startSync(){if(!USER||!linked())return;stopSync();await loadMkb();await loadBase();setSync('syncing');
+/* settings sync item by item: categories and presets by ID, picture links and exclusive marks by card, the rest one setting at a time.
+   When both sides changed the same thing, the first one given wins. Order follows the account's copy, so devices settle on one version. */
+const stKey=()=>'sync:st:'+(S.sy?.uid||'');
+const normSet=o=>{const r={};for(const k of SYNC_KEYS)if(o&&o[k]!==undefined)r[k]=o[k];return r};
+function cleanSet(o){const r=normSet(obj(o));if(r.cats)r.cats=cleanCats(r.cats);if(r.mpre)r.mpre=cleanPresets(r.mpre);for(const k of['rimg','xov'])if(r[k])r[k]=obj(r[k]);return r}
+function mergeSet(b,l,r){b=b||{};const J=JSON.stringify,out={};
+ const pick=(bv,lv,rv)=>{const B=J(bv),L=J(lv),R=J(rv);return L===B?rv:lv};
+ for(const k of SYNC_KEYS){let v;
+  if(k==='cats'||k==='mpre'){if(!l[k]&&!r[k])continue;const M=a=>new Map(arr(a).map(x=>[x.id,x])),B=M(b[k]),L=M(l[k]),R=M(r[k]);v=[];
+   for(const id of new Set([...R.keys(),...L.keys()])){const x=pick(B.get(id),L.get(id),R.get(id));if(x!==undefined)v.push(x)}}
+  else if(k==='xov'||k==='rimg'){if(!l[k]&&!r[k])continue;const B=obj(b[k]),L=obj(l[k]),R=obj(r[k]);v={};for(const id of new Set([...Object.keys(R),...Object.keys(L)])){const x=pick(B[id],L[id],R[id]);if(x!==undefined)v[id]=x}}
+  else v=pick(b[k],l[k],r[k]);
+  if(v!==undefined)out[k]=v}
+ return out}
+function useSet(o){for(const k of SYNC_KEYS){if(o[k]!==undefined)S[k]=o[k];else if(k!=='cats')delete S[k]}applyTheme()}
+function setSTB(o){STB=o;S.sy.sh=hstr(JSON.stringify(o));DB.set(stKey(),o)}
+async function pushSettings(){const cur=pickSettings(),sj=JSON.stringify(cur);if(S.sy.sh===hstr(sj))return false;const r=fref('data','settings');let m=cur;
+ await FBX.runTransaction(FDB,async tx=>{m=cur;const s=await tx.get(r);const d=s.exists()?s.data():null;if(d?.j){try{m=mergeSet(STB,cur,cleanSet(JSON.parse(d.j)))}catch(e){}}tx.set(r,{j:JSON.stringify(m),at:Date.now()})});
+ const now=pickSettings();setSTB(m);useSet(mergeSet(cur,now,m));return JSON.stringify(m)!==sj?'merged':true}
+async function startSync(){if(!USER||!linked())return;stopSync();await loadMkb();await loadBase();STB=await DB.get(stKey())||null;if(UNSUB.length)return;setSync('syncing');
  UNSUB.push(FBX.onSnapshot(FBX.collection(FDB,'users',USER.uid,'binders'),snap=>{let ch=false;
   for(const c of snap.docChanges()){const id=c.doc.id;if(c.doc.metadata?.hasPendingWrites)continue;const i=S.binders.findIndex(x=>x.id===id),b=S.binders[i];
-   const dirty=b&&hstr(JSON.stringify(b))!==S.sy.h[id];
+   const dirty=b&&hstr(bj(b))!==S.sy.h[id];
    if(c.type==='removed'){if(!b){delete S.sy.rev[id];delete S.sy.h[id];continue}if(dirty){S.sy.rev[id]=0;delete S.sy.h[id];continue}
     S.binders.splice(i,1);delete S.sy.rev[id];delete S.sy.h[id];if(S.cur===id)S.cur=S.binders[0]?.id||null;ch=true;continue}
-   const d=c.doc.data();if((S.sy.rev[id]||0)>=d.rev)continue;
-   if(dirty){const m=BASE.has(id)?merge3(BASE.get(id),JSON.stringify(b),d.j):null;if(!m)continue;S.binders[i]=m;S.sy.rev[id]=d.rev;S.sy.h[id]=hstr(d.j);setBase(id,d.j);ch=true;continue}
-   let rb;try{rb=JSON.parse(d.j)}catch(e){continue}if(i>=0)S.binders[i]=rb;else S.binders.push(rb);S.sy.rev[id]=d.rev;S.sy.h[id]=hstr(d.j);setBase(id,d.j);ch=true}
-  if(ch){save();render()}if(SYNCST!=='offline')setSync('on')},e=>setSync('error',e)));
- UNSUB.push(FBX.onSnapshot(fref('data','marks'),s=>{if(s.metadata?.hasPendingWrites)return;const d=s.exists()?s.data():{};const m=d.m||{},o=d.o||{};let ch=false;
+   const d=c.doc.data();if((S.sy.rev[id]||0)>=d.rev)continue;const rb=parseBinder(d.j);if(!rb)continue;rb.id=id;const rj=bj(rb);
+   if(dirty){const m=BASE.has(id)?merge3(BASE.get(id),bj(b),rj):null;if(!m)continue;const same=JSON.stringify(m)===bj(b);adopt(id,m);S.sy.rev[id]=d.rev;S.sy.h[id]=hstr(rj);setBase(id,rj);if(!same)ch=true;else save();continue}
+   adopt(id,rb);S.sy.rev[id]=d.rev;S.sy.h[id]=hstr(rj);setBase(id,rj);ch=true}
+  if(ch){save();redraw()}if(SYNCST!=='offline')syncOK()},e=>setSync('error',e)));
+ UNSUB.push(FBX.onSnapshot(fref('data','marks'),s=>{if(s.metadata?.hasPendingWrites)return;const d=s.exists()?s.data():{};const m=cleanMarks(d.m),o=cleanTimes(d.o);let ch=false;
   for(const k in m){const loc=S.status[k]??null,base=MKB.m[k]??null;if(loc===m[k]){if(base!==m[k]){MKB.m[k]=m[k];ch=true}continue}if(loc!==base)continue;
    S.status[k]=m[k];MKB.m[k]=m[k];if(o[k]){S.ownedAt??={};S.ownedAt[k]=o[k];MKB.o[k]=o[k]}ch=true}
   for(const k in MKB.m)if(!(k in m)&&(S.status[k]??null)===MKB.m[k]){delete S.status[k];delete MKB.m[k];ch=true}
-  if(ch){saveMkb();save();render()}},e=>setSync('error',e)));
- UNSUB.push(FBX.onSnapshot(fref('data','settings'),s=>{if(s.metadata?.hasPendingWrites||!s.exists())return;const d=s.data();if(d.j==null||hstr(d.j)===S.sy.sh)return;
-  if(hstr(JSON.stringify(pickSettings()))!==S.sy.sh&&S.sy.sh)return;let o;try{o=JSON.parse(d.j)}catch(e){return}Object.assign(S,o);S.sy.sh=hstr(d.j);if(typeof applyTheme==='function')applyTheme();save();render()},e=>setSync('error',e)));
+  if(ch){saveMkb();save();redraw()}},e=>setSync('error',e)));
+ UNSUB.push(FBX.onSnapshot(fref('data','settings'),s=>{if(s.metadata?.hasPendingWrites||!s.exists())return;const d=s.data();if(d.j==null)return;let o;try{o=cleanSet(JSON.parse(d.j))}catch(e){return}if(hstr(JSON.stringify(o))===S.sy.sh)return;
+  const m=mergeSet(STB,pickSettings(),o);setSTB(o);useSet(m);save();redraw();if(S.mode==='plan')renderCats()},e=>setSync('error',e)));
  pushAll()}
-async function pushBinder(b,j,h){const r=fref('binders',b.id),base=S.sy.rev[b.id]||0;if(j.length>900000)throw new Error(`"${b.name}" is too big to sync (over 900 KB)`);
+async function pushBinder(b,j,h){const r=fref('binders',b.id),base=S.sy.rev[b.id]||0;
  const res=await FBX.runTransaction(FDB,async tx=>{const s=await tx.get(r);const cur=s.exists()?(s.data().rev||0):0;if(cur!==base)return{conflict:true,remote:s.exists()?s.data():null};
   tx.set(r,{j,rev:base+1,at:Date.now(),name:String(b.name||'Binder').slice(0,80),dev:DEVID});return{rev:base+1}});
- if(res.conflict){const m=res.remote&&BASE.has(b.id)?merge3(BASE.get(b.id),j,res.remote.j):null;if(!m)return keepBoth(b,res.remote);
-  const i=S.binders.findIndex(x=>x.id===b.id);if(i>=0)S.binders[i]=m;S.sy.rev[b.id]=res.remote.rev;S.sy.h[b.id]=hstr(res.remote.j);setBase(b.id,res.remote.j);PUSHAGAIN=true;setTimeout(render);return true}
+ if(res.conflict){const rb=res.remote&&parseBinder(res.remote.j);if(rb)rb.id=b.id;if(!S.binders.includes(b)){PUSHAGAIN=true;return true}
+  // merge from the binder as it is now, not as it was when the upload started
+  const m=rb&&BASE.has(b.id)?merge3(BASE.get(b.id),bj(b),bj(rb)):null;if(!m)return keepBoth(b,res.remote&&rb?{rev:res.remote.rev,rb}:null);
+  const rj=bj(rb);adopt(b.id,m);S.sy.rev[b.id]=res.remote.rev;S.sy.h[b.id]=hstr(rj);setBase(b.id,rj);PUSHAGAIN=true;setTimeout(redraw);return true}
  S.sy.rev[b.id]=res.rev;S.sy.h[b.id]=h;setBase(b.id,j);return true}
 function keepBoth(b,remote){if(!remote){S.sy.rev[b.id]=0;delete S.sy.h[b.id];PUSHAGAIN=true;return true}
- const copy=JSON.parse(JSON.stringify(b));copy.id=uid();copy.name=(b.name||'Binder')+' (this device\'s copy)';let rb;try{rb=JSON.parse(remote.j)}catch(e){return false}
- const i=S.binders.findIndex(x=>x.id===b.id);S.binders[i]=rb;S.binders.splice(i+1,0,copy);S.sy.rev[b.id]=remote.rev;S.sy.h[b.id]=hstr(remote.j);setBase(b.id,remote.j);PUSHAGAIN=true;
- setTimeout(()=>{render();toast(`"${rb.name}" was also changed on another device. Both versions are kept: this device's is "${copy.name}".`)});return true}
+ const copy=JSON.parse(JSON.stringify(b));copy.id=uid();copy.name=(b.name||'Binder')+' (this device\'s copy)';const rb=remote.rb,rj=bj(rb);
+ S.binders.splice(S.binders.indexOf(b)+1,0,copy);adopt(b.id,rb);S.sy.rev[b.id]=remote.rev;S.sy.h[b.id]=hstr(rj);setBase(b.id,rj);PUSHAGAIN=true;
+ setTimeout(()=>{redraw();toast(`"${rb.name}" was also changed on another device. Both versions are kept: this device's is "${copy.name}".`)});return true}
 async function pushMarks(){const st=S.status||{},oa=S.ownedAt||{},m={},o={};let n=0;
  for(const k in st)if(MKB.m[k]!==st[k]){m[k]=st[k];if(oa[k])o[k]=oa[k];n++}
  for(const k in MKB.m)if(!(k in st)){m[k]=FBX.deleteField();n++}
  if(!n)return false;const body={m};if(Object.keys(o).length)body.o=o;await FBX.setDoc(fref('data','marks'),body,{merge:true});
  for(const k in m){if(k in st){MKB.m[k]=st[k];if(o[k])MKB.o[k]=o[k]}else{delete MKB.m[k];delete MKB.o[k]}}saveMkb();return true}
-async function pushAll(){if(!linked()||!USER||USER.uid!==S.sy.uid||!MKB)return;if(PUSHING){PUSHAGAIN=true;return}PUSHING=true;let changed=false;
- try{const ids=new Set(S.binders.map(b=>b.id));
-  for(const b of [...S.binders]){const j=JSON.stringify(b),h=hstr(j);if(S.sy.h[b.id]===h)continue;if(SYNCST!=='syncing')setSync('syncing');await pushBinder(b,j,h);changed=true}
-  for(const id of Object.keys(S.sy.rev))if(!ids.has(id)){await FBX.deleteDoc(fref('binders',id));delete S.sy.rev[id];delete S.sy.h[id];setBase(id,null);changed=true}
+async function pushAll(){if(!linked()||!USER||USER.uid!==S.sy.uid||!MKB)return;if(PUSHING){PUSHAGAIN=true;return}PUSHING=true;let changed=false;const big=[];
+ try{
+  for(const b of [...S.binders]){const j=bj(b),h=hstr(j);if(S.sy.h[b.id]===h||!S.binders.includes(b))continue;if(j.length>300000&&new Blob([j]).size>900000){big.push(b.name);continue}if(SYNCST!=='syncing')setSync('syncing');await pushBinder(b,j,h);changed=true}
+  for(const id of Object.keys(S.sy.rev))if(!S.binders.some(b=>b.id===id)){await FBX.deleteDoc(fref('binders',id));delete S.sy.rev[id];delete S.sy.h[id];setBase(id,null);changed=true}
   if(await pushMarks())changed=true;
-  const sj=JSON.stringify(pickSettings()),sh=hstr(sj);if(S.sy.sh!==sh){await FBX.setDoc(fref('data','settings'),{j:sj,at:Date.now()});S.sy.sh=sh;changed=true}
-  S.sy.at=Date.now();setSync('on')}
+  const ps=await pushSettings();if(ps){changed=true;if(ps==='merged')setTimeout(()=>{redraw();if(S.mode==='plan')renderCats()})}
+  const news=big.some(n=>!TOOBIG.includes(n));TOOBIG=big;S.sy.at=Date.now();syncOK();if(news)toast(SYNCERR)}
  catch(e){setSync(navigator.onLine===false||/offline|network|unavailable/i.test(e.code||e.message)?'offline':'error',e)}
  finally{PUSHING=false;if(changed)save();if(PUSHAGAIN){PUSHAGAIN=false;syncKick()}}}
-addEventListener('online',()=>{if(linked())pushAll()});
-setInterval(()=>{if(linked()&&SYNCST!=='on'&&SYNCST!=='signedout'&&!PUSHING)pushAll()},60000);
+const retrySync=()=>{if(!linked()||SYNCST==='signedout')return;if(!AUTH)bootSync();else if(!PUSHING)pushAll()};
+addEventListener('online',retrySync);setInterval(()=>{if(SYNCST!=='on')retrySync()},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SYNCST!=='on')retrySync()});
+/* what hasn't reached the account yet */
+function unsynced(){if(!linked())return[];const l=S.binders.filter(b=>hstr(bj(b))!==S.sy.h[b.id]).map(b=>`"${b.name}"`);const m=MKB?.m||{};if(Object.keys(S.status).some(k=>m[k]!==S.status[k])||Object.keys(m).some(k=>!(k in S.status)))l.push('owned and wanted marks');if(hstr(JSON.stringify(pickSettings()))!==S.sy.sh)l.push('categories and settings');return l}
+async function flushSync(ms=8000){const end=Date.now()+ms;if(dirty)saveNow();clearTimeout(PUSHT);while(Date.now()<end&&unsynced().length){if(!AUTH||!USER||!MKB)break;await Promise.race([pushAll(),new Promise(r=>setTimeout(r,Math.max(0,end-Date.now())))]);if(SYNCST==='offline')break;if(SYNCST==='error'&&!PUSHING)break;await new Promise(r=>setTimeout(r,150))}return unsynced()}
+/* another tab saved: take its changes so this tab doesn't overwrite them. Each tab keeps its own page, selection and view. */
+addEventListener('storage',e=>{if(e.key!==LS||!e.newValue||dirty)return;let j;try{j=cleanState(JSON.parse(e.newValue))}catch(x){return}if((j._t||0)<=(S._t||0))return;
+ const own={cur:S.cur,sel:S.sel,mode:S.mode,tab:S.tab,view:S.view,filter:S.filter,plan:S.plan,split:S.split},old=S.binders,ids=new Set(j.binders.map(b=>b.id)),order=j.binders.map(b=>b.id),list=j.binders;delete j.binders;
+ S=Object.assign(newState(),j,own,{binders:old.filter(b=>ids.has(b.id))});for(const b of list)adopt(b.id,b);S.binders.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));if(!S.binders.some(b=>b.id===S.cur)){S.cur=S.binders[0]?.id||null;S.sel=null}
+ regStateVersions();applyTheme();if(linked()){loadBase();loadMkb();DB.get(stKey()).then(v=>{STB=v||STB});if(!AUTH)bootSync()}else{stopSync();renderAcct()}redraw();if(S.mode==='plan')renderPlan()});
 
 /* first sign-in on this device: bring the account's binders and this device's binders together */
 const hasLocalData=()=>S.binders.some(b=>(b.slots||[]).some(s=>s&&filled(s)))||Object.keys(S.status||{}).length>0;
 async function remoteState(){const [bs,mk,st]=await Promise.all([FBX.getDocs(FBX.collection(FDB,'users',USER.uid,'binders')),FBX.getDoc(fref('data','marks')),FBX.getDoc(fref('data','settings'))]);
  return{binders:bs.docs.map(d=>({id:d.id,...d.data()})),marks:mk.exists()?mk.data():{m:{},o:{}},settings:st.exists()?st.data():null}}
-async function attach(username,mode){ATTACHING=true;try{const R=await remoteState();
- if(mode==='cloud'){await DB.set('snap:'+today()+'-before-sync',{t:Date.now(),json:JSON.stringify(S)});S.binders=[];S.status={};S.ownedAt={}}
+async function attach(username,mode){ATTACHING=true;try{const R=await remoteState();const again=S.sy?.uid===USER.uid; // signing in again on a device that already synced with this account
+ const base=new Map(),pre='sync:base:'+USER.uid+':';for(const [k,v] of await DB.entries(pre))base.set(k.slice(pre.length),v);const mk0=again?await DB.get('sync:mk:'+USER.uid):null,st0=again?await DB.get('sync:st:'+USER.uid):null;
+ if(mode==='cloud'){await DB.set('snap:'+today()+'-before-sync',{t:Date.now(),json:JSON.stringify(S)});S.binders=[];S.status={};S.ownedAt={};S.cats=[];delete S.mpre;delete S.mpreDef;delete S.xov;delete S.rimg}
  S.sy={uid:USER.uid,user:username,email:USER.email||'',rev:{},h:{},sh:'',at:0};
- for(const r of R.binders){let rb;try{rb=JSON.parse(r.j)}catch(e){continue}const i=S.binders.findIndex(b=>b.id===r.id);
-  if(i<0){S.binders.push(rb)}else{const lj=JSON.stringify(S.binders[i]);if(lj!==r.j){const copy=JSON.parse(lj);copy.id=uid();copy.name=(copy.name||'Binder')+' (this device\'s copy)';S.binders.splice(i+1,0,copy)}S.binders[i]=rb}
-  S.sy.rev[r.id]=r.rev;S.sy.h[r.id]=hstr(r.j);DB.set('sync:base:'+USER.uid+':'+r.id,r.j)}
- const rm=R.marks.m||{},ro=R.marks.o||{};S.status??={};S.ownedAt??={};
- for(const k in rm){if(S.status[k]==='h'&&rm[k]!=='h')continue;S.status[k]=rm[k];if(ro[k])S.ownedAt[k]=ro[k]}
+ for(const r of R.binders){const rb=parseBinder(r.j);if(!rb)continue;rb.id=r.id;const rj=bj(rb);const i=S.binders.findIndex(b=>b.id===r.id);
+  if(i<0)adopt(r.id,rb);else{const lj=bj(S.binders[i]);if(lj!==rj){const m=base.has(r.id)?merge3(base.get(r.id),lj,rj):null;
+   if(m)adopt(r.id,m);else{const copy=JSON.parse(lj);copy.id=uid();copy.at=0;copy.name=(copy.name||'Binder')+' (this device\'s copy)';S.binders.splice(i+1,0,copy);adopt(r.id,rb)}}}
+  S.sy.rev[r.id]=r.rev;S.sy.h[r.id]=hstr(rj);DB.set(pre+r.id,rj)}
+ const rm=cleanMarks(R.marks.m),ro=cleanTimes(R.marks.o);S.status??={};S.ownedAt??={};
+ if(mk0?.m){for(const k in mk0.m)if(!(k in rm)&&S.status[k]===mk0.m[k])delete S.status[k]}
+ for(const k in rm){if(mk0?.m){if((S.status[k]??null)!==(mk0.m[k]??null))continue}else if(S.status[k]==='h'&&rm[k]!=='h')continue;S.status[k]=rm[k];if(ro[k])S.ownedAt[k]=ro[k]}
  await DB.set('sync:mk:'+USER.uid,{m:{...rm},o:{...ro}});
- if(R.settings?.j){try{Object.assign(S,JSON.parse(R.settings.j));S.sy.sh=hstr(R.settings.j)}catch(e){}if(typeof applyTheme==='function')applyTheme()}
- if(!S.binders.length&&!R.binders.length)S.binders=[];if(S.binders.length&&!S.binders.some(b=>b.id===S.cur))S.cur=S.binders[0].id;
+ if(R.settings?.j){try{const o=cleanSet(JSON.parse(R.settings.j)),mine=pickSettings();const m=st0?mergeSet(st0,mine,o):mergeSet({},o,mine);setSTB(o);useSet(m)}catch(e){}}
+ if(mode==='cloud'&&!S.binders.length)S.binders.push(blankBinder());regStateVersions();
+ if(S.binders.length&&!S.binders.some(b=>b.id===S.cur))S.cur=S.binders[0].id;
  S.sel=null;save();render();await startSync()}finally{ATTACHING=false}}
 
 /* ---------- accounts ---------- */
@@ -2158,9 +2268,10 @@ function wRender(){const w=$('#wBody');const nb=S.binders.filter(b=>(b.slots||[]
  done:()=>`<div class="whero"><span class="lens big ok" aria-hidden="true"></span><h2>You're all set, @${esc(S.sy?.user||'')}</h2><p>Your binders now sync to your account. Sign in with the same email on your other devices and they'll appear there too.</p></div>
   ${IOS&&!STANDALONE?iosTip():''}<div class="wact"><button type="button" class="pri" data-w="close">Start sorting</button></div>`};
  w.innerHTML=(H[WSTEP]||H.start)();$('#wBack').hidden=!['signup','signin'].includes(WSTEP);$('#wClose').hidden=WSTEP==='name'||WSTEP==='merge'}
-async function wBusy(btn,fn){if(WBUSY)return;WBUSY=true;const t=btn?.textContent;if(btn){btn.disabled=true;btn.textContent='Working…'}wErr('');try{await fn()}catch(e){wErr(aerr(e))}finally{WBUSY=false;if(btn&&btn.isConnected){btn.disabled=false;btn.textContent=t}}}
+async function wBusy(btn,fn){if(WBUSY)return;WBUSY=true;const t=btn?.textContent;if(btn){btn.disabled=true;btn.textContent='Working…'}wErr('');try{await fn()}catch(e){wErr(aerr(e))}finally{WBUSY=false;if(linked()&&USER&&USER.uid===S.sy.uid&&!UNSUB.length)startSync();if(btn&&btn.isConnected){btn.disabled=false;btn.textContent=t}}}
 async function afterSignIn(){const p=await myProfile();if(!p){WSTEP='name';wRender();return}await linkDevice(p.username)}
-async function linkDevice(username){const R=await remoteState();if(R.binders.length&&hasLocalData()){S._pendingUser=username;WSTEP='merge';wRender();return}
+async function linkDevice(username){if(S.sy?.uid===USER.uid){await attach(username,'merge');WSTEP='done';wRender();return}
+ const R=await remoteState();if(R.binders.length&&hasLocalData()){S._pendingUser=username;WSTEP='merge';wRender();return}
  await attach(username,R.binders.length&&!hasLocalData()?'cloud':'merge');WSTEP='done';wRender()}
 $('#welcome').addEventListener('click',async e=>{const t=e.target.closest('[data-w]');if(!t)return;const a=t.dataset.w;
  if(a.startsWith('go:')){WSTEP=a.slice(3);wRender();return}
@@ -2189,17 +2300,24 @@ function renderAcct(){const btn=$('#btnAcct');const st=linked()?SYNCST:'off';
  box.innerHTML=`<p style="margin:0">Signed in as <b>@${esc(S.sy.user)}</b>${S.sy.email?` <span class="mute">(${esc(S.sy.email)})</span>`:''}</p><p class="small" style="margin:0"><span class="dot ${esc(SYNCST)}"></span>${msg}</p>
   <div class="row">${SYNCST==='signedout'?'<button type="button" class="pri" data-acct="signin">Sign in again</button>':'<button type="button" data-acct="now">Sync now</button>'}<button type="button" data-acct="out">Sign out</button></div>
   <details class="small"><summary>Delete account</summary><p class="small mute" style="margin:6px 0">Deletes your account and the binders saved in it. The binders on this device stay here. This can't be undone.</p>
-  <label>Type your password to confirm (leave empty if you use Google) <input type="password" id="delPw" autocomplete="current-password"></label><button type="button" class="danger" data-acct="delete" style="margin-top:8px">Delete my account</button></details>`}
+  <label>Type your password to confirm (leave empty if you sign in with Google; a Google window will ask you) <input type="password" id="delPw" autocomplete="current-password"></label><button type="button" class="danger" data-acct="delete" style="margin-top:8px">Delete my account</button></details>`}
 $('#dlgSettings').addEventListener('click',async e=>{const t=e.target.closest('[data-acct]');if(!t)return;const a=t.dataset.acct;
  if(a==='signup'||a==='signin'){$('#dlgSettings').close();wOpen(a);return}
  if(a==='now'){pushAll();return}
- if(a==='out'){const keep=confirm('Sign out on this device?\n\nOK: sign out and keep the binders on this device (they stop syncing).\nCancel: stay signed in.');if(!keep)return;
-  stopSync();try{await fbInit();await FBX.signOut(AUTH)}catch(x){}const wipe=confirm('Also remove the binders from this device? Choose this on a shared computer. They stay safe in your account.');
-  if(wipe){await DB.set('snap:'+today()+'-before-signout',{t:Date.now(),json:JSON.stringify(S)});S.binders=[];S.status={};S.ownedAt={}}S.sy=null;save();render();renderAcct();toast(wipe?'Signed out and cleared this device':'Signed out. Your binders stay on this device.');return}
+ if(a==='out'){if(!confirm('Sign out on this device?\n\nOK: sign out.\nCancel: stay signed in.'))return;
+  busy(true,'Signing out','Sending your last changes to your account…',.5);let left;try{left=await flushSync()}finally{busy(false)}
+  const wipe=confirm('Also remove the binders from this device? Choose this on a shared computer.\n\n'+(left.length?`NOT SAVED TO YOUR ACCOUNT YET: ${left.slice(0,4).join(', ')}${left.length>4?` and ${left.length-4} more`:''}. If you press OK, those changes are lost. Press Cancel to keep everything on this device.`:'Everything is saved in your account. OK removes your binders, marks, snapshots and API keys from here. Cancel keeps them.'));
+  stopSync();try{await fbInit();await FBX.signOut(AUTH)}catch(x){}
+  if(wipe){const keep={theme:S.theme,welcomed:1,seenVer:S.seenVer,iosHintOff:S.iosHintOff,schema:S.schema};clearTimeout(saveT);clearTimeout(fileT);FS=null;FS_OK=false;await DB.clearPersonal();BASE.clear();MKB=null;STB=null;S=Object.assign(newState(),keep);const b=blankBinder();S.binders=[b];S.cur=b.id;MS.clear();renderMsBar();S._snap=today()}
+  S.sy=null;TOOBIG=[];save();render();if(S.mode==='plan')setMode('plan');renderAcct();renderProf();toast(wipe?'Signed out and cleared this device':'Signed out. Your binders stay on this device.');return}
  if(a==='delete'){if(!confirm(`Delete the account @${S.sy.user} and every binder saved in it? The binders on this device stay. This can't be undone.`))return;
   try{busy(true,'Deleting your account','',.5);await fbInit();await AUTHWAIT;if(!USER)throw new Error('Sign in again first.');
-   const pw=$('#delPw')?.value;if(pw&&USER.email)await FBX.reauthenticateWithCredential(USER,FBX.EmailAuthProvider.credential(USER.email,pw));
-   stopSync();const bs=await FBX.getDocs(FBX.collection(FDB,'users',USER.uid,'binders'));const b=FBX.writeBatch(FDB);for(const d of bs.docs)b.delete(d.ref);
+   // Prove who you are first, so the account can't end up half deleted
+   const pw=$('#delPw')?.value,ways=(USER.providerData||[]).map(p=>p.providerId);
+   if(pw&&USER.email)await FBX.reauthenticateWithCredential(USER,FBX.EmailAuthProvider.credential(USER.email,pw));
+   else if(ways.includes('google.com')&&canGoogle()){const id=USER.uid;const c=await FBX.signInWithPopup(AUTH,new FBX.GoogleAuthProvider());if(c.user.uid!==id)throw new Error('That was a different Google account, so nothing was deleted. Sign in to the right one and try again.')}
+   else throw new Error('Type your password first. Nothing was deleted.');
+   stopSync();const bs=await FBX.getDocs(FBX.collection(FDB,'users',USER.uid,'binders'));for(let i=0;i<bs.docs.length;i+=400){const p=FBX.writeBatch(FDB);for(const d of bs.docs.slice(i,i+400))p.delete(d.ref);await p.commit()}const b=FBX.writeBatch(FDB);
    b.delete(fref('data','marks'));b.delete(fref('data','settings'));b.delete(FBX.doc(FDB,'usernames',S.sy.user));b.delete(FBX.doc(FDB,'users',USER.uid));await b.commit();
    await FBX.deleteUser(USER);S.sy=null;save();render();renderAcct();toast('Your account was deleted. The binders on this device are still here.')}
   catch(x){toast('Couldn\'t delete the account: '+aerr(x));if(linked())startSync()}finally{busy(false)}}});
@@ -2207,7 +2325,7 @@ $('#btnAcct').onclick=()=>{if(!linked()||SYNCST==='signedout'){wOpen(linked()?'s
 setInterval(()=>{if(linked()&&!$('#dlgSettings').open)return;renderAcct()},30000);
 /* start */
 renderAcct();
-if(linked())setTimeout(()=>fbInit().catch(e=>setSync('offline',e)),300);
+if(linked())setTimeout(bootSync,300);
 if(location.hash==='#join')setTimeout(()=>wOpen(linked()?'done':'start'),0);
 else if(!S.welcomed&&!linked()&&!hasLocalData()&&/^https?:$/.test(location.protocol))setTimeout(()=>wOpen('start'),0);
 addEventListener('hashchange',()=>{if(location.hash==='#join')wOpen(linked()?'done':'start')});

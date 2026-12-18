@@ -1,8 +1,24 @@
 {
- "version": 24,
+ "version": 25,
  "date": "2026-12-18",
- "title": "Accounts and sync",
+ "title": "Safer saving and sync",
  "notes": [
+  {
+   "v": 25,
+   "d": "2026-12-18",
+   "t": "Safer saving and sync",
+   "n": [
+    "Turning pages no longer syncs. Each device keeps its own place, so browsing on your phone and PC can't create duplicate binders.",
+    "Delete always removes the binder you opened, even if another device changes it at that moment.",
+    "Loading a profile file or snapshot while signed in now asks whether to add it to your binders or replace everything on every device.",
+    "Categories and presets made on different devices are combined instead of overwriting each other.",
+    "Changes are saved when you switch apps on iPhone, and the newest copy always loads, even if the browser's storage filled up.",
+    "Signing out sends your last changes first and tells you if anything hasn't been saved. Clearing a shared computer now removes snapshots and API keys too.",
+    "Sync starts again by itself if the app was opened without signal. A binder that's too big to sync no longer holds up the others.",
+    "Rebuilding a master set keeps the day each card was added, so price charts stay right.",
+    "Every binder is checked when it's loaded or synced, ready for sharing with friends."
+   ]
+  },
   {
    "v": 24,
    "d": "2026-12-18",

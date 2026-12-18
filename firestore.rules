@@ -16,7 +16,8 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['uid', 'at'])
         && request.resource.data.uid == request.auth.uid
         && getAfter(userDoc()).data.username == name;
-      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+      // A name is only freed together with the account, so nobody can take over the name of an account that still exists.
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid && !existsAfter(userDoc());
     }
 
     // users/{uid} -> { username, created }. The username can't be changed here.
