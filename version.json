@@ -1,8 +1,18 @@
 {
- "version": 21,
+ "version": 22,
  "date": "2026-12-18",
- "title": "Install it and get updates",
+ "title": "Dialogs fit your phone",
  "notes": [
+  {
+   "v": 22,
+   "d": "2026-12-18",
+   "t": "Dialogs fit your phone",
+   "n": [
+    "Windows like Data & backup no longer slide sideways on iPhone.",
+    "The Save and Close buttons now stay at the bottom of the window while you scroll, above Safari's toolbar.",
+    "Long windows fit the visible screen, even when Safari's address bar is showing."
+   ]
+  },
   {
    "v": 21,
    "d": "2026-12-18",
