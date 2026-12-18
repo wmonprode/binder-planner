@@ -1,8 +1,21 @@
 {
- "version": 23,
+ "version": 24,
  "date": "2026-12-18",
- "title": "Master sets your way",
+ "title": "Accounts and sync",
  "notes": [
+  {
+   "v": 24,
+   "d": "2026-12-18",
+   "t": "Accounts and sync",
+   "n": [
+    "Create a free account to keep your binders on every device: changes on your phone show up on your PC within seconds, and the other way round.",
+    "Only you can read or change your binders. Friends will see your username, never your email.",
+    "New welcome page for first-time visitors, also at the #join link, to share with friends.",
+    "Everything still saves on your device first and works offline; it syncs when you're back online.",
+    "If the same binder changes on two devices while offline, both versions are kept.",
+    "Account panel in Data & backup: sync status, sign out (optionally clearing a shared computer) and delete account."
+   ]
+  },
   {
    "v": 23,
    "d": "2026-12-18",

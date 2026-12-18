@@ -423,6 +423,37 @@ label.rxset{display:flex;gap:8px;align-items:center;margin:10px 0 2px;font-weigh
 .plist{margin:6px 0 0;padding-left:18px;max-height:40vh;overflow:auto;font-size:13px}
 .plist .own{color:var(--ok,#1a7f37);font-weight:600}
 .warnbox{background:light-dark(#fff6e0,#2c2414);border-radius:8px;padding:8px 10px;margin:0}
+
+/* v24 accounts */
+#btnAcct{position:relative}
+#btnAcct::after{content:'';position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#9aa0a6;box-shadow:0 0 0 2px var(--dex)}
+#btnAcct[data-st=on]::after{background:#34c759}#btnAcct[data-st=syncing]::after{background:#ffcc00}#btnAcct[data-st=offline]::after,#btnAcct[data-st=signedout]::after{background:#ff9f0a}#btnAcct[data-st=error]::after{background:#ff3b30}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#9aa0a6;vertical-align:1px}.dot.on{background:#34c759}.dot.syncing{background:#ffcc00}.dot.offline,.dot.signedout{background:#ff9f0a}.dot.error{background:#ff3b30}
+.welcome{position:fixed;inset:0;z-index:50;background:light-dark(rgba(245,246,248,.97),rgba(14,15,18,.97));overflow-y:auto;overscroll-behavior:contain;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+html.wopen{overflow:hidden}
+.wcard{max-width:440px;margin:0 auto;background:var(--panel);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.18);padding:16px 22px 24px;display:grid;gap:14px;border-top:6px solid var(--dex)}
+.wtop{display:flex;align-items:center;min-height:32px}.wtop .grow{flex:1}
+.wx{border:0;background:none;box-shadow:none;font-size:18px;min-height:32px;width:36px;padding:0;color:var(--mute)}
+#wBody{display:grid;gap:12px}
+#wBody h1{font-size:26px;margin:6px 0 0}#wBody h2{font-size:21px;margin:0}#wBody p{margin:0;line-height:1.5}
+.whero{display:grid;justify-items:center;text-align:center;gap:8px}
+.lens.big{width:64px;height:64px;box-shadow:0 0 0 5px #fff,0 0 0 6px rgba(0,0,0,.2),inset 0 -4px 8px rgba(0,0,0,.25)}
+.lens.big.ok{background:radial-gradient(circle at 35% 32%,#eaffef 0 12%,#7be39a 22%,#21a05a 52%,#0e6b3a 100%)}
+.wfeat{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.wfeat li{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.45}
+.wact{display:grid;gap:8px}.wact button{min-height:46px;font-size:16px}
+.wlink{border:0;background:none;box-shadow:none;color:var(--dex);font-size:14.5px;min-height:36px;padding:4px 0;justify-content:center}
+.wsmall{font-size:12.5px;color:var(--mute);margin-top:-6px!important}
+.wtip{background:light-dark(#eef6ff,#14202e);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.werr{color:#d70015;background:light-dark(#fff0f0,#2e1416);border-radius:10px;padding:8px 10px;font-size:14px}
+#wBody label{display:grid;gap:5px;font-size:13.5px;color:var(--mute)}
+#wBody input{font-size:16px;min-height:44px;width:100%;max-width:100%;color:var(--ink)}
+.pw{display:flex;gap:6px}.pw input{flex:1;min-width:0}.wshow{flex:none;min-height:44px}
+.wgoogle{min-height:46px;font-size:16px;gap:10px;background:#fff;color:#1f1f1f;border-color:#dadce0}
+.wor{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12.5px}.wor::before,.wor::after{content:'';flex:1;height:1px;background:var(--line)}
+.wchoice{display:grid;gap:10px}.wchoice button{display:grid;gap:4px;text-align:left;justify-content:stretch;padding:12px 14px;min-height:0;white-space:normal}
+.wchoice button span{font-size:13px;font-weight:400;opacity:.85;line-height:1.4}
+#acctBox .row{margin-top:8px}
 </style>
 </head>
 <body>
@@ -430,6 +461,7 @@ label.rxset{display:flex;gap:8px;align-items:center;margin:10px 0 2px;font-weigh
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
  <symbol id="i-out" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+ <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .4-8A6 6 0 0 0 6.3 9.2 4.7 4.7 0 0 0 7 18.5z"/></symbol>
  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
  <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
  <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
@@ -445,6 +477,7 @@ label.rxset{display:flex;gap:8px;align-items:center;margin:10px 0 2px;font-weigh
   <span class="grow"></span>
   <button class="new ib" id="btnNew" title="New binder"><svg class="ic"><use href="#i-plus"/></svg><span class="lab">New binder</span></button>
   <button id="btnExport" class="bonly ib" title="Export, print or download"><svg class="ic"><use href="#i-out"/></svg><span class="lab">Export</span></button>
+  <button id="btnAcct" class="ib" title="Sign in to sync"><svg class="ic"><use href="#i-cloud"/></svg><span class="lab">Sign in</span></button>
   <button id="btnSettings" class="ib" title="Data &amp; backup"><svg class="ic"><use href="#i-db"/></svg><span class="lab">Data &amp; backup</span></button>
 </header>
 <div id="updBar" hidden role="status"></div><div id="iosBar" hidden></div><div id="saveBar" hidden></div>
@@ -681,6 +714,8 @@ label.rxset{display:flex;gap:8px;align-items:center;margin:10px 0 2px;font-weigh
 
 <dialog id="dlgSettings"><form method="dialog">
   <h2>Data &amp; backup</h2>
+  <h3 class="sub" style="margin:4px 0 -4px">Account</h3>
+  <div id="acctBox" class="profbox"></div>
   <label>Version to aim for in new pockets <select id="sPref">
     <option value="rev">Reverse holo first (then holo, then normal)</option>
     <option value="std">Standard: holo or normal</option>
@@ -721,6 +756,7 @@ label.rxset{display:flex;gap:8px;align-items:center;margin:10px 0 2px;font-weigh
   <div class="zwrap"><button type="button" class="zbtn" id="zPrev" aria-label="Previous card">‹</button><div class="zimg" id="zImg"></div><div class="zinfo" id="zInfo"></div><button type="button" class="zbtn" id="zNext" aria-label="Next card">›</button></div>
   <button type="button" id="zClose" class="zclose" aria-label="Close">✕</button>
 </dialog>
+<section id="welcome" class="welcome" hidden aria-label="Welcome to Binder Planner"><div class="wcard"><div class="wtop"><button type="button" id="wBack" class="wlink" hidden>‹ Back</button><span class="grow"></span><button type="button" id="wClose" class="wx" aria-label="Close">✕</button></div><div id="wBody"></div></div></section>
 <div id="busy" role="status" popover="manual"><div><b id="busyT">Working…</b><div class="small mute" id="busyS"></div><div class="bar"><i id="busyB" style="width:0"></i></div></div></div>
 <div id="toast" role="status" aria-live="polite" popover="manual"></div>
 <div id="print"></div>
@@ -763,7 +799,7 @@ const MS=new Set();let MSMODE=false,MSANCHOR=null,DRAG=null,flipT=null;
 function syncOwnedAt(){S.ownedAt??={};const now=Date.now();for(const k in S.status)if(S.status[k]==='h'&&!S.ownedAt[k])S.ownedAt[k]=now;for(const k in S.ownedAt)if(S.status[k]!=='h')delete S.ownedAt[k]}
 let saveT,dirty=false;function save(){dirty=true;clearTimeout(saveT);saveT=setTimeout(()=>{syncOwnedAt();const json=JSON.stringify(S);let ok=true;try{localStorage.setItem(LS,json)}catch(e){ok=false}
   DB.set('state',{t:Date.now(),json});if(!ok)toast('This browser\'s quick storage is full; your data was saved to its database instead. Save a profile file to be safe.');
-  dirty=false;S._changed=Date.now();schedFileSave();dailySnap(json);renderSaveBar()},150)}
+  dirty=false;S._changed=Date.now();schedFileSave();dailySnap(json);renderSaveBar();if(typeof syncKick==='function')syncKick()},150)}
 addEventListener('beforeunload',e=>{if(dirty){clearTimeout(saveT);syncOwnedAt();try{localStorage.setItem(LS,JSON.stringify(S))}catch(x){}}});
 const DB={p:null,open(){return this.p??=new Promise(r=>{try{const q=indexedDB.open('binderPlannerCache',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})},
  async get(k){const d=await this.open();if(!d)return;return new Promise(r=>{try{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}})},
@@ -1741,7 +1777,7 @@ $('#fOwn').addEventListener('submit',async e=>{if(e.submitter?.value!=='ok')retu
 
 
 /* ---------- version, updates, What's new, Home Screen install ---------- */
-const APP_VER=23,NOTES=[{"v": 23, "d": "2026-12-18", "t": "Master sets your way", "n": ["Build a master set now has five levels, each with a short description: Base, Complete, Master, Grandmaster and Completionist.", "Tick exactly what to include: reverse holos, pattern reverses, stamped versions, box and blister exclusives, error cards, jumbos, and same-name reprints from later sets (like Ascended Heroes), which you can untick one by one.", "Rarity checklist split into Pokémon, Trainer and Energy. For example, keep Trainer special illustration rares but skip the Pokémon ones.", "Keep full arts, golds, illustration rares and promos next to the regular card with the same name.", "Save your mix as a named preset and make it the default. Rebuild an existing master set from Binder settings, with a preview of what changes and Undo.", "Fixed: Ascended Heroes cards with two pattern reverses (Energy and a ball, or Team Rocket) now show both."]}, {"v": 22, "d": "2026-12-18", "t": "Dialogs fit your phone", "n": ["Windows like Data & backup no longer slide sideways on iPhone.", "The Save and Close buttons now stay at the bottom of the window while you scroll, above Safari's toolbar.", "Long windows fit the visible screen, even when Safari's address bar is showing."]}, {"v": 21, "d": "2026-12-18", "t": "Install it and get updates", "n": ["The planner now lives at a web address, so everyone always has the latest version.", "When an update is out, a bar at the top says so. Reload to get it, and see what changed under What's new.", "On iPhone, add it to your Home Screen (Share, then Add to Home Screen). It opens like an app and keeps your binders saved.", "Works offline after your first visit. Card pictures you've already seen stay available.", "Your version number and these notes are under Data & backup."]}, {"v": 20, "d": "2026-12-18", "t": "Mark many cards owned or not owned", "n": ["New Mark owned / not owned button next to Price charts. Set a whole binder, the pages on screen, selected pockets or every binder at once.", "It can also clear the marks an imported binder put on the wrong version of a card.", "Everything can be undone right after."]}, {"v": 19, "d": "2026-12-18", "t": "Japanese and Chinese cards", "n": ["Plan view now has English, Japanese and Simplified Chinese blocks. Switch each on or off; ones that are off fold away.", "Regional exclusives: mix in cards whose art was never printed in English, from the same eras you've picked.", "Japanese and Chinese cards can go in binders and show JP or CN badges (with a star when the art is exclusive)."]}, {"v": 18, "d": "2026-12-17", "t": "New look and fixes", "n": ["Cleaner Pokédex-style design. The open binder fits your screen, with a spine between the pages.", "Binders can be duplicated or deleted (with Undo) from Binder settings.", "Undo for replacing, emptying and removing cards. Pressing Enter in a dialog now saves it.", "Light or dark theme under Data & backup. Fixed the PNG export and messages hidden behind dialogs."]}],UPDATE_URL="https://wmonprode.github.io/binder-planner/",SCHEMA=1;
+const APP_VER=24,NOTES=[{"v": 24, "d": "2026-12-18", "t": "Accounts and sync", "n": ["Create a free account to keep your binders on every device: changes on your phone show up on your PC within seconds, and the other way round.", "Only you can read or change your binders. Friends will see your username, never your email.", "New welcome page for first-time visitors, also at the #join link, to share with friends.", "Everything still saves on your device first and works offline; it syncs when you're back online.", "If the same binder changes on two devices while offline, both versions are kept.", "Account panel in Data & backup: sync status, sign out (optionally clearing a shared computer) and delete account."]}, {"v": 23, "d": "2026-12-18", "t": "Master sets your way", "n": ["Build a master set now has five levels, each with a short description: Base, Complete, Master, Grandmaster and Completionist.", "Tick exactly what to include: reverse holos, pattern reverses, stamped versions, box and blister exclusives, error cards, jumbos, and same-name reprints from later sets (like Ascended Heroes), which you can untick one by one.", "Rarity checklist split into Pokémon, Trainer and Energy. For example, keep Trainer special illustration rares but skip the Pokémon ones.", "Keep full arts, golds, illustration rares and promos next to the regular card with the same name.", "Save your mix as a named preset and make it the default. Rebuild an existing master set from Binder settings, with a preview of what changes and Undo.", "Fixed: Ascended Heroes cards with two pattern reverses (Energy and a ball, or Team Rocket) now show both."]}, {"v": 22, "d": "2026-12-18", "t": "Dialogs fit your phone", "n": ["Windows like Data & backup no longer slide sideways on iPhone.", "The Save and Close buttons now stay at the bottom of the window while you scroll, above Safari's toolbar.", "Long windows fit the visible screen, even when Safari's address bar is showing."]}, {"v": 21, "d": "2026-12-18", "t": "Install it and get updates", "n": ["The planner now lives at a web address, so everyone always has the latest version.", "When an update is out, a bar at the top says so. Reload to get it, and see what changed under What's new.", "On iPhone, add it to your Home Screen (Share, then Add to Home Screen). It opens like an app and keeps your binders saved.", "Works offline after your first visit. Card pictures you've already seen stay available.", "Your version number and these notes are under Data & backup."]}, {"v": 20, "d": "2026-12-18", "t": "Mark many cards owned or not owned", "n": ["New Mark owned / not owned button next to Price charts. Set a whole binder, the pages on screen, selected pockets or every binder at once.", "It can also clear the marks an imported binder put on the wrong version of a card.", "Everything can be undone right after."]}, {"v": 19, "d": "2026-12-18", "t": "Japanese and Chinese cards", "n": ["Plan view now has English, Japanese and Simplified Chinese blocks. Switch each on or off; ones that are off fold away.", "Regional exclusives: mix in cards whose art was never printed in English, from the same eras you've picked.", "Japanese and Chinese cards can go in binders and show JP or CN badges (with a star when the art is exclusive)."]}, {"v": 18, "d": "2026-12-17", "t": "New look and fixes", "n": ["Cleaner Pokédex-style design. The open binder fits your screen, with a spine between the pages.", "Binders can be duplicated or deleted (with Undo) from Binder settings.", "Undo for replacing, emptying and removing cards. Pressing Enter in a dialog now saves it.", "Light or dark theme under Data & backup. Fixed the PNG export and messages hidden behind dialogs."]}],UPDATE_URL="https://wmonprode.github.io/binder-planner/",SCHEMA=1;
 const APP_BASE=/^https?:$/.test(location.protocol)?new URL('.',location.href).href:(UPDATE_URL?UPDATE_URL.replace(/[^/]*$/,''):'');
 S.schema??=SCHEMA;
 function newsHTML(list,cur){return list.map(n=>`<h3>${esc(n.t)} <span class="mono">v${n.v} · ${esc(n.d)}</span>${n.v===cur?' <span class="now">You have this</span>':''}</h3><ul>${n.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
@@ -1762,7 +1798,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 $('#btnNews').onclick=()=>showNews(NOTES);$('#btnUpd').onclick=()=>checkUpdate(true);$('#verNo').textContent='v'+APP_VER;
 document.addEventListener('click',e=>{if(e.target.closest('[data-loadprof]'))$('#pLoadFile').click()});
 {const hasData=S.binders.some(b=>(b.slots||[]).some(filled));const seen=S.seenVer??(hasData?APP_VER-1:APP_VER);
- if(seen<APP_VER){S.seenVer=APP_VER;save();setTimeout(()=>showNews(NOTES.filter(n=>n.v>seen),`Updated to version ${APP_VER}`),600)}else if(S.seenVer!==APP_VER){S.seenVer=APP_VER;save()}}
+ if(seen<APP_VER){S.seenVer=APP_VER;save();setTimeout(()=>{if($('#welcome').hidden)showNews(NOTES.filter(n=>n.v>seen),`Updated to version ${APP_VER}`)},600)}else if(S.seenVer!==APP_VER){S.seenVer=APP_VER;save()}}
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const STANDALONE=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 function renderIosBar(){const bar=$('#iosBar');if(!(IOS&&!STANDALONE&&/^https?:$/.test(location.protocol))||S.iosHintOff){bar.hidden=true;return}bar.hidden=false;
@@ -1835,7 +1871,7 @@ $('#bRefresh').onclick=()=>{const b=editing;$('#dlgBinder').close();if(b)refresh
 /* ---------- profile: file save/load, auto-save, snapshots ---------- */
 let FS=null,FS_OK=false,fileT=null;
 const profileName=()=>'binder-planner-profile.json';
-async function profileData(){const st=JSON.parse(JSON.stringify(S));delete st.key;delete st.pptKey;delete st._changed;const ph={};for(const [k,v] of await DB.entries('ph:'))ph[k.slice(3)]=v;
+async function profileData(){const st=JSON.parse(JSON.stringify(S));delete st.key;delete st.pptKey;delete st._changed;delete st.sy;delete st._pendingUser;const ph={};for(const [k,v] of await DB.entries('ph:'))ph[k.slice(3)]=v;
  return{app:'binder-planner',kind:'profile',v:3,savedAt:new Date().toISOString(),state:st,priceHistory:ph}}
 async function writeFile(handle){const w=await handle.createWritable();await w.write(JSON.stringify(await profileData()));await w.close();S.lastFile=Date.now();S.lastFileName=handle.name;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}renderProf();renderSaveBar()}
 function schedFileSave(){if(!FS||!FS_OK)return;clearTimeout(fileT);fileT=setTimeout(()=>writeFile(FS).catch(e=>{FS_OK=false;renderProf();renderSaveBar()}),2500)}
@@ -1860,7 +1896,7 @@ async function saveProfileFile(){const data=JSON.stringify(await profileData());
 async function startAuto(){try{const h=await showSaveFilePicker({suggestedName:profileName(),types:[{description:'Binder Planner profile',accept:{'application/json':['.json']}}]});FS=h;FS_OK=true;await DB.set('fsHandle',h);await writeFile(h);toast('Auto-save is on: every change is written to '+h.name);try{await navigator.storage?.persist?.()}catch(e){}renderProf();renderSaveBar()}catch(e){if(e.name!=='AbortError')toast('Couldn\'t set up auto-save: '+e.message)}}
 async function loadProfile(j){const st=j.state||j;if(!st||!Array.isArray(st.binders))throw new Error('not a profile');if((st.schema||1)>SCHEMA){toast('This profile was saved by a newer version of the planner. Update first (Data & backup, Check for updates), then load it.');return false}
  if(!confirm(`Load this profile${j.savedAt?' saved '+new Date(j.savedAt).toLocaleString():''}? It replaces the ${S.binders.length} binder${S.binders.length===1?'':'s'}, marks and categories in this browser (${st.binders.length} binder${st.binders.length===1?'':'s'} in the file). Today's snapshot of your current data stays available under Daily snapshots.`))return false;
- const keep={key:S.key,pptKey:S.pptKey};await DB.set('snap:'+today()+'-before-load',{t:Date.now(),json:JSON.stringify(S)});S=Object.assign({},st,keep);
+ const keep={key:S.key,pptKey:S.pptKey,sy:S.sy,welcomed:1};await DB.set('snap:'+today()+'-before-load',{t:Date.now(),json:JSON.stringify(S)});S=Object.assign({},st,keep);
  if(j.priceHistory)for(const [id,v] of Object.entries(j.priceHistory)){const old=await DB.get('ph:'+id);if(!old)await DB.set('ph:'+id,v);else{for(const [ver,a] of Object.entries(v.v||{})){const m=new Map((old.v[ver]||[]).map(q=>[q[0],q]));for(const q of a)if(!m.has(q[0]))m.set(q[0],q);old.v[ver]=[...m.values()].sort((x,y)=>x[0]<y[0]?-1:1)}await DB.set('ph:'+id,old)}}
  localStorage.setItem(LS,JSON.stringify(S));await DB.set('state',{t:Date.now(),json:JSON.stringify(S)});location.reload();return true}
 $('#pSaveFile').onclick=saveProfileFile;$('#pAuto').onclick=startAuto;
@@ -1985,6 +2021,197 @@ if(!S.binders.length){const b={id:uid(),name:'My binder',mode:'custom',rows:3,co
 applyTheme();render();if(S.mode==='plan')setMode('plan');
 loadSets().then(()=>{fillSetSelect($('#qset'),true);fillSetSelect($('#bSet'));if(S.mode==='plan')renderPlan()}).catch(()=>{$('#hint').insertAdjacentHTML('afterbegin',`<div class="empty-hint"><p><b>Can't reach the card sites from here.</b> If this page is open in a preview pane (like inside the Claude app), download the file and open it in Chrome, Edge or Firefox. Preview panes block outside websites. Otherwise, check your internet connection.</p></div>`)});
 setTimeout(loadErrors,1500);
+/* ---------- v24: accounts and cloud sync (Firebase). Binders stay on the device first; changes sync within a few seconds. ---------- */
+const FB_CFG={apiKey:'AIzaSyCWhuRmn-PF5dCzGPCGmMl6MuH4Dyf9JCU',authDomain:'binder-planner-c9afe.firebaseapp.com',projectId:'binder-planner-c9afe',storageBucket:'binder-planner-c9afe.firebasestorage.app',messagingSenderId:'1055017111713',appId:'1:1055017111713:web:feb6abca215954d630a0e0'};
+const SYNC_KEYS=['pref','img','fam','theme','cats','mpre','mpreDef','xov','chProg','grey','plan','rimg'];
+const UNAME=/^[a-z0-9_]{3,20}$/;
+let FBA=null,AUTH=null,FDB=null,USER=null,UNSUB=[],PUSHT=null,PUSHING=false,PUSHAGAIN=false,SYNCST='off',SYNCERR='',MKB=null,AUTHWAIT=null,ATTACHING=false;
+const DEVID=(()=>{try{let d=localStorage.getItem('binderPlanner.dev');if(!d){d=uid();localStorage.setItem('binderPlanner.dev',d)}return d}catch(e){return'dev'}})();
+const hstr=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+':'+s.length};
+const linked=()=>!!(S.sy&&S.sy.uid);
+const BASE=new Map();const baseKey=id=>'sync:base:'+(S.sy?.uid||'')+':'+id;
+function setBase(id,j){if(j==null){BASE.delete(id);DB.del?.(baseKey(id));return}BASE.set(id,j);DB.set(baseKey(id),j)}
+async function loadBase(){BASE.clear();try{for(const [k,v] of await DB.entries('sync:base:'+S.sy.uid+':'))BASE.set(k.slice(('sync:base:'+S.sy.uid+':').length),v)}catch(e){}}
+/* three-way merge: keep each side's change to a different field or pocket; null when both changed the same one differently */
+function merge3(bj,lj,rj){let b,l,r;try{b=JSON.parse(bj);l=JSON.parse(lj);r=JSON.parse(rj)}catch(e){return null}const J=JSON.stringify;const out={};
+ const pick=(bv,lv,rv)=>{const B=J(bv),L=J(lv),R=J(rv);if(L===B)return[true,rv];if(R===B||R===L)return[true,lv];return[false]};
+ for(const k of new Set([...Object.keys(b),...Object.keys(l),...Object.keys(r)])){if(k==='slots')continue;const x=pick(b[k],l[k],r[k]);if(!x[0])return null;if(x[1]!==undefined)out[k]=x[1]}
+ const bs=b.slots||[],ls=l.slots||[],rs=r.slots||[],n=Math.max(bs.length,ls.length,rs.length),sl=[];
+ for(let i=0;i<n;i++){const x=pick(bs[i]??null,ls[i]??null,rs[i]??null);if(!x[0])return null;sl.push(x[1]??null)}
+ while(sl.length>Math.max(ls.length,rs.length)&&sl[sl.length-1]===null)sl.pop();out.slots=sl;return out}
+const canGoogle=()=>!(IOS&&STANDALONE);
+function loadFBX(){if(window.FBX)return Promise.resolve(window.FBX);return new Promise((res,rej)=>{const s=document.createElement('script');s.src=APP_BASE+'fb.js?v='+APP_VER;s.async=true;
+ const t=setTimeout(()=>rej(new Error('timeout')),20000);addEventListener('fbx-ready',()=>{clearTimeout(t);res(window.FBX)},{once:true});s.onerror=()=>{clearTimeout(t);rej(new Error('Couldn\'t load the sign-in code. Check your connection.'))};document.head.append(s)})}
+async function fbInit(){if(AUTH)return;const F=await loadFBX();FBA=F.initializeApp(FB_CFG);
+ AUTH=F.initializeAuth(FBA,{persistence:[F.indexedDBLocalPersistence,F.browserLocalPersistence],popupRedirectResolver:F.browserPopupRedirectResolver});
+ FDB=F.initializeFirestore(FBA,{localCache:F.memoryLocalCache()});
+ AUTHWAIT=new Promise(r=>{let first=true;F.onAuthStateChanged(AUTH,u=>{USER=u;if(first){first=false;r(u)}onAuth(u)})})}
+const fref=(...p)=>FBX.doc(FDB,'users',USER.uid,...p);
+function setSync(st,err){SYNCST=st;SYNCERR=err?(err.message||String(err)):'';renderAcct()}
+function onAuth(u){if(!linked())return;if(u&&u.uid===S.sy.uid){if(!UNSUB.length)startSync()}else{stopSync();setSync('signedout')}}
+function stopSync(){for(const f of UNSUB)try{f()}catch(e){}UNSUB=[];clearTimeout(PUSHT)}
+function syncKick(){if(!linked()||SYNCST==='signedout')return;clearTimeout(PUSHT);PUSHT=setTimeout(()=>pushAll(),2500)}
+function pickSettings(){const o={};for(const k of SYNC_KEYS)if(S[k]!==undefined)o[k]=S[k];return o}
+const mkKey=()=>'sync:mk:'+(S.sy?.uid||'');
+async function loadMkb(){MKB=(await DB.get(mkKey()))||{m:{},o:{}}}
+function saveMkb(){DB.set(mkKey(),MKB)}
+async function startSync(){if(!USER||!linked())return;stopSync();await loadMkb();await loadBase();setSync('syncing');
+ UNSUB.push(FBX.onSnapshot(FBX.collection(FDB,'users',USER.uid,'binders'),snap=>{let ch=false;
+  for(const c of snap.docChanges()){const id=c.doc.id;if(c.doc.metadata?.hasPendingWrites)continue;const i=S.binders.findIndex(x=>x.id===id),b=S.binders[i];
+   const dirty=b&&hstr(JSON.stringify(b))!==S.sy.h[id];
+   if(c.type==='removed'){if(!b){delete S.sy.rev[id];delete S.sy.h[id];continue}if(dirty){S.sy.rev[id]=0;delete S.sy.h[id];continue}
+    S.binders.splice(i,1);delete S.sy.rev[id];delete S.sy.h[id];if(S.cur===id)S.cur=S.binders[0]?.id||null;ch=true;continue}
+   const d=c.doc.data();if((S.sy.rev[id]||0)>=d.rev)continue;
+   if(dirty){const m=BASE.has(id)?merge3(BASE.get(id),JSON.stringify(b),d.j):null;if(!m)continue;S.binders[i]=m;S.sy.rev[id]=d.rev;S.sy.h[id]=hstr(d.j);setBase(id,d.j);ch=true;continue}
+   let rb;try{rb=JSON.parse(d.j)}catch(e){continue}if(i>=0)S.binders[i]=rb;else S.binders.push(rb);S.sy.rev[id]=d.rev;S.sy.h[id]=hstr(d.j);setBase(id,d.j);ch=true}
+  if(ch){save();render()}if(SYNCST!=='offline')setSync('on')},e=>setSync('error',e)));
+ UNSUB.push(FBX.onSnapshot(fref('data','marks'),s=>{if(s.metadata?.hasPendingWrites)return;const d=s.exists()?s.data():{};const m=d.m||{},o=d.o||{};let ch=false;
+  for(const k in m){const loc=S.status[k]??null,base=MKB.m[k]??null;if(loc===m[k]){if(base!==m[k]){MKB.m[k]=m[k];ch=true}continue}if(loc!==base)continue;
+   S.status[k]=m[k];MKB.m[k]=m[k];if(o[k]){S.ownedAt??={};S.ownedAt[k]=o[k];MKB.o[k]=o[k]}ch=true}
+  for(const k in MKB.m)if(!(k in m)&&(S.status[k]??null)===MKB.m[k]){delete S.status[k];delete MKB.m[k];ch=true}
+  if(ch){saveMkb();save();render()}},e=>setSync('error',e)));
+ UNSUB.push(FBX.onSnapshot(fref('data','settings'),s=>{if(s.metadata?.hasPendingWrites||!s.exists())return;const d=s.data();if(d.j==null||hstr(d.j)===S.sy.sh)return;
+  if(hstr(JSON.stringify(pickSettings()))!==S.sy.sh&&S.sy.sh)return;let o;try{o=JSON.parse(d.j)}catch(e){return}Object.assign(S,o);S.sy.sh=hstr(d.j);if(typeof applyTheme==='function')applyTheme();save();render()},e=>setSync('error',e)));
+ pushAll()}
+async function pushBinder(b,j,h){const r=fref('binders',b.id),base=S.sy.rev[b.id]||0;if(j.length>900000)throw new Error(`"${b.name}" is too big to sync (over 900 KB)`);
+ const res=await FBX.runTransaction(FDB,async tx=>{const s=await tx.get(r);const cur=s.exists()?(s.data().rev||0):0;if(cur!==base)return{conflict:true,remote:s.exists()?s.data():null};
+  tx.set(r,{j,rev:base+1,at:Date.now(),name:String(b.name||'Binder').slice(0,80),dev:DEVID});return{rev:base+1}});
+ if(res.conflict){const m=res.remote&&BASE.has(b.id)?merge3(BASE.get(b.id),j,res.remote.j):null;if(!m)return keepBoth(b,res.remote);
+  const i=S.binders.findIndex(x=>x.id===b.id);if(i>=0)S.binders[i]=m;S.sy.rev[b.id]=res.remote.rev;S.sy.h[b.id]=hstr(res.remote.j);setBase(b.id,res.remote.j);PUSHAGAIN=true;setTimeout(render);return true}
+ S.sy.rev[b.id]=res.rev;S.sy.h[b.id]=h;setBase(b.id,j);return true}
+function keepBoth(b,remote){if(!remote){S.sy.rev[b.id]=0;delete S.sy.h[b.id];PUSHAGAIN=true;return true}
+ const copy=JSON.parse(JSON.stringify(b));copy.id=uid();copy.name=(b.name||'Binder')+' (this device\'s copy)';let rb;try{rb=JSON.parse(remote.j)}catch(e){return false}
+ const i=S.binders.findIndex(x=>x.id===b.id);S.binders[i]=rb;S.binders.splice(i+1,0,copy);S.sy.rev[b.id]=remote.rev;S.sy.h[b.id]=hstr(remote.j);setBase(b.id,remote.j);PUSHAGAIN=true;
+ setTimeout(()=>{render();toast(`"${rb.name}" was also changed on another device. Both versions are kept: this device's is "${copy.name}".`)});return true}
+async function pushMarks(){const st=S.status||{},oa=S.ownedAt||{},m={},o={};let n=0;
+ for(const k in st)if(MKB.m[k]!==st[k]){m[k]=st[k];if(oa[k])o[k]=oa[k];n++}
+ for(const k in MKB.m)if(!(k in st)){m[k]=FBX.deleteField();n++}
+ if(!n)return false;const body={m};if(Object.keys(o).length)body.o=o;await FBX.setDoc(fref('data','marks'),body,{merge:true});
+ for(const k in m){if(k in st){MKB.m[k]=st[k];if(o[k])MKB.o[k]=o[k]}else{delete MKB.m[k];delete MKB.o[k]}}saveMkb();return true}
+async function pushAll(){if(!linked()||!USER||USER.uid!==S.sy.uid||!MKB)return;if(PUSHING){PUSHAGAIN=true;return}PUSHING=true;let changed=false;
+ try{const ids=new Set(S.binders.map(b=>b.id));
+  for(const b of [...S.binders]){const j=JSON.stringify(b),h=hstr(j);if(S.sy.h[b.id]===h)continue;if(SYNCST!=='syncing')setSync('syncing');await pushBinder(b,j,h);changed=true}
+  for(const id of Object.keys(S.sy.rev))if(!ids.has(id)){await FBX.deleteDoc(fref('binders',id));delete S.sy.rev[id];delete S.sy.h[id];setBase(id,null);changed=true}
+  if(await pushMarks())changed=true;
+  const sj=JSON.stringify(pickSettings()),sh=hstr(sj);if(S.sy.sh!==sh){await FBX.setDoc(fref('data','settings'),{j:sj,at:Date.now()});S.sy.sh=sh;changed=true}
+  S.sy.at=Date.now();setSync('on')}
+ catch(e){setSync(navigator.onLine===false||/offline|network|unavailable/i.test(e.code||e.message)?'offline':'error',e)}
+ finally{PUSHING=false;if(changed)save();if(PUSHAGAIN){PUSHAGAIN=false;syncKick()}}}
+addEventListener('online',()=>{if(linked())pushAll()});
+setInterval(()=>{if(linked()&&SYNCST!=='on'&&SYNCST!=='signedout'&&!PUSHING)pushAll()},60000);
+
+/* first sign-in on this device: bring the account's binders and this device's binders together */
+const hasLocalData=()=>S.binders.some(b=>(b.slots||[]).some(s=>s&&filled(s)))||Object.keys(S.status||{}).length>0;
+async function remoteState(){const [bs,mk,st]=await Promise.all([FBX.getDocs(FBX.collection(FDB,'users',USER.uid,'binders')),FBX.getDoc(fref('data','marks')),FBX.getDoc(fref('data','settings'))]);
+ return{binders:bs.docs.map(d=>({id:d.id,...d.data()})),marks:mk.exists()?mk.data():{m:{},o:{}},settings:st.exists()?st.data():null}}
+async function attach(username,mode){ATTACHING=true;try{const R=await remoteState();
+ if(mode==='cloud'){await DB.set('snap:'+today()+'-before-sync',{t:Date.now(),json:JSON.stringify(S)});S.binders=[];S.status={};S.ownedAt={}}
+ S.sy={uid:USER.uid,user:username,email:USER.email||'',rev:{},h:{},sh:'',at:0};
+ for(const r of R.binders){let rb;try{rb=JSON.parse(r.j)}catch(e){continue}const i=S.binders.findIndex(b=>b.id===r.id);
+  if(i<0){S.binders.push(rb)}else{const lj=JSON.stringify(S.binders[i]);if(lj!==r.j){const copy=JSON.parse(lj);copy.id=uid();copy.name=(copy.name||'Binder')+' (this device\'s copy)';S.binders.splice(i+1,0,copy)}S.binders[i]=rb}
+  S.sy.rev[r.id]=r.rev;S.sy.h[r.id]=hstr(r.j);DB.set('sync:base:'+USER.uid+':'+r.id,r.j)}
+ const rm=R.marks.m||{},ro=R.marks.o||{};S.status??={};S.ownedAt??={};
+ for(const k in rm){if(S.status[k]==='h'&&rm[k]!=='h')continue;S.status[k]=rm[k];if(ro[k])S.ownedAt[k]=ro[k]}
+ await DB.set('sync:mk:'+USER.uid,{m:{...rm},o:{...ro}});
+ if(R.settings?.j){try{Object.assign(S,JSON.parse(R.settings.j));S.sy.sh=hstr(R.settings.j)}catch(e){}if(typeof applyTheme==='function')applyTheme()}
+ if(!S.binders.length&&!R.binders.length)S.binders=[];if(S.binders.length&&!S.binders.some(b=>b.id===S.cur))S.cur=S.binders[0].id;
+ S.sel=null;save();render();await startSync()}finally{ATTACHING=false}}
+
+/* ---------- accounts ---------- */
+const AERR={'auth/email-already-in-use':'That email already has an account. Sign in instead.','auth/invalid-credential':'That email and password don\'t match.','auth/wrong-password':'That email and password don\'t match.','auth/user-not-found':'That email and password don\'t match.','auth/invalid-email':'That email address doesn\'t look right.','auth/weak-password':'Use a password of at least 8 characters.','auth/too-many-requests':'Too many tries. Wait a few minutes and try again.','auth/network-request-failed':'No internet connection. Try again when you\'re online.','auth/popup-blocked':'The Google window was blocked. Allow pop-ups for this site, or use email and password.','auth/requires-recent-login':'For safety, enter your password again first.','permission-denied':'The server refused that. Try signing out and in again.'};
+const aerr=e=>AERR[e?.code]||e?.message||String(e);
+async function myProfile(){const s=await FBX.getDoc(FBX.doc(FDB,'users',USER.uid));return s.exists()?s.data():null}
+async function claimName(name){name=String(name||'').trim().toLowerCase();if(!UNAME.test(name))throw new Error('Usernames are 3 to 20 characters: lowercase letters, numbers and _ only.');
+ const nref=FBX.doc(FDB,'usernames',name);const ex=await FBX.getDoc(nref);if(ex.exists()&&ex.data().uid!==USER.uid)throw new Error(`@${name} is taken. Try another.`);
+ const b=FBX.writeBatch(FDB);b.set(FBX.doc(FDB,'users',USER.uid),{username:name,created:Date.now()});if(!ex.exists())b.set(nref,{uid:USER.uid,at:Date.now()});await b.commit();return name}
+
+/* ---------- new-user page ---------- */
+let WSTEP='start',WBUSY=false;
+function wOpen(step){for(const d of $$('dialog[open]'))d.close();WSTEP=step||(USER&&!linked()?'name':'start');$('#welcome').hidden=false;document.documentElement.classList.add('wopen');wRender();setTimeout(()=>$('#welcome').querySelector('input,button.pri')?.focus(),50)}
+function wClose(){$('#welcome').hidden=true;document.documentElement.classList.remove('wopen');if(location.hash==='#join')history.replaceState(null,'',location.pathname+location.search);S.welcomed=1;save()}
+const wErr=m=>{const e=$('#wErr');if(e){e.textContent=m||'';e.hidden=!m}};
+const gBtn=()=>canGoogle()?`<button type="button" class="wgoogle" data-w="google"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.8 3.6-4.9 6.7-4.9z"/></svg>Continue with Google</button><div class="wor"><span>or use email</span></div>`:'';
+const iosTip=()=>IOS&&!STANDALONE&&/^https?:$/.test(location.protocol)?`<p class="wtip"><b>On iPhone:</b> add this to your Home Screen first (Share, then <b>Add to Home Screen</b>) and create your account <b>inside the app</b>. The Home Screen app keeps its own storage, separate from Safari.</p>`:'';
+function wRender(){const w=$('#wBody');const nb=S.binders.filter(b=>(b.slots||[]).some(s=>s&&filled(s))).length;
+ const H={
+ start:()=>`<div class="whero"><span class="lens big" aria-hidden="true"></span><h1>Binder Planner</h1><p>Plan, sort and track your Pokémon card binders on your phone and computer.</p></div>
+  <ul class="wfeat"><li><b>Your binders on every device.</b> Changes on your phone show up on your PC within seconds, and the other way round.</li><li><b>Only you can change them.</b> Each account can only read and edit its own binders. Friends will only ever see binders you make public.</li><li><b>Works offline.</b> Everything saves on your device first and syncs when you're back online.</li></ul>
+  ${iosTip()}<div class="wact"><button type="button" class="pri" data-w="go:signup">Create an account</button><button type="button" data-w="go:signin">I have an account</button></div>
+  <button type="button" class="wlink" data-w="skip">Use it without an account</button><p class="wsmall">Without an account, your binders stay on this device only.</p>`,
+ signup:()=>`<h2>Create your account</h2>${iosTip()}${gBtn()}
+  <label>Username <input id="wUser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="e.g. ash_ketchum"></label><p class="wsmall">3 to 20 lowercase letters, numbers or _. This is the name friends will see.</p>
+  <label>Email <input id="wEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"></label>
+  <label>Password <span class="pw"><input id="wPass" type="password" autocomplete="new-password" minlength="8"><button type="button" class="wshow" data-w="show" aria-label="Show password">Show</button></span></label><p class="wsmall">At least 8 characters. Your email is only used to sign in and reset your password; friends never see it.</p>
+  <p class="werr" id="wErr" hidden></p><div class="wact"><button type="button" class="pri" data-w="signup">Create account</button></div>
+  <button type="button" class="wlink" data-w="go:signin">Already have an account? Sign in</button>`,
+ signin:()=>`<h2>Sign in</h2>${gBtn()}
+  <label>Email <input id="wEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"></label>
+  <label>Password <span class="pw"><input id="wPass" type="password" autocomplete="current-password"><button type="button" class="wshow" data-w="show" aria-label="Show password">Show</button></span></label>
+  <p class="werr" id="wErr" hidden></p><div class="wact"><button type="button" class="pri" data-w="signin">Sign in</button></div>
+  <button type="button" class="wlink" data-w="reset">Forgot your password?</button><button type="button" class="wlink" data-w="go:signup">New here? Create an account</button>`,
+ name:()=>`<h2>Pick a username</h2><p>Friends will find you by this name. It can't be changed later.</p>
+  <label>Username <input id="wUser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20"></label><p class="wsmall">3 to 20 lowercase letters, numbers or _.</p>
+  <p class="werr" id="wErr" hidden></p><div class="wact"><button type="button" class="pri" data-w="name">Save username</button></div><button type="button" class="wlink" data-w="signout">Sign out</button>`,
+ merge:()=>`<h2>Bring your binders together</h2><p>This device has <b>${nb} binder${nb===1?'':'s'}</b> with cards, and your account already has binders saved.</p>
+  <div class="wchoice"><button type="button" class="pri" data-w="attach:merge"><b>Keep both</b><span>Adds this device's binders to your account. If the same binder differs, both versions are kept.</span></button>
+  <button type="button" data-w="attach:cloud"><b>Use my account's binders</b><span>Replaces what's on this device with your account. Today's copy of this device stays under Daily snapshots.</span></button></div><p class="werr" id="wErr" hidden></p>`,
+ done:()=>`<div class="whero"><span class="lens big ok" aria-hidden="true"></span><h2>You're all set, @${esc(S.sy?.user||'')}</h2><p>Your binders now sync to your account. Sign in with the same email on your other devices and they'll appear there too.</p></div>
+  ${IOS&&!STANDALONE?iosTip():''}<div class="wact"><button type="button" class="pri" data-w="close">Start sorting</button></div>`};
+ w.innerHTML=(H[WSTEP]||H.start)();$('#wBack').hidden=!['signup','signin'].includes(WSTEP);$('#wClose').hidden=WSTEP==='name'||WSTEP==='merge'}
+async function wBusy(btn,fn){if(WBUSY)return;WBUSY=true;const t=btn?.textContent;if(btn){btn.disabled=true;btn.textContent='Working…'}wErr('');try{await fn()}catch(e){wErr(aerr(e))}finally{WBUSY=false;if(btn&&btn.isConnected){btn.disabled=false;btn.textContent=t}}}
+async function afterSignIn(){const p=await myProfile();if(!p){WSTEP='name';wRender();return}await linkDevice(p.username)}
+async function linkDevice(username){const R=await remoteState();if(R.binders.length&&hasLocalData()){S._pendingUser=username;WSTEP='merge';wRender();return}
+ await attach(username,R.binders.length&&!hasLocalData()?'cloud':'merge');WSTEP='done';wRender()}
+$('#welcome').addEventListener('click',async e=>{const t=e.target.closest('[data-w]');if(!t)return;const a=t.dataset.w;
+ if(a.startsWith('go:')){WSTEP=a.slice(3);wRender();return}
+ if(a==='skip'||a==='close'){wClose();return}
+ if(a==='show'){const p=$('#wPass');p.type=p.type==='password'?'text':'password';t.textContent=p.type==='password'?'Show':'Hide';return}
+ if(a==='signup')return wBusy(t,async()=>{const u=$('#wUser').value.trim().toLowerCase(),em=$('#wEmail').value.trim(),pw=$('#wPass').value;
+  if(!UNAME.test(u))throw new Error('Usernames are 3 to 20 characters: lowercase letters, numbers and _ only.');if(pw.length<8)throw new Error('Use a password of at least 8 characters.');
+  await fbInit();await FBX.createUserWithEmailAndPassword(AUTH,em,pw);USER=AUTH.currentUser;
+  try{await claimName(u)}catch(x){WSTEP='name';wRender();wErr(x.message);$('#wUser').value=u;return}await linkDevice(u)});
+ if(a==='signin')return wBusy(t,async()=>{await fbInit();await FBX.signInWithEmailAndPassword(AUTH,$('#wEmail').value.trim(),$('#wPass').value);USER=AUTH.currentUser;await afterSignIn()});
+ if(a==='google')return wBusy(t,async()=>{await fbInit();try{await FBX.signInWithPopup(AUTH,new FBX.GoogleAuthProvider())}catch(x){if(x?.code==='auth/popup-closed-by-user'||x?.code==='auth/cancelled-popup-request')return;throw x}USER=AUTH.currentUser;await afterSignIn()});
+ if(a==='name')return wBusy(t,async()=>{const n=await claimName($('#wUser').value);await linkDevice(n)});
+ if(a.startsWith('attach:'))return wBusy(t,async()=>{await attach(S._pendingUser,a.slice(7));delete S._pendingUser;WSTEP='done';wRender()});
+ if(a==='reset')return wBusy(t,async()=>{const em=$('#wEmail').value.trim();if(!em)throw new Error('Type your email above first.');await fbInit();await FBX.sendPasswordResetEmail(AUTH,em);wErr('');toast('If that email has an account, a reset link is on its way. Check your inbox.')});
+ if(a==='signout'){await fbInit();await FBX.signOut(AUTH);WSTEP='start';wRender()}});
+$('#welcome').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();$('#welcome').querySelector('.wact .pri')?.click()}});
+$('#wBack').onclick=()=>{WSTEP='start';wRender()};$('#wClose').onclick=wClose;
+
+/* ---------- account box (Data & backup) and header status ---------- */
+const ago=t=>{if(!t)return'not yet';const s=(Date.now()-t)/1000;return s<60?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':new Date(t).toLocaleDateString()};
+function renderAcct(){const btn=$('#btnAcct');const st=linked()?SYNCST:'off';
+ if(btn){btn.dataset.st=st;const lab={off:'Sign in to sync',on:'Synced',syncing:'Syncing…',offline:'Offline: changes will sync later',error:'Sync problem',signedout:'Signed out: sign in to sync'}[st];btn.title=btn.ariaLabel=lab+(linked()?` (@${S.sy.user})`:'');const l=btn.querySelector('.lab');if(l)l.textContent=linked()?'@'+S.sy.user:'Sign in'}
+ const box=$('#acctBox');if(!box)return;
+ if(!linked()){box.innerHTML=`<p style="margin:0">Not signed in. Your binders are only on this device.</p><div class="row"><button type="button" class="pri" data-acct="signup">Create an account</button><button type="button" data-acct="signin">Sign in</button></div>`;return}
+ const msg={on:`Synced ${ago(S.sy.at)}`,syncing:'Syncing…',offline:'Offline. Changes are saved here and will sync when you\'re back online.',error:'Sync problem: '+esc(SYNCERR),signedout:'You\'re signed out on this device. Sign in again to keep syncing.',off:'Starting…'}[SYNCST]||'';
+ box.innerHTML=`<p style="margin:0">Signed in as <b>@${esc(S.sy.user)}</b>${S.sy.email?` <span class="mute">(${esc(S.sy.email)})</span>`:''}</p><p class="small" style="margin:0"><span class="dot ${esc(SYNCST)}"></span>${msg}</p>
+  <div class="row">${SYNCST==='signedout'?'<button type="button" class="pri" data-acct="signin">Sign in again</button>':'<button type="button" data-acct="now">Sync now</button>'}<button type="button" data-acct="out">Sign out</button></div>
+  <details class="small"><summary>Delete account</summary><p class="small mute" style="margin:6px 0">Deletes your account and the binders saved in it. The binders on this device stay here. This can't be undone.</p>
+  <label>Type your password to confirm (leave empty if you use Google) <input type="password" id="delPw" autocomplete="current-password"></label><button type="button" class="danger" data-acct="delete" style="margin-top:8px">Delete my account</button></details>`}
+$('#dlgSettings').addEventListener('click',async e=>{const t=e.target.closest('[data-acct]');if(!t)return;const a=t.dataset.acct;
+ if(a==='signup'||a==='signin'){$('#dlgSettings').close();wOpen(a);return}
+ if(a==='now'){pushAll();return}
+ if(a==='out'){const keep=confirm('Sign out on this device?\n\nOK: sign out and keep the binders on this device (they stop syncing).\nCancel: stay signed in.');if(!keep)return;
+  stopSync();try{await fbInit();await FBX.signOut(AUTH)}catch(x){}const wipe=confirm('Also remove the binders from this device? Choose this on a shared computer. They stay safe in your account.');
+  if(wipe){await DB.set('snap:'+today()+'-before-signout',{t:Date.now(),json:JSON.stringify(S)});S.binders=[];S.status={};S.ownedAt={}}S.sy=null;save();render();renderAcct();toast(wipe?'Signed out and cleared this device':'Signed out. Your binders stay on this device.');return}
+ if(a==='delete'){if(!confirm(`Delete the account @${S.sy.user} and every binder saved in it? The binders on this device stay. This can't be undone.`))return;
+  try{busy(true,'Deleting your account','',.5);await fbInit();await AUTHWAIT;if(!USER)throw new Error('Sign in again first.');
+   const pw=$('#delPw')?.value;if(pw&&USER.email)await FBX.reauthenticateWithCredential(USER,FBX.EmailAuthProvider.credential(USER.email,pw));
+   stopSync();const bs=await FBX.getDocs(FBX.collection(FDB,'users',USER.uid,'binders'));const b=FBX.writeBatch(FDB);for(const d of bs.docs)b.delete(d.ref);
+   b.delete(fref('data','marks'));b.delete(fref('data','settings'));b.delete(FBX.doc(FDB,'usernames',S.sy.user));b.delete(FBX.doc(FDB,'users',USER.uid));await b.commit();
+   await FBX.deleteUser(USER);S.sy=null;save();render();renderAcct();toast('Your account was deleted. The binders on this device are still here.')}
+  catch(x){toast('Couldn\'t delete the account: '+aerr(x));if(linked())startSync()}finally{busy(false)}}});
+$('#btnAcct').onclick=()=>{if(!linked()||SYNCST==='signedout'){wOpen(linked()?'signin':'start');return}$('#btnSettings').click();setTimeout(()=>$('#acctBox')?.scrollIntoView({block:'center'}),80)};
+setInterval(()=>{if(linked()&&!$('#dlgSettings').open)return;renderAcct()},30000);
+/* start */
+renderAcct();
+if(linked())setTimeout(()=>fbInit().catch(e=>setSync('offline',e)),300);
+if(location.hash==='#join')setTimeout(()=>wOpen(linked()?'done':'start'),0);
+else if(!S.welcomed&&!linked()&&!hasLocalData()&&/^https?:$/.test(location.protocol))setTimeout(()=>wOpen('start'),0);
+addEventListener('hashchange',()=>{if(location.hash==='#join')wOpen(linked()?'done':'start')});
+
 }
 </script>
 </body>

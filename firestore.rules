@@ -1,0 +1,50 @@
+rules_version = '2';
+// Binder Planner. Each account can read and change only its own data.
+// Nobody can list other accounts. Usernames are unique and can only be claimed by the account that uses them.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function validName(n) { return n is string && n.matches('^[a-z0-9_]{3,20}$'); }
+    function userDoc() { return /databases/$(database)/documents/users/$(request.auth.uid); }
+
+    // usernames/{name} -> { uid, at }. Lets the app check that a name is free.
+    match /usernames/{name} {
+      allow get: if signedIn();
+      allow list, update: if false;
+      allow create: if signedIn() && validName(name)
+        && request.resource.data.keys().hasOnly(['uid', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && getAfter(userDoc()).data.username == name;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // users/{uid} -> { username, created }. The username can't be changed here.
+    match /users/{uid} {
+      allow get: if isMe(uid);
+      allow list: if false;
+      allow create: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['username', 'created'])
+        && validName(request.resource.data.username)
+        && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.username)).data.uid == uid;
+      allow update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['username', 'created'])
+        && request.resource.data.username == resource.data.username;
+      allow delete: if isMe(uid);
+
+      // One document per binder: the binder as JSON, a revision counter and when it changed.
+      match /binders/{bid} {
+        allow read, delete: if isMe(uid);
+        allow create, update: if isMe(uid)
+          && request.resource.data.keys().hasOnly(['j', 'rev', 'at', 'name', 'dev'])
+          && request.resource.data.j is string && request.resource.data.j.size() < 1000000
+          && request.resource.data.rev is int;
+      }
+      // marks (owned / wanted) and settings.
+      match /data/{docId} {
+        allow read, delete: if isMe(uid) && docId in ['marks', 'settings'];
+        allow create, update: if isMe(uid) && docId in ['marks', 'settings'];
+      }
+    }
+  }
+}
