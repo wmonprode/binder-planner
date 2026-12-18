@@ -1,0 +1,50 @@
+{
+ "version": 21,
+ "date": "2026-12-18",
+ "title": "Install it and get updates",
+ "notes": [
+  {
+   "v": 21,
+   "d": "2026-12-18",
+   "t": "Install it and get updates",
+   "n": [
+    "The planner now lives at a web address, so everyone always has the latest version.",
+    "When an update is out, a bar at the top says so. Reload to get it, and see what changed under What's new.",
+    "On iPhone, add it to your Home Screen (Share, then Add to Home Screen). It opens like an app and keeps your binders saved.",
+    "Works offline after your first visit. Card pictures you've already seen stay available.",
+    "Your version number and these notes are under Data & backup."
+   ]
+  },
+  {
+   "v": 20,
+   "d": "2026-12-18",
+   "t": "Mark many cards owned or not owned",
+   "n": [
+    "New Mark owned / not owned button next to Price charts. Set a whole binder, the pages on screen, selected pockets or every binder at once.",
+    "It can also clear the marks an imported binder put on the wrong version of a card.",
+    "Everything can be undone right after."
+   ]
+  },
+  {
+   "v": 19,
+   "d": "2026-12-18",
+   "t": "Japanese and Chinese cards",
+   "n": [
+    "Plan view now has English, Japanese and Simplified Chinese blocks. Switch each on or off; ones that are off fold away.",
+    "Regional exclusives: mix in cards whose art was never printed in English, from the same eras you've picked.",
+    "Japanese and Chinese cards can go in binders and show JP or CN badges (with a star when the art is exclusive)."
+   ]
+  },
+  {
+   "v": 18,
+   "d": "2026-12-17",
+   "t": "New look and fixes",
+   "n": [
+    "Cleaner Pokédex-style design. The open binder fits your screen, with a spine between the pages.",
+    "Binders can be duplicated or deleted (with Undo) from Binder settings.",
+    "Undo for replacing, emptying and removing cards. Pressing Enter in a dialog now saves it.",
+    "Light or dark theme under Data & backup. Fixed the PNG export and messages hidden behind dialogs."
+   ]
+  }
+ ]
+}
