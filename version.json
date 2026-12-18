@@ -1,8 +1,21 @@
 {
- "version": 22,
+ "version": 23,
  "date": "2026-12-18",
- "title": "Dialogs fit your phone",
+ "title": "Master sets your way",
  "notes": [
+  {
+   "v": 23,
+   "d": "2026-12-18",
+   "t": "Master sets your way",
+   "n": [
+    "Build a master set now has five levels, each with a short description: Base, Complete, Master, Grandmaster and Completionist.",
+    "Tick exactly what to include: reverse holos, pattern reverses, stamped versions, box and blister exclusives, error cards, jumbos, and same-name reprints from later sets (like Ascended Heroes), which you can untick one by one.",
+    "Rarity checklist split into Pokémon, Trainer and Energy. For example, keep Trainer special illustration rares but skip the Pokémon ones.",
+    "Keep full arts, golds, illustration rares and promos next to the regular card with the same name.",
+    "Save your mix as a named preset and make it the default. Rebuild an existing master set from Binder settings, with a preview of what changes and Undo.",
+    "Fixed: Ascended Heroes cards with two pattern reverses (Energy and a ball, or Team Rocket) now show both."
+   ]
+  },
   {
    "v": 22,
    "d": "2026-12-18",

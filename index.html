@@ -392,6 +392,37 @@ dialog p,dialog li,dialog label,dialog summary,dialog .profbox{overflow-wrap:any
 dialog code{overflow-wrap:anywhere;word-break:break-all}
 dialog .dfoot{position:sticky;bottom:0;z-index:3;background:var(--panel);margin:0 -22px -20px;padding:12px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 @media(max-width:620px){dialog{width:calc(100vw - 16px)}dialog form{padding:16px 16px 20px}dialog .dfoot{margin:0 -16px -20px;padding-left:16px;padding-right:16px}dialog .dfoot button{flex:1 1 auto}}
+
+/* v23 master set builder */
+.tiers{display:grid;gap:6px;border:0;padding:0;margin:0;min-width:0}
+.tiers legend{font-weight:600;font-size:14px;color:var(--ink);margin-bottom:6px;padding:0}
+label.tier{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line2);border-radius:10px;padding:9px 12px;cursor:pointer;color:var(--ink);font-size:14px}
+.tier input{margin-top:3px;flex:none}
+.tier b{display:block;font-weight:600}
+.tier small,.mchk small{display:block;font-size:12.5px;color:var(--mute);line-height:1.4;font-weight:400}
+label.tier:has(input:checked){border-color:var(--dex);background:light-dark(#fff3f4,#2a1418)}
+.mine{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}.mine .tier{flex:1 1 220px}.mine .mact{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mine .mact button{min-height:32px;padding:4px 10px;font-size:13px}
+.msub{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:10px 0 2px;font-weight:600}
+.mgrp{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--panel)}
+.mgrp>summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--ink)}
+.mgrp>summary span{font-weight:400;margin-left:4px}
+label.mchk{display:flex;gap:9px;align-items:flex-start;color:var(--ink);font-size:14px;padding:4px 0}
+.mchk input{margin-top:3px;flex:none}
+.rgrid{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.rgrid th,.rgrid td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.rgrid thead th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.rgrid tbody th{color:var(--ink)}
+.rgrid td{white-space:nowrap}
+.rgrid label{display:inline-flex;gap:6px;align-items:center;color:var(--ink);font-size:13px}
+.mcount{background:var(--soft);border-radius:10px;padding:9px 12px;font-size:13.5px;margin:0;color:var(--ink)}
+.msave input{flex:1 1 180px}
+label.rxset{display:flex;gap:8px;align-items:center;margin:10px 0 2px;font-weight:600;color:var(--ink);font-size:14px}
+.rxl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 12px;padding-left:4px}
+.rxl .mchk{font-size:13px;padding:2px 0}
+.plist{margin:6px 0 0;padding-left:18px;max-height:40vh;overflow:auto;font-size:13px}
+.plist .own{color:var(--ok,#1a7f37);font-weight:600}
+.warnbox{background:light-dark(#fff6e0,#2c2414);border-radius:8px;padding:8px 10px;margin:0}
 </style>
 </head>
 <body>
@@ -562,15 +593,13 @@ dialog .dfoot{position:sticky;bottom:0;z-index:3;background:var(--panel);margin:
   </div>
   <div id="masterOpts" class="opts" hidden>
     <label>Set <select id="bSet"></select></label>
-    <div class="cols">
-      <label class="chk"><input type="checkbox" id="oRev" checked> Reverse holos</label>
-      <label class="chk"><input type="checkbox" id="oFirst" checked> 1st Edition</label>
-      <label class="chk"><input type="checkbox" id="oPat" checked> Ball-pattern reverses</label>
-      <label class="chk"><input type="checkbox" id="oCur" checked> Print runs (Shadowless)</label>
-      <label class="chk"><input type="checkbox" id="oErr" checked> Error cards</label>
-      <label class="chk"><input type="checkbox" id="oTwo"> Only variants from 2+ sources</label>
-      <label class="chk"><input type="checkbox" id="oSpec"> Stamped, jumbo &amp; special-foil printings</label>
-    </div>
+    <fieldset class="tiers" id="mTiers"></fieldset>
+    <details class="mgrp"><summary>What to include <span class="mute small" id="mIncSum"></span></summary><div id="mIncBody"></div></details>
+    <details class="mgrp"><summary>Rarities <span class="mute small" id="mRarSum"></span></summary><p class="small mute" style="margin:6px 0">Untick a rarity to leave it out, separately for Pokémon, Trainer and Energy cards. For example, keep Trainer special illustration rares but skip the Pokémon ones.</p><div id="mRar"></div></details>
+    <details class="mgrp"><summary>Keep next to the standard card <span class="mute small" id="mGrpSum"></span></summary><p class="small mute" style="margin:6px 0">Ticked versions go right after the regular card with the same name (Yanmega ex, then Yanmega ex full art). The rest stay in set-number order after the main run.</p><div id="mGrp"></div></details>
+    <details class="mgrp" id="mRxBox" hidden><summary>Reprints and promos found <span class="mute small" id="mRxSum"></span></summary><div id="mRx"></div></details>
+    <p class="mcount" id="mCount" aria-live="polite"></p>
+    <div class="row msave" style="margin-top:0"><input id="mPreName" maxlength="40" placeholder="Name this mix, e.g. My master set" aria-label="Preset name"><button type="button" id="mPreSave">Save as preset</button></div>
   </div>
   <div id="dexOpts" class="opts" hidden>
     <div class="cols"><label>From # <input id="dFrom" type="number" min="1" max="1025" value="1"></label><label>To # <input id="dTo" type="number" min="1" max="1025" value="1025"></label></div>
@@ -589,11 +618,18 @@ dialog .dfoot{position:sticky;bottom:0;z-index:3;background:var(--panel);margin:
   <div id="editTools" class="opts" hidden>
     <div class="row"><select id="bSortBy" aria-label="Sort pockets by"><option value="dex">Sort pockets: Pokédex order</option><option value="name">Sort pockets: name</option><option value="set">Sort pockets: set and number</option><option value="setdex">Sort pockets: set, then Pokédex</option></select><button type="button" id="bSort" style="flex:0 0 auto">Sort</button></div>
     <p class="small mute" style="margin:0">Sorting packs the cards together from pocket 1. The "Group evolution families" setting in the Plan view applies here too.</p>
+    <button type="button" id="bRebuild" hidden>Change what this master set includes…</button>
     <button type="button" id="bRetarget">Switch every pocket to my preferred version</button>
     <div id="catRefresh" hidden><button type="button" id="bRefresh" style="width:100%">Add new cards that now match this binder's category</button></div>
   </div>
   <div id="bZone" class="zone" hidden><span class="lbl">Manage</span><button type="button" id="bDup">Duplicate binder</button><button type="button" id="bDel" class="danger">Delete binder</button></div>
   <div class="dfoot"><button class="pri" id="bOk" value="ok">Create binder</button><button value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+
+<dialog id="dlgPrev" aria-label="Rebuild preview"><form method="dialog">
+  <h2>Rebuild preview</h2>
+  <div id="prevBody" style="display:grid;gap:10px"></div>
+  <div class="dfoot"><button class="pri" value="ok" id="prevOk">Rebuild binder</button><button value="cancel">Cancel</button></div>
 </form></dialog>
 
 <dialog id="dlgOwn"><form method="dialog" id="fOwn">
@@ -800,7 +836,7 @@ function tdxSetData(setId){if(!setId)return Promise.resolve(null);if(TDXD.has(se
  const p=(async()=>{try{if(!SETS.length)await loadSets().catch(()=>{});const ts=await tdxSet(setById(setId));if(!ts){TDXD.set(setId,null);return null}
   let rows=await cached('tdxsd:'+ts.id,7*DAY,()=>gqlSet(ts.id)).catch(()=>null);
   if(!rows||!rows.length){const br=await tdxSetCards(ts).catch(()=>[]);rows=br.map(b=>({l:b.localId,img:b.image||'',vars:null,vd:null}))}
-  const m=new Map();for(const r of rows){if(r.vd&&r.vars)for(const e of r.vd)if(e.t==='reverse'&&!e.st.length&&!e.sz&&(e.f==='pokeball'||e.f==='masterball')&&!r.vars.includes(e.f))r.vars.push(e.f);m.set(nn(r.l),{...r,ts:ts.id})}
+  const m=new Map();for(const r of rows){if(r.vd&&r.vars)for(const e of r.vd)if(e.t==='reverse'&&!e.st.length&&!e.sz&&(e.f==='pokeball'||e.f==='masterball')&&!r.vars.includes(e.f))r.vars.push(e.f);mrevFix(r);m.set(nn(r.l),{...r,ts:ts.id})}
   TDXD.set(setId,m);return m}catch(e){TDXD.set(setId,null);return null}finally{TDPEND.delete(setId)}})();
  TDPEND.set(setId,p);return p}
 const tdxInfo=c=>c?TDXD.get(c.set)?.get(nn(c.num)):null;
@@ -815,7 +851,7 @@ function xshort(k){const [,t,f,st,sz]=k.split('.');const p=[];if(f)p.push(foilNa
 function regX(k){if(!VAR[k]){VAR[k]=xlabel(k);XSHORT[k]=xshort(k);VORD.push(k)}return k}
 const XSHORT={};
 function extrasOf(c){const r=tdxInfo(c);if(!r?.vd)return[];const plain=new Set(r.vd.filter(e=>!e.f&&!e.st.length&&!e.sz).map(e=>e.t));const out=[];
- for(const e of r.vd){if(!e.f&&!e.st.length&&!e.sz)continue;if(e.t==='reverse'&&!e.st.length&&!e.sz&&(e.f==='pokeball'||e.f==='masterball'))continue;if(e.f&&!e.st.length&&!e.sz&&!plain.has(e.t))continue;const k=regX(xkey(e));if(!out.includes(k))out.push(k)}return out}
+ for(const e of r.vd){if(!e.f&&!e.st.length&&!e.sz)continue;if(e.t==='reverse'&&!e.st.length&&!e.sz&&(e.f==='pokeball'||e.f==='masterball'))continue;if(e.f&&!e.st.length&&!e.sz&&!plain.has(e.t)&&!(e.t==='reverse'&&r.mrev)&&!(r.hx||[]).includes(e.t))continue;const k=regX(xkey(e));if(!out.includes(k))out.push(k)}return out}
 const ERA={'Black & White':'Tinsel','XY':'Sheen','Sun & Moon':'Water Web','Sword & Shield':'Line','Scarlet & Violet':'Mirage'};
 const COSMOS_SERIES=['Base','Gym','Neo','Other','E-Card','EX','NP','POP','Diamond & Pearl','Platinum','HeartGold & SoulSilver'];
 function eraPattern(st){if(!st)return null;if(['base1','base2','base3'].includes(st.id))return'Starlight';if(ERA[st.series])return ERA[st.series];if(COSMOS_SERIES.includes(st.series))return'Cosmos';return null}
@@ -1025,25 +1061,188 @@ async function addError(k){const e=errByKey(k);const b=B();if(!e||!b)return;let 
  b.slots[i]={c:has?e.cid:null,v:'error',x:e.k,o:false,n:'',s:has?['b','p']:['b'],t:`${e.name} (${e.set} ${e.num}) — error`};S.sel=i;goTo(b,i);save();toast(`Error version of ${e.name} added to pocket ${i+1}`);setTab('slot');render()}
 
 /* ---------- build binders ---------- */
-async function buildMaster(b,setId,o){const st=setById(setId);busy(true,'Building '+st.name,'Loading cards from pokemontcg.io…',.05);
- try{const cards=await setCards(setId);busy(true,'Building '+st.name,`Checking printings on TCGdex…`,.15);
-  const tmap=await tdxVariantsForSet(st,(d,t)=>busy(true,'Building '+st.name,`Checking printings on TCGdex: ${d} of ${t}`,.15+.7*d/t)).catch(()=>null);
-  if(o.err){busy(true,'Building '+st.name,'Loading the error list from Bulbapedia…',.9);await loadErrors()}
-  const slots=[];
-  for(const c of cards){const tv=tmap?.get(nn(c.num))||[];const cur=curatedFor(c);const all={};
-   for(const v of c.pv)(all[v]??=[]).push('p');for(const v of tv)(all[v]??=[]).push('t');for(const v of cur)(all[v]??=[]).push('c');
-   let vs=VORD.filter(v=>all[v]);
-   if(vs.includes('first')&&!vs.includes('normal')&&!vs.includes('holo')&&!vs.includes('shadowless')){/* 1st Edition only set */}
-   if(!o.rev)vs=vs.filter(v=>v!=='reverse');if(!o.first)vs=vs.filter(v=>v!=='first');if(!o.pat)vs=vs.filter(v=>v!=='pokeball'&&v!=='masterball');if(!o.cur)vs=vs.filter(v=>v!=='shadowless');
-   if(o.two){const k=vs.filter(v=>all[v].length>1);vs=k.length?k:vs.slice(0,1)}
-   if(!vs.length)vs=[defVar(c)];
-   if(o.spec)for(const k of extrasOf(c))if(!vs.includes(k)){vs.push(k);(all[k]??=[]).push('t')}
-   for(const v of vs)slots.push({c:c.id,v,o:false,n:'',s:all[v]||[],at:Date.now()});
-   if(o.err)for(const e of ERRBY.get(c.id)||[])slots.push({c:c.id,v:'error',x:e.k,o:false,n:'',s:['b','p'],t:`${e.name} (${e.set} ${e.num}) — error`})}
-  b.slots=slots;b.meta={set:setId,setName:st.name};fit(b,slots.length);normalize(b);tplFit(b);
-  if(!tmap)toast('TCGdex couldn\'t be reached, so printings come from pokemontcg.io only.')}
- finally{busy(false)}}
+function mrevFix(r){if(!r.vd||!r.vars)return;const pl=new Set(r.vd.filter(e=>!e.f&&!e.st.length&&!e.sz).map(e=>e.t));const rf=r.vd.filter(e=>e.t==='reverse'&&e.f&&!e.st.length&&!e.sz);if(rf.length>1&&!pl.has('reverse')){r.mrev=true;r.vars=r.vars.filter(v=>v!=='reverse')}
+ /* a holo (or non-holo) that only exists as a special foil or stamped promo of a card printed the other way (e.g. Cosmos blister versions, Player Rewards stamps) is an extra, not the set's own print */
+ r.hx=['holo','normal'].filter(t=>r.vars.includes(t)&&!pl.has(t)&&pl.has(t==='holo'?'normal':'holo'));if(r.hx.length)r.vars=r.vars.filter(v=>!r.hx.includes(v))}
 async function buildDex(b,a,z){busy(true,'Building Pokédex binder','Loading Pokémon names…',.3);try{await loadSpecies();b.slots=[];for(let n=a;n<=z;n++)b.slots.push({d:n,o:false,n:''});if(S.fam)b.slots.sort((x,y)=>famKey(x.d)-famKey(y.d));b.meta={range:[a,z],fam:!!S.fam};fit(b,b.slots.length);normalize(b);tplFit(b)}finally{busy(false)}}
+
+/* ---------- v23: master set builder: collection levels, include toggles, rarity grid, reprints, layout grouping, presets, rebuild ---------- */
+const MTIERS=[
+ ['base','Base set','The main numbered cards{RNG}. One copy of each card.'],
+ ['complete','Complete set','Base set plus the secret rares numbered past the set total{SRNG}. Still one copy of each.'],
+ ['master','Master set','Complete set plus every version printed in the set itself: reverse holos, pattern reverses (Poké Ball, Master Ball, Energy, Team Rocket), 1st Editions and print runs.'],
+ ['grand','Grandmaster set','Master set plus versions tied to the release but sold outside its packs: prerelease and staff stamps, store stamps, special foils, and box or blister exclusives.'],
+ ['compl','Completionist','Grandmaster plus the deep cuts: error cards, jumbo cards, and same-name reprints and promos from later sets. There is no standard name for this level.']];
+const MOPT=['sec','rev','pat','first','run','stamp','foil','adds','jumbo','err','rx'];
+const MTO={base:[],complete:['sec'],master:['sec','rev','pat','first','run'],grand:['sec','rev','pat','first','run','stamp','foil','adds'],compl:MOPT.slice()};
+const MLAB={sec:['Secret rares','Cards numbered past the set total'],
+ rev:['Reverse holos','The standard reverse holo of each card'],
+ pat:['Pattern reverses','Poké Ball, Master Ball, Energy, Team Rocket and other pattern reverses'],
+ first:['1st Edition','Older sets only'],
+ run:['Print runs','Shadowless and similar runs (older sets)'],
+ stamp:['Stamped versions','Prerelease, staff and store stamps (Pokémon Center, EB Games…)'],
+ foil:['Special foils','Cosmos, cracked ice and other foils from blisters and boxes'],
+ adds:['Box and blister exclusives','The set\'s "Additional cards" list on Bulbapedia, e.g. Build & Battle Box versions'],
+ jumbo:['Jumbo cards','Oversize versions'],
+ err:['Error cards','Known misprints, from Bulbapedia'],
+ rx:['Reprints and promos','Cards with the same name in later sets and promo sets (e.g. Ascended Heroes). You can untick them below.']};
+const MSEC=[['Cards',['sec']],['Versions in the set',['rev','pat','first','run']],['Release extras',['stamp','foil','adds']],['Deep cuts',['jumbo','err','rx']]];
+const MGRP=[['fa','Full art ultra rares','e.g. Yanmega ex full art next to Yanmega ex'],['gold','Gold hyper rares','The gold version of that card'],['ir','Illustration and special illustration rares','IR and SIR versions you keep'],['extra','Stamps, promos and reprints','Stamped, box-exclusive and error versions, and reprints from other sets']];
+const ADDMAP=[[/staff/i,'staff'],[/prerelease/i,'set-logo'],[/pok[eé]mon center/i,'pokemon-center'],[/eb games/i,'eb-games'],[/gamestop/i,'gamestop'],[/cosmos/i,'cosmos'],[/cracked ice/i,'cracked-ice']];
+const rclass=r=>{r=String(r||'');if(/hyper|secret|rainbow|gold/i.test(r))return'gold';if(/illustration|trainer gallery|character|art rare/i.test(r))return'ir';if(/ultra|full art/i.test(r))return'fa';return'std'};
+const rkey=c=>(c.rarity||'No rarity')+'|'+(c.type||'Pokémon');
+function isSecret(c,st){const m=String(c.num||'').match(/^(\d+)/);if(!m)return true;return!!st?.printedTotal&&+m[1]>st.printedTotal}
+function vcls(v){if(v==='normal'||v==='holo')return'base';if(v==='reverse')return'rev';if(v==='pokeball'||v==='masterball')return'pat';if(v==='first')return'first';if(v==='shadowless')return'run';if(v==='wpromo')return'stamp';
+ if(String(v).startsWith('x.')){const [,t,f,st,sz]=v.split('.');if(st)return'stamp';if(sz)return'jumbo';if(t==='reverse'&&f)return'pat';return'foil'}return'base'}
+/* Every printing of one card, from pokemontcg.io (p), TCGdex (t) and curated rules (c) */
+function cardVers(c,D){const row=tdxInfo(c);const all={};const add=(v,s)=>{all[v]??=[];if(!all[v].includes(s))all[v].push(s)};
+ for(const v of c.pv||[])add(v,'p');const tv=row?.vars||D?.tmap?.get(nn(c.num))||[];for(const v of tv)add(v,'t');for(const v of curatedFor(c))add(v,'c');
+ if(row?.mrev)delete all.reverse;for(const h of row?.hx||[])if(all[h]&&all[h].every(s=>s==='t'))delete all[h];
+ const out=[];for(const v of VORD)if(all[v]&&!v.startsWith('x.'))out.push({v,s:all[v],k:vcls(v)});
+ for(const k of extrasOf(c))if(!all[k])out.push({v:k,s:['t'],k:vcls(k)});return out}
+function pickVers(c,o,D){const on=o.on||{};let L=cardVers(c,D);
+ if(o.two){const core=L.filter(x=>!x.v.startsWith('x.')),k=core.filter(x=>x.s.length>1);L=(k.length?k:core.slice(0,1)).concat(L.filter(x=>x.v.startsWith('x.')))}
+ const multi=on.rev||on.pat||on.first||on.run;let main;
+ if(multi)main=L.filter(x=>x.k==='base'||(['rev','pat','first','run'].includes(x.k)&&on[x.k]));
+ else{const pref=['normal','holo','first','shadowless','reverse'];const one=pref.map(v=>L.find(x=>x.v===v)).find(Boolean)||L.find(x=>!x.v.startsWith('x.'));main=one?[one]:[]}
+ if(!main.length)main=[{v:defVar(c),s:[],k:'base'}];
+ const extras=L.filter(x=>['stamp','foil','jumbo'].includes(x.k)&&on[x.k]&&!main.includes(x));return{main,extras}}
+function addDup(note,extras){let want=ADDMAP.filter(([r])=>r.test(note)).map(x=>x[1]);if(want.includes('staff'))want=want.filter(w=>w!=='set-logo');if(!want.length)return false;
+ return extras.some(x=>{if(!x.v.startsWith('x.'))return false;const [,,f,st]=x.v.split('.');const parts=[f,...String(st||'').split('+')];return want.every(w=>parts.includes(w))})}
+/* Lay the chosen cards out in pockets. Cards that share a name stay together when their rarity group is ticked. */
+function planMaster(st,D,o){const on=o.on||{},G=o.grp||{},noR=new Set(o.noR||[]),off=new Set(o.rxOff||[]);const okR=c=>!noR.has(rkey(c));const now=Date.now();
+ const cards=(D.cards||[]).filter(c=>(on.sec||!isSecret(c,st))&&okR(c));
+ const groups=new Map(),order=[],tail=[];
+ const gkey=c=>{const k=rclass(c.rarity);return k==='std'||G[k]?'n:'+c.name:'c:'+c.id};
+ for(const c of cards){const k=gkey(c);if(!groups.has(k)){groups.set(k,[]);order.push(k)}groups.get(k).push({c})}
+ if(on.rx&&Array.isArray(D.rx))for(const c of D.rx){if(off.has(c.id)||!okR(c))continue;const k='n:'+c.name;if(G.extra&&groups.has(k))groups.get(k).push({c,rx:1});else tail.push({c,rx:1})}
+ const cardSlots=(c,isRx)=>{const {main,extras}=pickVers(c,o,isRx?null:D);const a=[],x=[];
+  for(const m of main)a.push({c:c.id,v:m.v,o:false,n:'',s:m.s,at:now});
+  for(const e of extras)x.push({c:c.id,v:e.v,o:false,n:'',s:e.s,at:now});
+  if(on.adds&&!isRx)for(const ad of(D.adds||[]))if(nn(ad.num)===nn(c.num)&&!addDup(ad.note,extras))x.push({c:c.id,v:'custom',vl:ad.note,o:false,n:'',s:['b'],at:now});
+  if(on.err)for(const e of ERRBY.get(c.id)||[])x.push({c:c.id,v:'error',x:e.k,o:false,n:'',s:['b','p'],t:`${e.name} (${e.set} ${e.num}) — error`,at:now});
+  return[a,x]};
+ const slots=[],later=[];
+ for(const k of order)for(const it of groups.get(k)){const [a,x]=cardSlots(it.c,it.rx);slots.push(...a);if(G.extra)slots.push(...x);else later.push(...x)}
+ const numOf=s=>CARDS.get(s.c)?.num;later.sort((p,q)=>numCmp(numOf(p),numOf(q)));slots.push(...later);
+ for(const it of tail){const [a,x]=cardSlots(it.c,1);slots.push(...a,...x)}
+ return slots}
+
+/* Bulbapedia "Additional cards" of a set: box and blister exclusives, stamped and staff versions */
+function splitTop(s){const out=[];let d=0,cur='';for(let i=0;i<s.length;i++){const two=s.slice(i,i+2);if(two==='{{'||two==='[['){d++;cur+=two;i++;continue}if((two==='}}'||two===']]')&&d>0){d--;cur+=two;i++;continue}if(s[i]==='|'&&d===0){out.push(cur);cur='';continue}cur+=s[i]}out.push(cur);return out}
+function parseAdds(wt){const out=[];for(const line of String(wt).split('\n')){const m=line.match(/^\s*\{\{\s*[Ss]etlist\/nmentry\s*\|(.*)\}\}\s*$/);if(!m)continue;const f=splitTop(m[1]);const num=(f[0]||'').split('/')[0].trim();const note=wclean(f[f.length-1]||'').replace(/'''?/g,'').replace(/\s+/g,' ').trim();if(num&&note)out.push({num,note})}return out}
+async function loadAdds(st){try{return await cached('bpadds:'+st.id,7*DAY,async()=>{const page=st.name.replace(/ /g,'_')+'_(TCG)';const j=await getJSON('https://bulbapedia.bulbagarden.net/w/api.php?action=parse&page='+encodeURIComponent(page)+'&prop=wikitext&format=json&redirects=1&origin=*');return parseAdds(j?.parse?.wikitext?.['*']||'')})}catch(e){return null}}
+/* Same-name cards in later sets (up to two years on) and in promo sets of the same series */
+const sdate=s=>Date.parse(String(s?.releaseDate||'').replace(/\//g,'-'))||0;
+async function loadReprints(st,cards,prog){const names=new Set(cards.map(c=>c.name));const t0=sdate(st);
+ const cand=SETS.filter(s=>s.id!==st.id&&((sdate(s)>t0&&sdate(s)-t0<=730*DAY)||(/promo/i.test(s.name)&&s.series===st.series))).sort((a,b)=>sdate(a)-sdate(b));
+ const out=[];let i=0;for(const s of cand){prog?.(++i,cand.length,s.name);let cs;try{cs=await setCards(s.id)}catch(e){continue}for(const c of cs)if(names.has(c.name))out.push(c)}
+ const ids=[...new Set(out.map(c=>c.set))];await Promise.all(ids.map(id=>tdxSetData(id).catch(()=>null)));
+ const so=new Map(cand.map((s,k)=>[s.id,k]));out.sort((a,b)=>(so.get(a.set)-so.get(b.set))||numCmp(a.num,b.num));return out}
+async function mData(st,o,prog,D){D=D&&D.set===st.id?D:{set:st.id};
+ if(!D.cards){prog?.('Loading cards from pokemontcg.io…',.05);D.cards=await setCards(st.id)}
+ if(D.tdx===undefined){prog?.('Checking printings on TCGdex…',.2);D.tdx=await tdxSetData(st.id).catch(()=>null);if(!D.tdx)D.tmap=await tdxVariantsForSet(st).catch(()=>null)}
+ if(o.on.adds&&!Array.isArray(D.adds)){prog?.('Loading box and blister exclusives from Bulbapedia…',.4);D.adds=await loadAdds(st);if(!D.adds){D.adds=[];D.addsFail=1}}
+ if(o.on.err&&!D.err){prog?.('Loading the error list from Bulbapedia…',.5);await loadErrors();D.err=1}
+ if(o.on.rx&&!Array.isArray(D.rx))D.rx=await loadReprints(st,D.cards,(i,n,name)=>prog?.(`Looking for reprints in ${name} (${i} of ${n})…`,.55+.4*i/n));
+ return D}
+async function buildMaster(b,setId,o){const st=setById(setId);const t='Building '+st.name;busy(true,t,'Loading cards…',.05);
+ try{const D=await mData(st,o,(s,p)=>busy(true,t,s,p),MD);if(!rebuilding)MD=D;const slots=planMaster(st,D,o);b.slots=slots;b.meta={set:setId,setName:st.name,mo:mPack(o)};fit(b,slots.length);normalize(b);tplFit(b);
+  if(!D.tdx&&!D.tmap)toast('TCGdex couldn\'t be reached, so printings come from pokemontcg.io only.');else if(o.on.adds&&D.addsFail)toast('Bulbapedia couldn\'t be reached, so box and blister exclusives were left out.')}
+ finally{busy(false)}}
+
+/* ---------- master set options in the binder dialog ---------- */
+let MD=null,MO=null,rebuilding=null,mTok=0;
+const mPack=o=>JSON.parse(JSON.stringify({on:o.on||{},noR:o.noR||[],grp:o.grp||{},two:!!o.two,rxOff:o.rxOff||[]}));
+const tierOn=t=>Object.fromEntries((MTO[t]||[]).map(k=>[k,1]));
+const sameOn=(a,b)=>MOPT.every(k=>!!a?.[k]===!!b?.[k]);
+const eqList=(a,b)=>[...(a||[])].sort().join('\n')===[...(b||[])].sort().join('\n');
+const sameGrp=(a,b)=>MGRP.every(([k])=>!!a?.[k]===!!b?.[k]);
+function mTierOf(o){for(const p of S.mpre||[])if(sameOn(o.on,p.o.on)&&eqList(o.noR,p.o.noR)&&sameGrp(o.grp,p.o.grp)&&!!o.two===!!p.o.two)return'p:'+p.id;for(const [t] of MTIERS)if(sameOn(o.on,tierOn(t))&&!(o.noR||[]).length&&!o.two)return t;return'custom'}
+function mDefault(){const p=(S.mpre||[]).find(x=>x.id===S.mpreDef);return p?mPack(p.o):{on:tierOn('master'),noR:[],grp:{},two:false,rxOff:[]}}
+function mSummary(o){let best='base',bd=99;for(const [t] of MTIERS){const d=MOPT.filter(k=>!!o.on[k]!==MTO[t].includes(k)).length;if(d<=bd){bd=d;best=t}}
+ const nm=MTIERS.find(x=>x[0]===best)[1],low=k=>MLAB[k][0].toLowerCase();const plus=MOPT.filter(k=>o.on[k]&&!MTO[best].includes(k)).map(low),minus=MOPT.filter(k=>!o.on[k]&&MTO[best].includes(k)).map(low);
+ const p=[nm+(plus.length?' + '+plus.join(', '):'')+(minus.length?', without '+minus.join(', '):'')];
+ if(o.noR?.length)p.push(o.noR.length+(o.noR.length===1?' rarity type':' rarity types')+' left out');if(MGRP.some(([k])=>o.grp?.[k]))p.push('versions kept together');return p.join(' · ')}
+const mSet=()=>setById(rebuilding?.meta?.set||$('#bSet').value);
+function mPages(n){const t=TPL[$('#bTpl').value];const rows=t?t.rows:+$('#bRows').value||3,cols=t?t.cols:+$('#bCols').value||3,ds=t?true:$('#bDs').checked;const faces=Math.max(1,Math.ceil(n/(rows*cols)));const sh=ds?Math.ceil(faces/2):faces;return`${faces} ${faces===1?'page':'pages'} (${sh} ${sh===1?'sheet':'sheets'}, ${rows}×${cols}${ds?', double-sided':''})`}
+function mStatus(s){const el=$('#mCount');if(el)el.textContent=s}
+function mRender(){if(!MO)return;const st=mSet(),o=MO,tier=mTierOf(o);
+ const fill=s=>s.replace('{RNG}',st?.printedTotal?` (001–${String(st.printedTotal).padStart(3,'0')} in ${st.name})`:'').replace('{SRNG}',st?.printedTotal&&st.total>st.printedTotal?` (up to ${st.total} cards in ${st.name})`:'');
+ const row=(id,n,d)=>`<label class="tier"><input type="radio" name="mtier" value="${esc(id)}"${tier===id?' checked':''}><span><b>${esc(n)}</b><small>${esc(d)}</small></span></label>`;
+ let h=MTIERS.map(([id,n,d])=>row(id,n,fill(d))).join('');
+ if(S.mpre?.length)h+='<div class="msub">My presets</div>'+S.mpre.map(p=>`<div class="mine">${row('p:'+p.id,p.name+(S.mpreDef===p.id?' ★':''),mSummary(p.o))}<div class="mact"><button type="button" data-mdef="${esc(p.id)}" title="Start new master sets with this preset">${S.mpreDef===p.id?'Default':'Make default'}</button><button type="button" data-mdel="${esc(p.id)}">Delete</button></div></div>`).join('');
+ if(tier==='custom')h+=row('custom','Custom','Your own mix of the options below. Save it as a preset to reuse it on other sets.');
+ $('#mTiers').innerHTML='<legend>How complete?</legend>'+h;
+ const nOn=MOPT.filter(k=>o.on[k]).length;
+ $('#mIncBody').innerHTML=MSEC.map(([t,ks])=>`<div class="msub">${t}</div>`+ks.map(k=>`<label class="mchk"><input type="checkbox" id="o${k[0].toUpperCase()+k.slice(1)}" data-mo="${k}"${o.on[k]?' checked':''}><span>${esc(MLAB[k][0])}<small>${esc(MLAB[k][1])}</small></span></label>`).join('')).join('')+
+  `<div class="msub">Advanced</div><label class="mchk"><input type="checkbox" id="oTwo" data-mtwo${o.two?' checked':''}><span>Only versions two sources agree on<small>Skip printings that only one database lists</small></span></label>`;
+ $('#mIncSum').textContent=`${nOn} of ${MOPT.length} on`;
+ // rarity grid from the set's cards (and reprints when they're shown)
+ const pool=(MD?.cards||[]).concat(o.on.rx&&Array.isArray(MD?.rx)?MD.rx.filter(c=>!(o.rxOff||[]).includes(c.id)):[]);const R=new Map();const TY=['Pokémon','Trainer','Energy'];
+ for(const c of pool){const r=c.rarity||'No rarity';if(!R.has(r))R.set(r,{f:R.size,n:{}});const e=R.get(r),t=TY.includes(c.type)?c.type:'Pokémon';e.n[t]=(e.n[t]||0)+1}
+ const RANK=['Common','Uncommon','Rare','Rare Holo','Double Rare','Rare Holo V','Rare Holo VMAX','Rare Holo VSTAR','Rare Holo EX','Rare Holo GX','ACE SPEC Rare','Radiant Rare','Amazing Rare','Shiny Rare','Rare Ultra','Ultra Rare','Shiny Ultra Rare','Illustration Rare','Trainer Gallery Rare Holo','Special Illustration Rare','Rare Secret','Rare Rainbow','Hyper Rare','Mega Hyper Rare','Promo','No rarity'];const rr=r=>{const i=RANK.indexOf(r);return i<0?RANK.length-2.5:i};const RS=[...R.entries()].sort((a,b)=>rr(a[0])-rr(b[0])||a[1].f-b[1].f);const cols=TY.filter(t=>[...R.values()].some(e=>e.n[t]));const noR=new Set(o.noR||[]);
+ $('#mRar').innerHTML=!MD?.cards?'<p class="small mute">Pick a set to see its rarities.</p>':!R.size?'<p class="small mute">No cards found for this set.</p>':
+  `<table class="rgrid"><thead><tr><th>Rarity</th>${cols.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${RS.map(([r,e])=>`<tr><th>${esc(r)}</th>${cols.map(t=>e.n[t]?`<td><label><input type="checkbox" data-mr="${esc(r+'|'+t)}"${noR.has(r+'|'+t)?'':' checked'}> ${e.n[t]}</label></td>`:'<td class="mute">–</td>').join('')}</tr>`).join('')}</tbody></table>`;
+ $('#mRarSum').textContent=noR.size?`${noR.size} left out`:'all included';
+ $('#mGrp').innerHTML=MGRP.map(([k,n,d])=>`<label class="mchk"><input type="checkbox" data-mg="${k}"${o.grp?.[k]?' checked':''}><span>${esc(n)}<small>${esc(d)}</small></span></label>`).join('');
+ const ng=MGRP.filter(([k])=>o.grp?.[k]).length;$('#mGrpSum').textContent=ng?`${ng} of 4 kept together`:'set-number order';
+ // reprints
+ $('#mRxBox').hidden=!o.on.rx;
+ if(o.on.rx){if(!Array.isArray(MD?.rx)){$('#mRx').innerHTML='<p class="small mute">Looking for reprints…</p>';$('#mRxSum').textContent=''}
+  else{const off=new Set(o.rxOff||[]);const by=new Map();for(const c of MD.rx){if(!by.has(c.set))by.set(c.set,[]);by.get(c.set).push(c)}
+   $('#mRxSum').textContent=`${MD.rx.length-MD.rx.filter(c=>off.has(c.id)).length} of ${MD.rx.length} ticked`;
+   $('#mRx').innerHTML=!MD.rx.length?'<p class="small mute">No cards with the same name turned up in later sets or promo sets.</p>':'<p class="small mute" style="margin:6px 0">Same-name cards in later sets and promo sets. Untick any you don\'t want; your choice is saved with this binder.</p>'+[...by.entries()].map(([sid,cs])=>{const all=cs.every(c=>!off.has(c.id));return`<label class="rxset"><input type="checkbox" data-mrxs="${esc(sid)}"${all?' checked':''}> ${esc(setById(sid)?.name||sid)} <span class="mute small">(${cs.length})</span></label><div class="rxl">${cs.map(c=>`<label class="mchk"><input type="checkbox" data-mrx="${esc(c.id)}"${off.has(c.id)?'':' checked'}><span>${esc(c.name)} <span class="mute">#${esc(c.num)}</span><small>${esc(c.rarity||'')}</small></span></label>`).join('')}</div>`}).join('')}}
+ mCount()}
+function mCount(){if(!MO)return;const st=mSet();if(!st){mStatus('Pick a set to see how many cards this makes.');return}if(!MD?.cards){mStatus('Loading '+st.name+'…');return}
+ if((MO.on.adds&&!Array.isArray(MD.adds))||(MO.on.rx&&!Array.isArray(MD.rx))){if(!$('#mCount').textContent.startsWith('Looking'))mStatus('Loading extras…');return}
+ const n=planMaster(st,MD,MO).length;mStatus(`${n} ${n===1?'card':'cards'} · ${mPages(n)}${MD.addsFail&&MO.on.adds?' · Bulbapedia couldn\'t be reached for box exclusives':''}`)}
+async function mEnsure(){const st=mSet();if(!st||!MO){mRender();return}const tok=++mTok;
+ if(!MD||MD.set!==st.id)MD={set:st.id};const D=MD;mRender();
+ try{await mData(st,MO,s=>{if(tok===mTok)mStatus(s)},D)}catch(e){if(tok===mTok)mStatus('Couldn\'t load '+st.name+': '+e.message);return}
+ if(tok===mTok&&MD===D)mRender()}
+function mOpen(o){MO=mPack(o||mDefault());mRender();mEnsure()}
+function mChanged(){mRender();mEnsure()}
+$('#masterOpts').addEventListener('change',e=>{const t=e.target;if(!MO)return;
+ if(t.name==='mtier'){const v=t.value;if(v.startsWith('p:')){const p=(S.mpre||[]).find(x=>'p:'+x.id===v);if(p)MO={...mPack(p.o),rxOff:MO.rxOff}}else if(MTO[v]){MO.on=tierOn(v);MO.noR=[];MO.two=false}return mChanged()}
+ if(t.dataset.mo){MO.on[t.dataset.mo]=t.checked?1:0;return mChanged()}
+ if('mtwo' in t.dataset){MO.two=t.checked;return mChanged()}
+ if(t.dataset.mr){const s=new Set(MO.noR);t.checked?s.delete(t.dataset.mr):s.add(t.dataset.mr);MO.noR=[...s];return mRender()}
+ if(t.dataset.mg){MO.grp={...MO.grp,[t.dataset.mg]:t.checked};return mRender()}
+ if(t.dataset.mrx||t.dataset.mrxs){const s=new Set(MO.rxOff);const ids=t.dataset.mrx?[t.dataset.mrx]:(MD?.rx||[]).filter(c=>c.set===t.dataset.mrxs).map(c=>c.id);for(const id of ids)t.checked?s.delete(id):s.add(id);MO.rxOff=[...s];return mRender()}
+ if(t.id==='bSet'){MO.rxOff=[];MD=null;return mChanged()}});
+$('#masterOpts').addEventListener('click',e=>{const d=e.target.closest('[data-mdef],[data-mdel]');if(d){e.preventDefault();
+  if(d.dataset.mdef){S.mpreDef=S.mpreDef===d.dataset.mdef?null:d.dataset.mdef;save();toast(S.mpreDef?'New master sets will start with this preset':'New master sets will start with Master set');return mRender()}
+  const id=d.dataset.mdel,i=(S.mpre||[]).findIndex(x=>x.id===id);if(i<0)return;const [p]=S.mpre.splice(i,1);const wasDef=S.mpreDef===id;if(wasDef)S.mpreDef=null;save();mRender();
+  toast(`Deleted preset "${p.name}"`,{label:'Undo',fn:()=>{S.mpre.splice(i,0,p);if(wasDef)S.mpreDef=id;save();mRender()}});return}
+ if(e.target.id==='mPreSave'){const nm=$('#mPreName').value.trim();if(!nm){toast('Give the preset a name first');$('#mPreName').focus();return}
+  S.mpre??=[];const ex=S.mpre.find(p=>p.name.toLowerCase()===nm.toLowerCase());const o=mPack(MO);delete o.rxOff;if(ex)ex.o=o;else S.mpre.push({id:uid(),name:nm,o});save();$('#mPreName').value='';mRender();toast(ex?`Updated preset "${nm}"`:`Saved preset "${nm}"`)}});
+for(const id of['#bRows','#bCols','#bDs','#bTpl'])$(id).addEventListener('change',()=>{if(MO&&!$('#masterOpts').hidden)mCount()});
+
+/* ---------- rebuild an existing master set in place, with a preview ---------- */
+function legacyMO(b){const o={on:tierOn('master'),noR:[],grp:{},two:false,rxOff:[]};for(const s of b.slots||[]){if(s?.v==='error')o.on.err=1;if(String(s?.v).startsWith('x.')){const k=vcls(s.v);if(k!=='pat')o.on[k]=1}}return o}
+async function openRebuild(b){await openBinder(false,'master',b);$('#dlgTitle').textContent='Rebuild master set';$('#bOk').textContent='Preview changes';$('#modeBox').hidden=true;$('#bName').value=b.name;
+ $('#bRows').value=b.rows;$('#bCols').value=b.cols;$('#bSheets').value=b.sheets;$('#bTpl').value=b.tpl||'';$('#bDs').checked=b.ds;gridPrev();
+ const sel=$('#bSet');if(![...sel.options].some(x=>x.value===b.meta.set))sel.add(new Option(b.meta.setName||b.meta.set,b.meta.set));sel.value=b.meta.set;sel.disabled=true;
+ MD=null;mOpen(b.meta.mo||legacyMO(b))}
+const slotKey=s=>s.c+'|'+vkey(s);
+const slotLbl=s=>{const c=CARDS.get(s.c);const v=s.v==='custom'?(s.vl||'Custom'):s.v==='error'?'Error':(VAR[s.v]||s.v);return`${c?.name||s.c} #${c?.num||''}${c&&rebuilding&&c.set!==rebuilding.meta.set?' ('+(c.setName||c.set)+')':''} · ${v}`};
+async function doRebuild(){const b=rebuilding;const rows=+$('#bRows').value,cols=+$('#bCols').value,ds=$('#bDs').checked,tpl=$('#bTpl').value||'',name=$('#bName').value.trim()||b.name;
+ const nb={...b,rows,cols,ds,tpl,name,slots:[]};$('#dlgBinder').close();
+ try{await buildMaster(nb,b.meta.set,MO)}catch(e){busy(false);toast('Couldn\'t build the binder: '+e.message);rebuilding=null;return}
+ const old=b.slots.filter(s=>s?.c),neu=nb.slots.filter(s=>s?.c);const ok=new Set(old.map(slotKey)),nk=new Set(neu.map(slotKey));
+ const add=neu.filter(s=>!ok.has(slotKey(s))),rem=old.filter(s=>!nk.has(slotKey(s))),remOwn=rem.filter(isOwn),kept=old.length-rem.length,lost=b.slots.filter(s=>s&&!s.c).length;
+ const list=(a,t)=>a.length?`<details class="small"><summary>${t} (${a.length})</summary><ul class="plist">${a.slice(0,300).map(s=>`<li>${esc(slotLbl(s))}${isOwn(s)?' <b class="own">✓ owned</b>':''}</li>`).join('')}${a.length>300?`<li class="mute">…and ${a.length-300} more</li>`:''}</ul></details>`:'';
+ $('#prevBody').innerHTML=`<p style="margin:0"><b>${neu.length}</b> cards after the rebuild: ${kept} stay, <b>${add.length}</b> added, <b>${rem.length}</b> removed.</p>`+
+  (remOwn.length?`<p class="small warnbox">${remOwn.length} of the removed ${remOwn.length===1?'card is':'cards are'} marked owned. The ✓ marks are kept and come back if you add the card again.</p>`:'')+
+  (lost?`<p class="small warnbox">${lost} ${lost===1?'pocket holds':'pockets hold'} a Pokédex placeholder or a hand-written card. ${lost===1?'It':'They'} will be removed.</p>`:'')+
+  `<p class="small mute" style="margin:0">Pockets are laid out again in the new order (${esc(mPages(neu.length))}). Notes on cards that stay are kept. You can undo right after.</p>`+list(add,'Added')+list(rem,'Removed');
+ const d=$('#dlgPrev');d.returnValue='';d.showModal();d.onclose=()=>{d.onclose=null;if(d.returnValue!=='ok'){rebuilding=null;return}
+  const snap=JSON.parse(JSON.stringify({slots:b.slots,meta:b.meta,rows:b.rows,cols:b.cols,ds:b.ds,tpl:b.tpl,sheets:b.sheets,name:b.name}));
+  const notes=new Map();for(const s of old)if(s.n&&!notes.has(slotKey(s)))notes.set(slotKey(s),s.n);for(const s of nb.slots)if(s?.c&&notes.has(slotKey(s))){s.n=notes.get(slotKey(s));notes.delete(slotKey(s))}
+  Object.assign(b,{slots:nb.slots,meta:nb.meta,rows:nb.rows,cols:nb.cols,ds:nb.ds,tpl:nb.tpl,sheets:nb.sheets,name:nb.name});rebuilding=null;S.sel=null;save();render();
+  toast(`Rebuilt ${b.name}: ${add.length} added, ${rem.length} removed`,{label:'Undo',fn:()=>{Object.assign(b,snap);save();render()}})}}
+$('#bRebuild').onclick=()=>{const b=editing;if(!b)return;$('#dlgBinder').close();openRebuild(b)};
 
 /* ---------- dialogs ---------- */
 let editing=null;
@@ -1057,21 +1256,22 @@ function tplCheck(pre){const t=TPL[$('#'+pre+'Tpl').value];if(!t)return;if(+$('#
 function tplFit(b){const t=TPL[b.tpl];if(!t)return;b.rows=t.rows;b.cols=t.cols;b.ds=true;let last=b.slots.length-1;while(last>=0&&!filled(b.slots[last]))last--;const need=Math.ceil((last+1)/(t.rows*t.cols*2));if(need<=t.sheets)b.sheets=t.sheets;else{b.sheets=need;setTimeout(()=>toast(`These cards need ${Math.ceil(need/t.sheets)} ${t.name} binders (${need} pages; one holds ${t.sheets}).`),400)}normalize(b)}
 function gridPrev(){const r=+$('#bRows').value,c=+$('#bCols').value;const g=$('#gridPrev');g.style.gridTemplateColumns=`repeat(${c},1fr)`;g.style.width=Math.max(40,c*22)+'px';g.innerHTML='<i></i>'.repeat(r*c)}
 const DEFN={custom:'My binder',master:'Master set',dex:'Pokédex binder'};
-function modeUI(){const m=editing?editing.mode:($('input[name=mode]:checked')?.value||'custom');if(!editing&&(!$('#bName').value.trim()||Object.values(DEFN).includes($('#bName').value)))$('#bName').value=DEFN[m];$('#masterOpts').hidden=m!=='master'||!!editing;$('#dexOpts').hidden=m!=='dex'||!!editing;$('#bSheets').disabled=m!=='custom'&&!editing;$('#sheetNote').hidden=m==='custom'||!!editing}
-async function openBinder(edit,mode){editing=edit?B():null;const d=$('#dlgBinder');$('#dlgTitle').textContent=editing?'Binder settings':'New binder';$('#bOk').textContent=editing?'Save':'Create binder';
+function modeUI(){const m=editing?editing.mode:($('input[name=mode]:checked')?.value||'custom');if(!editing&&(!$('#bName').value.trim()||Object.values(DEFN).includes($('#bName').value)))$('#bName').value=DEFN[m];$('#masterOpts').hidden=m!=='master'||!!editing;$('#dexOpts').hidden=m!=='dex'||!!editing;$('#bSheets').disabled=m!=='custom'&&!editing;$('#sheetNote').hidden=m==='custom'||!!editing;if(m==='master'&&!editing&&!rebuilding&&!MO)mOpen()}
+async function openBinder(edit,mode,rb){editing=edit?B():null;rebuilding=rb||null;MO=null;$('#modeBox').hidden=false;$('#bSet').disabled=false;const d=$('#dlgBinder');$('#dlgTitle').textContent=editing?'Binder settings':'New binder';$('#bOk').textContent=editing?'Save':'Create binder';
  const b=editing||{name:'',mode:mode||'custom',rows:3,cols:3,sheets:10,ds:true};
  $('#bName').value=b.name||DEFN[b.mode];$$('input[name=mode]').forEach(r=>{r.checked=r.value===b.mode;r.disabled=!!editing});
  $('#bRows').value=b.rows;$('#bCols').value=b.cols;$('#bSheets').value=b.sheets;$('#bTpl').value=b.tpl||'';$('#bDs').checked=b.ds;
- modeUI();gridPrev();$('#catRefresh').hidden=!(editing&&editing.mode==='cat');$('#editTools').hidden=!editing;$('#bZone').hidden=!editing;$$('.famChk').forEach(x=>x.checked=!!S.fam);d.showModal();
- if(!SETS.length){try{await loadSets()}catch(e){toast('Couldn\'t load the set list from pokemontcg.io.')}}if(SETS.length&&$('#bSet').options.length<2){fillSetSelect($('#bSet'));fillSetSelect($('#qset'),true)}}
+ modeUI();gridPrev();$('#catRefresh').hidden=!(editing&&editing.mode==='cat');$('#editTools').hidden=!editing;$('#bRebuild').hidden=!(editing&&editing.mode==='master'&&editing.meta?.set);$('#bZone').hidden=!editing;$$('.famChk').forEach(x=>x.checked=!!S.fam);d.showModal();
+ if(!SETS.length){try{await loadSets()}catch(e){toast('Couldn\'t load the set list from pokemontcg.io.')}}if(SETS.length&&$('#bSet').options.length<2){fillSetSelect($('#bSet'));fillSetSelect($('#qset'),true);if(MO&&!rebuilding&&!$('#masterOpts').hidden)mEnsure()}}
 $('#fBinder').addEventListener('submit',async ev=>{if(ev.submitter?.value!=='ok')return;ev.preventDefault();const d=$('#dlgBinder');
+ if(rebuilding){await doRebuild();return}
  const rows=+$('#bRows').value,cols=+$('#bCols').value,ds=$('#bDs').checked,name=$('#bName').value.trim()||'Binder',sheets=Math.max(1,Math.min(300,+$('#bSheets').value||1));
  const tpl=$('#bTpl').value||'';
  if(editing){const b=editing;const items=b.slots;Object.assign(b,{name,rows,cols,ds,sheets,tpl});b.slots=items;normalize(b);d.close();save();render();return}
  const mode=$('input[name=mode]:checked').value;const b={id:uid(),name,mode,rows,cols,ds,sheets,tpl,slots:[],at:0,created:Date.now()};
  if(mode==='master'&&!$('#bSet').value){toast('Pick a set first');return}
  d.close();
- try{if(mode==='master'){const n=$('#bSet');if(b.name===DEFN.master)b.name=n.options[n.selectedIndex].text.replace(/ \(\d+\)$/,'')+' master set';await buildMaster(b,n.value,{rev:$('#oRev').checked,first:$('#oFirst').checked,pat:$('#oPat').checked,cur:$('#oCur').checked,err:$('#oErr').checked,spec:$('#oSpec').checked,two:$('#oTwo').checked})}
+ try{if(mode==='master'){const n=$('#bSet');const mo=MO||mDefault(),tr=mTierOf(mo),tn=(MTIERS.find(x=>x[0]===tr)||[0,'master set'])[1].toLowerCase();if(b.name===DEFN.master)b.name=n.options[n.selectedIndex].text.replace(/ \(\d+\)$/,'')+' '+(tn==='custom'?'master set':tn);await buildMaster(b,n.value,mo)}
   else if(mode==='dex'){const a=Math.max(1,+$('#dFrom').value||1),z=Math.max(a,+$('#dTo').value||a);if(b.name===DEFN.dex)b.name=`Pokédex #${a}–${z}`;await buildDex(b,a,z)}
   else normalize(b)}catch(e){busy(false);toast('Couldn\'t build the binder: '+e.message);return}
  S.binders.push(b);S.cur=b.id;S.sel=null;save();render()});
@@ -1233,7 +1433,7 @@ const SHORT={first:'1st Ed',shadowless:'Shadowless',normal:'Normal',holo:'Holo',
 const TYPES=['Pokémon','Trainer','Energy'];
 const genOf=d=>GENS.findIndex(([a,z])=>d>=a&&d<=z)+1;
 const PS=()=>S.plan;
-function varsOf(c){const cur=curatedFor(c);const tv=tdxInfo(c)?.vars||[];const v=VORD.filter(x=>!x.startsWith('x.')&&(c.pv.includes(x)||cur.includes(x)||tv.includes(x)));const ex=extrasOf(c);const all=[...v,...ex];return all.length?all:[defVar(c)]}
+function varsOf(c){const cur=curatedFor(c);const tv=tdxInfo(c)?.vars||[];const mr=tdxInfo(c)?.mrev;const v=VORD.filter(x=>!x.startsWith('x.')&&!(mr&&x==='reverse')&&(c.pv.includes(x)||cur.includes(x)||tv.includes(x)));const ex=extrasOf(c);const all=[...v,...ex];return all.length?all:[defVar(c)]}
 const TAGS=[
  ['tg','Trainer Gallery','Subsets',(c)=>/^TG\d/i.test(c.num)],
  ['gg','Galarian Gallery','Subsets',(c)=>/^GG\d/i.test(c.num)],
@@ -1541,7 +1741,7 @@ $('#fOwn').addEventListener('submit',async e=>{if(e.submitter?.value!=='ok')retu
 
 
 /* ---------- version, updates, What's new, Home Screen install ---------- */
-const APP_VER=22,NOTES=[{"v": 22, "d": "2026-12-18", "t": "Dialogs fit your phone", "n": ["Windows like Data & backup no longer slide sideways on iPhone.", "The Save and Close buttons now stay at the bottom of the window while you scroll, above Safari's toolbar.", "Long windows fit the visible screen, even when Safari's address bar is showing."]}, {"v": 21, "d": "2026-12-18", "t": "Install it and get updates", "n": ["The planner now lives at a web address, so everyone always has the latest version.", "When an update is out, a bar at the top says so. Reload to get it, and see what changed under What's new.", "On iPhone, add it to your Home Screen (Share, then Add to Home Screen). It opens like an app and keeps your binders saved.", "Works offline after your first visit. Card pictures you've already seen stay available.", "Your version number and these notes are under Data & backup."]}, {"v": 20, "d": "2026-12-18", "t": "Mark many cards owned or not owned", "n": ["New Mark owned / not owned button next to Price charts. Set a whole binder, the pages on screen, selected pockets or every binder at once.", "It can also clear the marks an imported binder put on the wrong version of a card.", "Everything can be undone right after."]}, {"v": 19, "d": "2026-12-18", "t": "Japanese and Chinese cards", "n": ["Plan view now has English, Japanese and Simplified Chinese blocks. Switch each on or off; ones that are off fold away.", "Regional exclusives: mix in cards whose art was never printed in English, from the same eras you've picked.", "Japanese and Chinese cards can go in binders and show JP or CN badges (with a star when the art is exclusive)."]}, {"v": 18, "d": "2026-12-17", "t": "New look and fixes", "n": ["Cleaner Pokédex-style design. The open binder fits your screen, with a spine between the pages.", "Binders can be duplicated or deleted (with Undo) from Binder settings.", "Undo for replacing, emptying and removing cards. Pressing Enter in a dialog now saves it.", "Light or dark theme under Data & backup. Fixed the PNG export and messages hidden behind dialogs."]}],UPDATE_URL="https://wmonprode.github.io/binder-planner/",SCHEMA=1;
+const APP_VER=23,NOTES=[{"v": 23, "d": "2026-12-18", "t": "Master sets your way", "n": ["Build a master set now has five levels, each with a short description: Base, Complete, Master, Grandmaster and Completionist.", "Tick exactly what to include: reverse holos, pattern reverses, stamped versions, box and blister exclusives, error cards, jumbos, and same-name reprints from later sets (like Ascended Heroes), which you can untick one by one.", "Rarity checklist split into Pokémon, Trainer and Energy. For example, keep Trainer special illustration rares but skip the Pokémon ones.", "Keep full arts, golds, illustration rares and promos next to the regular card with the same name.", "Save your mix as a named preset and make it the default. Rebuild an existing master set from Binder settings, with a preview of what changes and Undo.", "Fixed: Ascended Heroes cards with two pattern reverses (Energy and a ball, or Team Rocket) now show both."]}, {"v": 22, "d": "2026-12-18", "t": "Dialogs fit your phone", "n": ["Windows like Data & backup no longer slide sideways on iPhone.", "The Save and Close buttons now stay at the bottom of the window while you scroll, above Safari's toolbar.", "Long windows fit the visible screen, even when Safari's address bar is showing."]}, {"v": 21, "d": "2026-12-18", "t": "Install it and get updates", "n": ["The planner now lives at a web address, so everyone always has the latest version.", "When an update is out, a bar at the top says so. Reload to get it, and see what changed under What's new.", "On iPhone, add it to your Home Screen (Share, then Add to Home Screen). It opens like an app and keeps your binders saved.", "Works offline after your first visit. Card pictures you've already seen stay available.", "Your version number and these notes are under Data & backup."]}, {"v": 20, "d": "2026-12-18", "t": "Mark many cards owned or not owned", "n": ["New Mark owned / not owned button next to Price charts. Set a whole binder, the pages on screen, selected pockets or every binder at once.", "It can also clear the marks an imported binder put on the wrong version of a card.", "Everything can be undone right after."]}, {"v": 19, "d": "2026-12-18", "t": "Japanese and Chinese cards", "n": ["Plan view now has English, Japanese and Simplified Chinese blocks. Switch each on or off; ones that are off fold away.", "Regional exclusives: mix in cards whose art was never printed in English, from the same eras you've picked.", "Japanese and Chinese cards can go in binders and show JP or CN badges (with a star when the art is exclusive)."]}, {"v": 18, "d": "2026-12-17", "t": "New look and fixes", "n": ["Cleaner Pokédex-style design. The open binder fits your screen, with a spine between the pages.", "Binders can be duplicated or deleted (with Undo) from Binder settings.", "Undo for replacing, emptying and removing cards. Pressing Enter in a dialog now saves it.", "Light or dark theme under Data & backup. Fixed the PNG export and messages hidden behind dialogs."]}],UPDATE_URL="https://wmonprode.github.io/binder-planner/",SCHEMA=1;
 const APP_BASE=/^https?:$/.test(location.protocol)?new URL('.',location.href).href:(UPDATE_URL?UPDATE_URL.replace(/[^/]*$/,''):'');
 S.schema??=SCHEMA;
 function newsHTML(list,cur){return list.map(n=>`<h3>${esc(n.t)} <span class="mono">v${n.v} · ${esc(n.d)}</span>${n.v===cur?' <span class="now">You have this</span>':''}</h3><ul>${n.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
