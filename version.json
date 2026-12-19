@@ -1,8 +1,19 @@
 {
- "version": 31,
+ "version": 32,
  "date": "2026-12-19",
- "title": "Drag a version into a pocket",
+ "title": "True reprints and Play! stamps",
  "notes": [
+  {
+   "v": 32,
+   "d": "2026-12-19",
+   "t": "True reprints and Play! stamps",
+   "n": [
+    "Master sets: \"Reprints and promos\" now means the same card again, with the same HP, attacks and abilities and only the art, foil or stamp different. Other cards of the same Pokémon, like Black Bolt's Dwebble in Destined Rivals, are left out. Rebuild an existing binder to apply it.",
+    "Play! Pokémon Prize Pack stamps, holo and non-holo, for every card in Series One to Ten.",
+    "Premier Ball League stamps have their own name, including the Judge versions and this season's Shaymin. Pokémon TCG Gym stamps from Asia do too.",
+    "Non-holo cards from League Battle Decks no longer show as a league stamp, and Build & Battle promos no longer show up twice."
+   ]
+  },
   {
    "v": 31,
    "d": "2026-12-19",
