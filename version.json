@@ -21,6 +21,9 @@
     "Gen 3 reverse holos are listed once. The set logo printed on them made 934 cards show up a second time as \"Set logo stamp\", and a few energy and Cosmos holos were doubled too. Marks and pockets under the old name moved to the reverse holo.",
     "Regional exclusives load again. TCGdex changed what it accepts, and some Japanese sets could also show another set's cards.",
     "New pockets now pick holo over reverse holo, and reverse holo over non-holo. Versions are listed the other way up: non-holo, reverse holo, holo, each followed by its own promos. Pockets you already filled don't change. You can still pick reverse holo first under You.",
+    "Far more versions: staff and prerelease promos, regional, state and national championship cards, Pokémon League and placement stamps, jumbos, and box or blister versions, for every set. They come from Bulbapedia and fill in what TCGdex doesn't have, which was nearly everything for XY, Sun & Moon and most promos. Tap a card to see where each version came from.",
+    "Master sets with box exclusives no longer add an extra \"Common\" or \"Uncommon\" copy of ordinary cards in older sets.",
+    "Fixed: after adding a card from its enlarged view, the arrow keys move to the next card again instead of turning the page behind it. Dragging a card from the plan also works when the browser loses the drag data.",
     "Fixed: removing a card from its enlarged view can be undone again, and two open tabs that save at the same moment now keep both changes."
    ]
   },
