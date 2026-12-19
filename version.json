@@ -1,8 +1,23 @@
 {
- "version": 33,
+ "version": 34,
  "date": "2026-12-19",
- "title": "Smoother Google sign-in",
+ "title": "Share links, folders and a better way to add cards",
  "notes": [
+  {
+   "v": 34,
+   "d": "2026-12-19",
+   "t": "Share links, folders and a better way to add cards",
+   "n": [
+    "Share a binder with a link: the new link button next to the binder's name. Anyone can open it and turn the pages, without an account. It follows your changes, and you can switch it off at any time. Your notes are never included, and what you own only if you choose to.",
+    "Put binders on your public page, and add friends by username under Binders to see theirs.",
+    "Folders for your binders. Press Arrange on the Binders page to drag binders and folders into any order. It's the same on all your devices, and the binder list at the top follows it.",
+    "Phone: the Find tab is gone. Tap an empty pocket, or Replace on a card, to search every set on the Plan page; the card you add goes into that pocket and brings you back. The spot is now Binders.",
+    "Computer: the side panel is folded away, so the binder gets the whole window. Add cards opens it.",
+    "Plan page: with no sets ticked, the search box looks through every set. Error cards moved here too, now with pictures.",
+    "Non-holo cards that aren't in packs, like the Build & Battle or League Battle Deck ones, have their own purple flag that says where they come from, and their own tile on the Plan page.",
+    "Master sets: those non-holos now belong to Box and blister exclusives. A plain Master set keeps to what packs have, so rebuilding one leaves them out unless you tick that option."
+   ]
+  },
   {
    "v": 33,
    "d": "2026-12-19",

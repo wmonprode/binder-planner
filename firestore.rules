@@ -1,6 +1,7 @@
 rules_version = '2';
 // Binder Planner. Each account can read and change only its own data.
-// Nobody can list other accounts. Usernames are unique and can only be claimed by the account that uses them.
+// The only things others can read are binders you switched a link on for (shared) and your public page (profiles), one at a time.
+// Nobody can list accounts, shared binders or public pages. Usernames are unique and can only be claimed by the account that uses them.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -18,6 +19,36 @@ service cloud.firestore {
         && getAfter(userDoc()).data.username == name;
       // A name is only freed together with the account, so nobody can take over the name of an account that still exists.
       allow delete: if signedIn() && resource.data.uid == request.auth.uid && !existsAfter(userDoc());
+    }
+
+    // shared/{code} -> { uid, user, j, at }. A read-only copy of a binder its owner switched a link on for.
+    // Whoever has the code can read it, with or without an account. The code is 20 random characters.
+    function goodShare() {
+      return request.resource.data.keys().hasOnly(['uid', 'user', 'j', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.user == get(userDoc()).data.username
+        && request.resource.data.j is string && request.resource.data.j.size() < 1000000
+        && request.resource.data.at is int;
+    }
+    match /shared/{code} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if signedIn() && code.matches('^[A-Za-z0-9]{16,40}$') && goodShare();
+      allow update: if signedIn() && resource.data.uid == request.auth.uid && goodShare();
+      allow delete: if signedIn() && (resource == null || resource.data.uid == request.auth.uid);
+    }
+
+    // profiles/{username} -> { uid, j, at }. The public page: names and codes of the binders you put on it.
+    match /profiles/{name} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if signedIn()
+        && get(/databases/$(database)/documents/usernames/$(name)).data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'j', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.j is string && request.resource.data.j.size() < 200000
+        && request.resource.data.at is int;
+      allow delete: if signedIn() && (resource == null || resource.data.uid == request.auth.uid);
     }
 
     // users/{uid} -> { username, created }. The username can't be changed here.
