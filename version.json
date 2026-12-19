@@ -1,8 +1,18 @@
 {
- "version": 27,
+ "version": 28,
  "date": "2026-12-18",
- "title": "A new look",
+ "title": "Promo versions listed once",
  "notes": [
+  {
+   "v": 28,
+   "d": "2026-12-18",
+   "t": "Promo versions listed once",
+   "n": [
+    "Promos that Bulbapedia lists on two pages show up once, with their finish, e.g. Crosshatch Holo for championship promos.",
+    "1st to 4th Place, League Cup and Battle Academy stamps are recognized on every set, and a theme deck's non-holo counts as the non-holo version.",
+    "The Plan page on a medium-wide window or tablet no longer lets the binder slide over the list of sets."
+   ]
+  },
   {
    "v": 27,
    "d": "2026-12-18",
