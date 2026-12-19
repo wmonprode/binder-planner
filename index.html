@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://wmonprode.github.io/binder-planner/ https://apis.google.com 'sha256-Wbbd6ml9fOoR63FSvQuTyrgkQAC0gnlOpLNkXGJWtPI=' 'sha256-Go2z43n6NwRMDMDhE8r5w0q/NMQmWTREJuxzzUsvJvQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; frame-src https://binder-planner-c9afe.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://wmonprode.github.io/binder-planner/ https://apis.google.com 'sha256-Wbbd6ml9fOoR63FSvQuTyrgkQAC0gnlOpLNkXGJWtPI=' 'sha256-5x1YGmwCa8RnWrpdeSdZNl20BdtfkXrWimASFfi9Elw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; frame-src https://binder-planner-c9afe.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#d4102e">
+<meta name="theme-color" content="#b3142c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,190 +15,223 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://images.pokemontcg.io">
 <link rel="preconnect" href="https://assets.tcgdex.net">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ============ tokens ============ */
-:root{color-scheme:light dark;
- --dex:#d4102e;--dex2:#b00d26;--dex3:#7d0a1b;--lens:#3aa6ff;--yel:#ffcb05;--ok:#1d9a56;--warn:#c98404;--sel:#3b82f6;--danger:#d02a2a;
- --red:var(--dex);--red2:var(--dex2);
- --bg:light-dark(#f3f3f1,#0f1013);--panel:light-dark(#ffffff,#18191e);--panel2:light-dark(#fafaf8,#1d1e24);
- --ink:light-dark(#1b1b1f,#ececf0);--mute:light-dark(#62626c,#9a9aa6);--faint:light-dark(#8d8d96,#6f6f7a);
- --line:light-dark(#e3e3e6,#2b2c33);--line2:light-dark(#d4d4d9,#3a3b44);--soft:light-dark(#f0f0f2,#23242b);--hover:light-dark(#f5f5f6,#22232a);
- --cover:light-dark(#2a2b31,#0a0a0c);--page:light-dark(#3a3b43,#1c1d23);
- --bezel:light-dark(#e2e2e4,#2a2b31);--screen:light-dark(#f6f8f7,#101215);
- --shadow:0 1px 2px rgba(0,0,0,.06),0 1px 1px rgba(0,0,0,.04);--shadow2:0 10px 30px rgba(0,0,0,.18);
- --r:10px;--mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* ============ tokens ============
+   --c is the app colour: the open binder's colour, or red when no binder is open (set by applyShell).
+   Everything else is mixed from it, so a new binder colour needs no other changes. */
+:root{color-scheme:dark;
+ --c:#b3142c;--glow:#ff9fac;--c2:color-mix(in srgb,var(--c),#000 27%);--c3:color-mix(in srgb,var(--c),#000 48%);
+ --dex:var(--c);--dex2:var(--c2);--dex3:var(--c3);--lens:#3aa6ff;--yel:#ffcb2e;--ok:#2e9e5b;--own:#5be08a;--warn:light-dark(#a86f00,#ffc24d);--sel:#3b82f6;--danger:light-dark(#c4202b,#ff8d94);
+ --red:var(--dex);--red2:var(--dex2);--acc:light-dark(var(--c),var(--glow));
+ --bg:light-dark(#f3f3f1,color-mix(in srgb,#101316,var(--c) 16%));
+ --panel:light-dark(#ffffff,color-mix(in srgb,#15191d,var(--c) 18%));--panel2:light-dark(#fafaf8,color-mix(in srgb,#1a1f23,var(--c) 18%));
+ --ink:light-dark(#1b1b1f,#f2f5f6);--mute:light-dark(#5c5c66,color-mix(in srgb,#bcc5ca,var(--c) 8%));--faint:light-dark(#8d8d96,#8d979d);
+ --line:light-dark(#e3e3e6,color-mix(in srgb,#2b3237,var(--c) 30%));--line2:light-dark(#d4d4d9,color-mix(in srgb,#454e55,var(--c) 28%));
+ --soft:light-dark(#f0f0f2,color-mix(in srgb,#20262b,var(--c) 24%));--hover:light-dark(#f5f5f6,color-mix(in srgb,#262d32,var(--c) 26%));
+ --tint:light-dark(color-mix(in srgb,#ffffff,var(--c) 8%),color-mix(in srgb,#20262b,var(--c) 42%));
+ --cover:#14181b;--page:#2a3034;--rim:#e9eced;--screen:light-dark(#f6f8f7,#101215);--bezel:var(--soft);
+ --shadow:none;--shadow2:0 18px 44px -10px rgba(0,0,0,.55);
+ --glass:linear-gradient(160deg,rgba(255,255,255,.20),rgba(255,255,255,.07) 42%,rgba(255,255,255,.11));
+ --glassrim:inset 0 0 0 1px rgba(255,255,255,.20),inset 0 1.5px 0 rgba(255,255,255,.62),inset 1.5px 0 1px rgba(255,255,255,.22),inset 0 -10px 18px -12px rgba(255,255,255,.34),0 18px 40px -14px rgba(0,0,0,.6);
+ --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--bars:0px;
+ --r:10px;--disp:"Chakra Petch",ui-monospace,SFMono-Regular,Menlo,monospace;--mono:var(--disp)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=auto]{color-scheme:light dark}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;background:var(--c);transition:background-color .35s}
+body{margin:0;color:var(--ink);font:15px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:var(--bars)}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line2);background:var(--panel);border-radius:8px;padding:6px 12px;min-height:36px;box-shadow:var(--shadow);transition:background .12s,border-color .12s,color .12s;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.2}
+button{cursor:pointer;border:1px solid var(--line2);background:var(--soft);border-radius:10px;padding:6px 12px;min-height:38px;transition:background .12s,border-color .12s,color .12s;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.2}
 button:hover{border-color:var(--mute);background:var(--hover)}
-button:disabled{opacity:.45;cursor:default}button:disabled:hover{border-color:var(--line2);background:var(--panel)}
-button.pri{background:var(--dex);border-color:var(--dex);color:#fff;font-weight:500}button.pri:hover{background:var(--dex2);border-color:var(--dex2)}
-button.ghost{background:none;border-color:transparent;box-shadow:none}button.ghost:hover{background:var(--hover);border-color:var(--line)}
-button.danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}button.danger:hover{background:var(--danger);border-color:var(--danger);color:#fff}
+button:disabled{opacity:.45;cursor:default}button:disabled:hover{border-color:var(--line2);background:var(--soft)}
+button.pri{background:light-dark(var(--c),#f6f7f7);border-color:transparent;color:light-dark(#fff,#1b2024);font-weight:600}button.pri:hover{background:light-dark(var(--c2),#fff)}
+button.ghost{background:none;border-color:transparent}button.ghost:hover{background:var(--hover);border-color:var(--line)}
+button.danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}button.danger:hover{background:#c4202b;border-color:#c4202b;color:#fff}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-input,select,textarea{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;min-height:36px;font-size:15px}
+input,select,textarea{background:light-dark(#fff,rgba(8,10,13,.38));border:1px solid var(--line2);border-radius:10px;padding:6px 10px;min-height:38px;font-size:15px}
 input:hover,select:hover,textarea:hover{border-color:var(--mute)}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 select{padding-right:28px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
-@media (pointer:coarse){input,select,textarea{font-size:16px}button{min-height:40px}}
-a{color:light-dark(#b00d26,#ff8a80)}
-input[type=checkbox],input[type=radio]{min-height:0;width:17px;height:17px;padding:0;margin:0;accent-color:var(--dex);flex:none}
-h1,h2,h3{margin:0;line-height:1.15}
+select option,select optgroup{background:light-dark(#fff,#1b2024);color:var(--ink)}
+@media (pointer:coarse){input,select,textarea{font-size:16px}button{min-height:44px}}
+a{color:var(--acc)}
+input[type=checkbox],input[type=radio]{min-height:0;width:18px;height:18px;padding:0;margin:0;accent-color:light-dark(var(--c),var(--glow));flex:none}
+h1,h2,h3{margin:0;line-height:1.15}h1,h2{font-family:var(--disp)}
 [hidden]{display:none!important}
 .mute{color:var(--mute)}.small{font-size:13px}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.lbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lbl{font-size:12px;font-weight:600;color:var(--mute)}
 
-/* ============ header (Pokédex lid) ============ */
-header.top{position:relative;background:linear-gradient(180deg,#e0193a,var(--dex) 60%,var(--dex2));color:#fff;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:9px 16px 13px;z-index:5}
-header.top::after{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--dex3);clip-path:polygon(0 0,250px 0,268px 100%,100% 100%,100% 100%,0 100%)}
-.brand{display:flex;align-items:center;gap:10px;margin-right:4px}
-.brand h1{font-size:19px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
-.lens{width:30px;height:30px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 32%,#d9f1ff 0 12%,#6cc4ff 22%,var(--lens) 46%,#0f5fae 100%);box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(0,0,0,.25),inset 0 -2px 4px rgba(0,0,0,.25)}
-.leds{display:flex;gap:4px;align-self:flex-start;margin:2px 4px 0 -2px}.leds i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 -1px 1px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.2)}
+/* ============ the light: flashes unevenly, with lines that never repeat the same way, while anything loads ============ */
+.lens{position:relative;width:36px;height:36px;border-radius:50%;flex:none;display:block;background:radial-gradient(circle at 35% 32%,#d9f1ff 0 12%,#6cc4ff 22%,var(--lens) 46%,#0f5fae 100%);box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(0,0,0,.28),inset 0 -2px 4px rgba(0,0,0,.25)}
+.bloom{position:absolute;inset:-32%;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,#fff 0%,#d8ecff 26%,rgba(150,190,255,.75) 44%,rgba(168,140,255,.32) 60%,rgba(168,140,255,0) 72%)}
+.wheel{position:absolute;left:-21%;top:-21%;width:142%;height:142%;opacity:0;transition:opacity .25s;pointer-events:none;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.wheel circle{transform-origin:28px 28px;stroke-dasharray:24 200}
+html.loading .bloom{animation:bloom 1.9s ease-in-out infinite}html.loading .wheel{opacity:1}
+@keyframes bloom{0%{opacity:.12}14%{opacity:.95}26%{opacity:.35}44%{opacity:1}62%{opacity:.18}78%{opacity:.75}100%{opacity:.12}}
+@keyframes turn{to{transform:rotate(360deg)}}
+.leds{display:flex;gap:5px;align-self:flex-start;margin:5px 2px 0 0}.leds i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.22)}
 .leds i:nth-child(1){background:#ff5a6a}.leds i:nth-child(2){background:#ffd84a}.leds i:nth-child(3){background:#46d07c}
+
+/* ============ top of the device ============ */
+header.top{position:relative;color-scheme:dark;color:#fff;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;z-index:5;padding:calc(12px + var(--sat)) max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left))}
+.brand{display:flex;align-items:center;gap:13px;margin-right:4px}
+.brand h1{font-size:19px;font-weight:600;white-space:nowrap}
 .top .grow{flex:1}
-.top button{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff;box-shadow:none}
-.top button:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.7)}
-.top button.new{background:#fff;color:var(--dex2);border-color:#fff;font-weight:600}.top button.new:hover{background:#ffe9ec}
-.top select{background-color:rgba(0,0,0,.18);color:#fff;border-color:rgba(255,255,255,.28);max-width:260px;font-weight:500;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%)}
-.top select option{color:#1b1b1f;background:#fff}
-.top :focus-visible{outline-color:var(--yel)}
-.pick{display:flex;gap:4px;align-items:center}
-.pick button{width:36px;padding:0}
-.seg{display:flex;background:rgba(0,0,0,.22);border-radius:10px;padding:3px;gap:2px}
-.seg button{border:0;background:none;min-height:30px;padding:4px 12px;border-radius:7px}
-.seg button:hover{background:rgba(255,255,255,.14)}
-.seg button.on,.seg button.on:hover{background:#fff;color:var(--dex2);font-weight:600}
-body.planmode .bonly{display:none}
-@media(max-width:1180px){#btnExport .lab,#btnSettings .lab{display:none}#btnExport,#btnSettings{width:38px;padding:0}}
-@media(max-width:760px){.top .lab{display:none}.top button.ib{width:38px;padding:0}}
-@media(max-width:620px){header.top{padding:8px 10px 12px}.brand h1{font-size:16px}.leds{display:none}.lens{width:24px;height:24px}header.top::after{clip-path:polygon(0 0,120px 0,134px 100%,100% 100%,0 100%)}.top select{max-width:46vw}.seg button{padding:4px 9px}}
+.top button,.key{background:var(--c2);border:0;border-radius:12px;color:#fff;font-weight:500;box-shadow:0 3px 0 var(--c3);min-height:42px;padding:6px 14px}
+.top button:hover,.key:hover{background:color-mix(in srgb,var(--c2),#fff 12%)}
+.top button:active,.key:active{transform:translateY(2px);box-shadow:0 1px 0 var(--c3)}
+.top button.new,.key.lite{background:#f6f7f7;color:#1b2024;box-shadow:0 3px 0 #bfc5c8;font-weight:600}.top button.new:hover,.key.lite:hover{background:#fff}
+.top select{background-color:var(--c2);color:#fff;border:0;border-radius:12px;min-height:42px;max-width:280px;font-weight:600;padding-left:14px;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%)}
+.pick{display:flex;gap:6px;align-items:center}
+.pick button{width:42px;padding:0}
+.seg{display:flex;background:var(--c3);border-radius:12px;padding:3px;gap:2px}
+.seg button{background:none;box-shadow:none;min-height:36px;padding:4px 14px;border-radius:9px}
+.seg button.on,.seg button.on:hover{background:#f6f7f7;color:#1b2024;font-weight:600}
+body.planmode .bonly,body.home .bonly{display:none}
+@media(max-width:1260px){#btnExport .lab,#btnSettings .lab,#btnNew .lab{display:none}.top button.ib{min-width:42px;padding:0 11px}}
 
-/* ============ save bar ============ */
-#updBar,#iosBar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;padding:6px 16px;font-size:13.5px;border-bottom:1px solid}
-#updBar{background:light-dark(#e9f4ff,#0e2238);border-color:light-dark(#b6d8fb,#1d3f66)}#iosBar{background:light-dark(#f2fbf4,#0f2a18);border-color:light-dark(#bfe6c9,#1f4d2c)}
-#updBar button,#iosBar button,#updBar a.btnlink{min-height:28px;padding:2px 10px;font-size:13px}
-a.btnlink{display:inline-flex;align-items:center;border-radius:8px;background:var(--dex);color:#fff;text-decoration:none;font-weight:500}
+/* ============ message bars ============ */
+#updBar,#iosBar,#saveBar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;padding:9px 16px;font-size:14px;margin:0 20px 12px;border-radius:14px;background:var(--panel);position:relative;z-index:4}
+#updBar{box-shadow:0 0 0 2px var(--lens)}
+#updBar button,#iosBar button,#updBar a.btnlink,#saveBar button{min-height:34px;padding:3px 12px;font-size:13.5px}
+a.btnlink{display:inline-flex;align-items:center;border-radius:10px;background:light-dark(var(--c),#f6f7f7);color:light-dark(#fff,#1b2024);text-decoration:none;font-weight:600}
 .news h3{font-size:16px;margin:14px 0 4px;display:flex;gap:8px;align-items:baseline}.news h3 .mono{font-size:12px;color:var(--mute);font-weight:400}
-.news ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}.news .now{font-size:11px;background:var(--dex);color:#fff;border-radius:6px;padding:1px 6px;font-weight:600}
+.news ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}.news .now{font-size:12px;background:var(--tint);color:var(--ink);border-radius:6px;padding:1px 6px;font-weight:600}
 .verline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px}.verline .mono{font-weight:500}
-header.top{padding-top:calc(9px + env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
-#toast{bottom:calc(20px + env(safe-area-inset-bottom))}
-#saveBar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;background:light-dark(#fff6dc,#2e2408);border-bottom:1px solid light-dark(#f0d48a,#5a4510);padding:5px 16px;font-size:13.5px}
-#saveBar button{min-height:28px;padding:2px 10px;font-size:13px}
 
-/* ============ stats strip ============ */
-.stats{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;padding:9px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+/* ============ binder readouts ============ */
+.stats{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;flex:1 1 400px}
 .stat{display:flex;flex-direction:column;line-height:1.2}
-.stat b{font-size:18px;font-weight:600;font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.stat b small{font-size:13px;color:var(--mute);font-weight:400}
-.stat span{font-size:12.5px;color:var(--mute)}
-.stat.main{flex:0 1 330px}
+.stat b{font-size:19px;font-weight:600;font-family:var(--disp);font-variant-numeric:tabular-nums;color:#fff}
+.stat b small{font-size:14px;color:var(--mute);font-weight:500}
+.stat span{font-size:13px;color:var(--mute)}.stat .lg{display:none}
+.stat.main{flex:0 0 auto;min-width:112px}
 .stat .bar{margin-top:5px}
-.bar{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;width:100%}.bar i{display:block;height:100%;background:linear-gradient(90deg,#28b267,var(--ok));border-radius:4px}
-.stats .sp{flex:1}
-.statbtn{min-height:32px;padding:3px 11px;font-size:13px}.statbtns{display:flex;gap:6px;flex-wrap:wrap}
+.bar{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;width:100%}.bar i{display:block;height:100%;background:var(--own);border-radius:4px}
+.statbtn{min-height:36px;font-size:14px}
 .stat .need{color:var(--warn);font-weight:600}
-@media(max-width:620px){.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;padding:8px 12px}.stat.main{grid-column:1/-1}.stats .sp{display:none}.statbtns{grid-column:1/-1}.statbtn{min-height:30px;flex:1}.stat b{font-size:14.5px}.stat span{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat.main span{white-space:normal}
- #saveBar{font-size:12.5px;padding:5px 10px;gap:5px 8px}#saveBar button{min-height:26px;font-size:12px;padding:1px 8px}}
+.dock .statbtn{display:none}
 
-/* ============ binder stage ============ */
-.app{display:grid;grid-template-columns:minmax(0,1fr) 372px;align-items:start}
-@media(max-width:960px){.app{grid-template-columns:minmax(0,1fr)}}
-.stage{padding:12px 16px 34px}
-.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.pager{display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:2px;box-shadow:var(--shadow)}
-.pager button{border:0;box-shadow:none;background:none;width:34px;padding:0;min-height:32px}
-.pager button:hover{background:var(--hover)}
-.nav .where{font-weight:500;padding:0 8px;font-family:var(--mono);font-size:14px;white-space:nowrap}
-.nav .jump{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:13px}
-.nav .jump input{width:64px;min-height:34px;font-family:var(--mono)}
-.nav .sp{flex:1}
-.nav select{min-height:34px;font-size:14px}
-.nav>button,.pop>summary{min-height:34px;font-size:14px}
-.tgl{display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;user-select:none;border:1px solid var(--line2);border-radius:8px;padding:5px 11px;background:var(--panel);box-shadow:var(--shadow);min-height:34px}
-.tgl input{appearance:none;width:28px;height:16px;border-radius:9px;background:var(--line2);position:relative;transition:background .15s;cursor:pointer}
-.tgl input::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
-.tgl input:checked{background:var(--dex)}.tgl input:checked::after{transform:translateX(12px)}
+/* ============ screens: the white-rimmed panels on the device ============ */
+.app{display:grid;grid-template-columns:minmax(0,1fr) 360px;align-items:start;gap:24px;padding:6px 26px 26px;overflow-x:clip}
+.stage,.side,.pfil,.pmain,.hpage{border-radius:20px;box-shadow:0 0 0 6px var(--rim)}
+@media(max-width:960px){.app{grid-template-columns:minmax(0,1fr);gap:26px}}
+/* The binder screen is frosted glass: the page's own card colours glow behind it and spill past its rim */
+.stage{color-scheme:dark;color:var(--ink);position:relative;padding:14px;background:color-mix(in srgb,color-mix(in srgb,#0d1013,var(--c) 12%) 58%,transparent)}
+.glow{position:absolute;inset:-4px -32px -32px;z-index:-1;width:calc(100% + 64px);height:calc(100% + 36px);filter:blur(24px) saturate(1.5);opacity:0;transition:opacity .7s;pointer-events:none}
+.glow.on{opacity:.9}.dock .glow{inset:0;width:100%;height:100%}
+.tools,.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools{margin-bottom:12px;padding:8px 10px;border-radius:15px;background:rgba(10,13,16,.46);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.foot{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:12px;padding:11px 14px;border-radius:15px;background:rgba(10,13,16,.52);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.28)}
+.pager{display:flex;align-items:center;gap:6px}
+.pager button{width:50px;padding:0;min-height:44px;background:#23282b;border:0;border-radius:12px;box-shadow:0 3px 0 #0b0d0e;color:#fff}
+.pager button:hover{background:#30373b}
+.pager button:active{transform:translateY(2px);box-shadow:0 1px 0 #0b0d0e}
+.nav .where{font-weight:600;padding:0 8px;font-family:var(--disp);font-size:17px;white-space:nowrap;color:#fff}.where small{font-size:1em;font-weight:500}
+.tools .jump,.menu .jump{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:14px}
+.jump input{width:72px;min-height:36px;font-family:var(--mono)}
+.tools .sp{flex:1}
+.tools select{min-height:36px;font-size:14px}
+#msBtn{background:var(--yel);color:#1d1600;border:0;box-shadow:0 3px 0 #b88a00;min-height:44px;padding:0 16px;font-weight:600;border-radius:12px}#msBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #b88a00}
+#msBtn[aria-pressed=true]{background:var(--own);color:#06240f;box-shadow:0 3px 0 #2e9e5b}
+.tgl{display:inline-flex;align-items:center;gap:9px;font-size:14px;cursor:pointer;user-select:none;border:1px solid var(--line2);border-radius:10px;padding:5px 12px;background:var(--soft);min-height:36px}
+.tgl input,.sw input,.row-sw input{appearance:none;width:40px;height:24px;border-radius:12px;background:#59636a;position:relative;transition:background .15s;cursor:pointer;flex:none;border:0}
+.tgl input::after,.sw input::after,.row-sw input::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.tgl input:checked,.sw input:checked,.row-sw input:checked{background:var(--ok)}.tgl input:checked::after,.sw input:checked::after,.row-sw input:checked::after{transform:translateX(16px)}
 .tgl:hover{border-color:var(--mute)}
 /* popover menus built on <details> */
 .pop{position:relative}
-.pop>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:1px solid var(--line2);border-radius:8px;padding:5px 11px;background:var(--panel);box-shadow:var(--shadow);user-select:none}
+.pop>summary{list-style:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;border:1px solid var(--line2);border-radius:12px;padding:5px 13px;background:var(--soft);min-height:44px;user-select:none}
 .pop>summary::-webkit-details-marker{display:none}
-.pop>summary:hover{border-color:var(--mute)}
-.pop[open]>summary{border-color:var(--mute);background:var(--hover)}
-.pop .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--panel);border:1px solid var(--line2);border-radius:12px;box-shadow:var(--shadow2);padding:8px;min-width:270px;display:grid;gap:2px}
-.pop.left .menu{left:0;right:auto}
-.menu label{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:8px;font-size:14px;cursor:pointer;line-height:1.35}
+.pop>summary:hover,.pop[open]>summary{border-color:var(--mute);background:var(--hover)}
+.pop .menu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-radius:18px;box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.12),rgba(255,255,255,.2)),inset 0 1.5px 0 rgba(255,255,255,.4),var(--shadow2);padding:10px;min-width:290px;display:grid;gap:2px}
+.nav .pop .menu{top:auto;bottom:calc(100% + 10px)}
+.menu label{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:10px;font-size:15px;cursor:pointer;line-height:1.35}
 .menu label:hover{background:var(--hover)}
 .menu label input{margin-top:2px}
-.menu label small{display:block;color:var(--mute);font-size:12px}
-.menu .lbl{padding:6px 8px 2px}
-@media(max-width:639px){#viewSel{display:none}.nav .jump span{display:none}.stage{padding:10px 10px 28px}.stage .spread{max-width:none;border-radius:14px}.nav{gap:6px}.nav .sp{display:none}.tgl,.pop>summary,.nav>button{padding:5px 9px}}
+.menu label small{display:block;color:var(--mute);font-size:13px}
+.menu .lbl{padding:8px 8px 2px}#binfo{margin:2px 8px 6px;max-width:320px;line-height:1.45}
+#menuTools{display:grid;gap:6px}#menuTools:empty{display:none}#menuTools .jump,#menuTools .tgl{background:none;border:0;padding:6px 8px;justify-content:space-between;align-items:center}#menuTools .tgl{flex-direction:row-reverse}#menuTools select{margin:0 8px}
+.phoneonly{display:none!important}
+@media(max-width:1320px){.tools .statbtn{display:none}.menu .phoneonly[data-charts]{display:flex!important}}
 
 /* the open binder */
-.spread{--gap:clamp(5px,.8vw,10px);display:grid;gap:clamp(12px,2.2vw,26px);background:var(--cover);padding:clamp(10px,1.6vw,18px) clamp(10px,1.6vw,18px) clamp(24px,2.6vw,32px);border-radius:18px;margin:0 auto;position:relative;
- max-width:max(calc((100vh - var(--top,250px) - 104px) / var(--rows) * .716 * var(--cols) * var(--nf) + var(--nf) * 82px), calc(var(--nf) * 300px));
- box-shadow:0 14px 34px rgba(0,0,0,.22),inset 0 0 0 1px rgba(255,255,255,.05);
- background-image:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.06),transparent 60%)}
-.spread.two{background-image:linear-gradient(90deg,transparent calc(50% - 14px),rgba(0,0,0,.45) calc(50% - 6px),rgba(255,255,255,.06) 50%,rgba(0,0,0,.45) calc(50% + 6px),transparent calc(50% + 14px)),radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.06),transparent 60%)}
-.face{background:var(--page);border-radius:9px;padding:var(--gap);display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap);position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 2px 6px rgba(0,0,0,.25)}
-.face.blank{background:transparent;box-shadow:none;border:2px dashed rgba(255,255,255,.08)}
-.face .fl{position:absolute;bottom:-1px;left:0;right:0;transform:translateY(100%);text-align:center;font-size:11.5px;color:#9a9aa4;padding-top:4px;font-family:var(--mono)}
-.pk{aspect-ratio:63/88;position:relative;border-radius:5%;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.11);cursor:pointer;overflow:hidden;transition:box-shadow .12s,transform .12s}
-.pk::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.10),transparent 38%);pointer-events:none;z-index:1}
-.pk:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.spread{--gap:clamp(5px,.8vw,9px);display:grid;gap:clamp(12px,1.8vw,24px);margin:0 auto;position:relative;padding-bottom:20px;
+ max-width:max(calc((100vh - var(--top,200px) - 188px) / var(--rows) * .716 * var(--cols) * var(--nf) + var(--nf) * 82px), calc(var(--nf) * 300px))}
+.face{border-radius:13px;padding:var(--gap);display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap);position:relative;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 1px 0 rgba(255,255,255,.30)}
+.face.blank{background:none;box-shadow:none;border:2px dashed rgba(255,255,255,.14)}
+.face .fl{position:absolute;bottom:0;left:0;right:0;transform:translateY(100%);text-align:center;font-size:12px;color:#cfd6da;padding-top:2px;font-family:var(--mono)}
+.pk{aspect-ratio:63/88;position:relative;border-radius:6px;background:rgba(12,15,18,.34);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);cursor:pointer;overflow:hidden;transition:box-shadow .12s,transform .12s;container-type:inline-size}
+.pk:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .pk:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.ph-img{position:absolute;inset:0;background:rgba(127,127,127,.12);border-radius:5%}
+.ph-img{position:absolute;inset:0;background:rgba(160,175,185,.16);border-radius:5%}
+.pk:not(.empty)::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(160,180,190,.22)}
+html.loading .pk .ph-img,html.loading .pk .txt.wait,html.loading .pk:not(.empty)::before{animation:wait 1.4s ease-in-out infinite}
+@keyframes wait{0%,100%{opacity:.4}50%{opacity:1}}
 .res .it .ph-img{position:static;display:block;aspect-ratio:63/88}
 .pk img.art{width:100%;height:100%;object-fit:cover;display:block;border-radius:5%;transition:filter .2s,opacity .2s}
-.pk.sel{box-shadow:0 0 0 3px var(--yel),0 0 14px rgba(255,203,5,.35)}
-.pk.empty .pn{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.26);font-size:12px;font-family:var(--mono)}
-.pk.empty:hover .pn{color:rgba(255,255,255,.55)}
+.pk.sel{box-shadow:0 0 0 3px var(--yel)}
+.pk.empty .pn{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.62);font-size:13px;font-family:var(--mono)}
+.pk.empty:hover .pn{color:#fff}
 .pk.miss.grey img.art,.pk.miss.grey .dexph{filter:grayscale(.9);opacity:.45}
 .pk.dim{opacity:.14}
 .pk.over{box-shadow:0 0 0 3px #fff}
 .pk.msel{box-shadow:0 0 0 3px var(--sel)}.pk.msel::after{content:'';position:absolute;inset:0;background:rgba(59,130,246,.28);border-radius:5%;pointer-events:none;z-index:2}
-#msBtn[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
-.msbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:light-dark(#eaf1ff,#141f36);border:1px solid color-mix(in srgb,var(--sel) 60%,transparent);border-radius:12px;padding:8px 12px;margin:0 auto 12px;font-size:14px}
-.msbar b{font-size:15px}.msbar input{width:80px;min-height:32px}.msbar button{min-height:32px;padding:3px 10px;font-size:13px}.msbar .grow{flex:1 1 200px;color:var(--mute);font-size:12.5px}
-.dropend{margin:14px auto 0;border:2px dashed var(--sel);border-radius:12px;padding:16px;text-align:center;color:var(--sel);font-weight:500;background:light-dark(#f2f6ff,#121a2b)}
-.dropend.over{background:var(--sel);color:#fff}
+.msbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:color-mix(in srgb,#141f36,var(--c) 10%);box-shadow:inset 0 0 0 1.5px var(--sel);border-radius:14px;padding:10px 13px;margin:0 auto 12px;font-size:14px}
+.msacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 100%}.msbar b{font-size:15px}.msbar input{width:80px;min-height:36px}.msbar button{min-height:36px;padding:3px 11px;font-size:13.5px}.msbar .grow{flex:1 1 200px;color:var(--mute);font-size:13px}
+.dropend{margin:14px auto 0;border:2px dashed #8db6ff;border-radius:12px;padding:16px;text-align:center;color:#cfe0ff;font-weight:500;background:#121a2b}
+.dropend.over,.dz.over{background:var(--sel);color:#fff}
 .dragnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px auto 0}
-.dz{border:2px dashed var(--sel);border-radius:12px;padding:20px 12px;text-align:center;color:var(--sel);font-weight:600;font-size:15px;background:light-dark(#f2f6ff,#121a2b);user-select:none}
-.dz.over{background:var(--sel);color:#fff}
+.dz{border:2px dashed #8db6ff;border-radius:12px;padding:20px 12px;text-align:center;color:#cfe0ff;font-weight:600;font-size:15px;background:#121a2b;user-select:none}
 #prev.dragflip,#next.dragflip{outline:3px solid var(--sel)}
-.pk .txt,.dexph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#e9e9ee;font-size:12px;padding:7%;line-height:1.25;gap:3px}
-.pk .txt.fail{color:#a7a7b2;font-size:10.5px;gap:2px}.pk .txt.fail b{color:#e9e9ee;font-size:11px;font-family:var(--mono);font-weight:500;word-break:break-all}
-.dexph img{width:68%;image-rendering:pixelated}.dexph b{font-size:10.5px;color:#a9a9b3;font-family:var(--mono);font-weight:500;letter-spacing:.04em}
-.own{position:absolute;left:5%;bottom:4%;width:clamp(16px,22%,26px);height:auto;aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.75);color:#fff;font-size:13px;line-height:1;display:grid;place-items:center;box-shadow:none;z-index:3}
-.own:hover{background:rgba(0,0,0,.8);border-color:#fff}
-.own.on{background:var(--ok);border-color:#fff}
-.own.part{background:var(--sel);border-color:#fff}
-.del{position:absolute;right:3%;top:2.5%;width:24px;height:24px;min-height:0;padding:0;border-radius:50%;background:rgba(0,0,0,.75);border:1.5px solid rgba(255,255,255,.8);color:#fff;font-size:11px;line-height:1;display:grid;place-items:center;opacity:0;transition:opacity .15s;z-index:4;box-shadow:none}
-.pk:hover .del,.pk:focus-within .del,.del:focus-visible{opacity:1}.pk:hover .price{opacity:0}
-@media (hover:none){.del{opacity:.9}.pk .price{top:auto;bottom:16%}}
-.del:hover{background:var(--danger);border-color:#fff}
-.price{position:absolute;right:4%;top:3%;background:rgba(0,0,0,.72);color:#fff;font-size:10.5px;padding:1px 5px;border-radius:5px;font-family:var(--mono);z-index:3}
-.tl{position:absolute;left:4%;top:3%;display:flex;flex-direction:column;gap:2px;align-items:flex-start;max-width:64%;z-index:3}
-.pat{font-size:10px;font-weight:600;border-radius:5px;padding:1px 5px;background:linear-gradient(90deg,#a9ecff,#e7c2ff,#ffe39a);color:#17171a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.pat.guess{background:rgba(255,255,255,.88);color:#4a4a52;font-weight:500}
+.pk .txt,.dexph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#eef1f3;font-size:12px;padding:7%;line-height:1.25;gap:3px}
+.pk .txt.fail{color:#c3cbd0;font-size:11px;gap:2px}.pk .txt.fail b{color:#eef1f3;font-size:11px;font-family:var(--mono);font-weight:500;word-break:break-all}
+.dexph img{width:68%;image-rendering:pixelated}.dexph b{font-size:11px;color:#c3cbd0;font-family:var(--mono);font-weight:500}
+/* what shows on each card: owned tick, version badge, remove button, price (each person's own setting) */
+.own{position:absolute;left:0;bottom:0;width:clamp(30px,40%,44px);height:auto;aspect-ratio:1;min-height:0;padding:0;border:0;background:none;display:grid;place-content:end start;z-index:3}
+.own:hover{background:none}
+.own i{width:clamp(18px,22cqw,24px);aspect-ratio:1;margin:0 0 4px 4px;border-radius:6px;display:grid;place-items:center;font:700 12px/1 Rubik,sans-serif;color:#fff;background:rgba(14,17,20,.5);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.own:hover i{background:rgba(14,17,20,.8)}
+.own.on i{background:var(--own);color:#06240f;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.own.part i{background:var(--sel);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.del{position:absolute;right:0;top:0;width:clamp(30px,40%,44px);height:auto;aspect-ratio:1;min-height:0;padding:0;border:0;background:none;display:grid;place-content:start end;z-index:4}
+.del i{width:clamp(18px,22cqw,24px);aspect-ratio:1;margin:4px 4px 0 0;border-radius:50%;display:grid;place-items:center;font:700 11px/1 Rubik,sans-serif;color:#fff;background:rgba(14,17,20,.8);box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.del:hover{background:none}.del:hover i{background:#c4202b}
+@media (hover:hover){.del{opacity:0;transition:opacity .15s}.pk:hover .del,.pk:focus-within .del,.del:focus-visible{opacity:1}}
+.price{position:absolute;left:4px;top:4px;background:rgba(14,17,20,.84);color:#fff;font-size:12px;font-weight:600;padding:1px 6px;border-radius:6px;z-index:3}
+.tl{position:absolute;left:4px;top:4px;display:flex;flex-direction:column;gap:2px;align-items:flex-start;max-width:64%;z-index:3}.price~.tl,.price+.tl{top:27px}
+.pat{font-size:11px;font-weight:600;border-radius:5px;padding:1px 5px;background:linear-gradient(90deg,#a9ecff,#e7c2ff,#ffe39a);color:#17171a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pat.guess{background:rgba(255,255,255,.9);color:#3c3c44;font-weight:500}
 td .pat{font-size:11px;vertical-align:1px}
-.srcb{font-size:10px;font-weight:600;color:#fff;border-radius:5px;padding:1px 5px;background:var(--warn)}
-.srcb.two{background:var(--ok)}
-.vt{position:absolute;right:4%;bottom:4%;max-width:72%;background:var(--yel);color:#17171a;font-size:10px;font-weight:600;padding:1px 5px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:3}
-.vt.err{background:#ff5470;color:#fff}
+.srcb{white-space:nowrap;font-size:11px;font-weight:600;color:#1d1600;border-radius:5px;padding:1px 5px;background:#ffc24d}
+.srcb.two{background:var(--own)}
+.vt{position:absolute;right:4px;bottom:4px;max-width:66%;background:var(--yel);color:#1d1600;font:700 12px/1.1 var(--disp);padding:3px 6px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:3;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.vt b{display:none;font-weight:700}.vt.err{background:#ff8199}
+@container (max-width:118px){.vt{padding:3px 5px;min-width:18px;text-align:center}.vt b{display:inline}.vt span{display:none}.srcb{font-size:10px}}
 .pk.part img.art{filter:none;opacity:1}
-.xbadge{position:absolute;left:6%;right:6%;bottom:8%;background:rgba(58,20,110,.88);color:#fff;font-size:11px;font-weight:600;line-height:1.25;padding:4px 6px;border-radius:6px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.5);z-index:3}
-.pk .xbadge{font-size:9px;padding:2px 4px;bottom:16%}
-.empty-hint{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 auto 14px;max-width:920px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:var(--shadow)}
+.xbadge{position:absolute;left:6%;right:6%;bottom:8%;background:rgba(58,20,110,.9);color:#fff;font-size:11px;font-weight:600;line-height:1.25;padding:4px 6px;border-radius:6px;text-align:center;border:1px solid rgba(255,255,255,.5);z-index:3}
+.pk .xbadge{font-size:10px;padding:2px 4px;bottom:20%}
+.empty-hint{background:var(--panel);border-radius:15px;padding:14px 16px;margin:0 auto 14px;max-width:920px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:inset 0 0 0 1px var(--line2)}
 .empty-hint p{margin:0;flex:1 1 280px}
+
+/* ============ all binders ============ */
+.hpage{color-scheme:dark;color:var(--ink);margin:6px 26px 26px;padding:18px;background:color-mix(in srgb,#101316,var(--c) 16%);min-height:60vh}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:11px}
+.hb{justify-content:flex-start;text-align:left;gap:14px;border:0;border-radius:14px;padding:11px 13px 11px 11px;min-height:78px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.hb:hover{background:var(--hover)}
+.hb .sp{width:42px;height:56px;border-radius:5px 8px 8px 5px;flex:none;box-shadow:inset 6px 0 0 rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.18)}
+.hb .tx{flex:1;display:grid;gap:4px}.hb b{font-size:17px;font-weight:500}.hb small{font-size:14px;color:var(--mute)}
+.hb.add{box-shadow:none;border:2px dashed var(--line2);background:none;justify-content:center;font-size:16px;font-weight:500}
+/* colour picker */
+.sws{display:flex;flex-wrap:wrap;gap:4px}.sws button{width:44px;height:44px;min-height:0;padding:0;border:0;background:none}
+.sws i{width:34px;height:34px;border-radius:10px;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}.sws button[aria-checked=true] i{box-shadow:0 0 0 2px var(--panel),0 0 0 5px light-dark(#1b2024,#fff)}
+.look{display:grid;gap:9px}.look h4{margin:8px 0 0;font:600 16px/1.2 var(--disp)}
+.lk{display:flex!important;gap:13px!important;align-items:center;border-radius:13px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);padding:11px 13px;cursor:pointer;color:var(--ink)!important;font-size:16px!important}
+.lk:has(input:checked){box-shadow:0 0 0 2px light-dark(var(--c),#fff)}.lk:focus-within{outline:3px solid var(--yel);outline-offset:3px}
+.lk input{position:absolute;opacity:0;width:1px;height:1px}.lk i{width:34px;height:34px;border-radius:10px;flex:none}.lk small{display:block;font-size:14px;color:var(--mute);line-height:1.35}
+.row-sw{display:flex!important;gap:12px!important;align-items:center;min-height:48px;border-top:1px solid var(--line);color:var(--ink)!important;font-size:16px!important;cursor:pointer}.row-sw span{flex:1}.row-sw small{display:block;font-size:13.5px;color:var(--mute);line-height:1.35}
 
 /* ============ side panel ============ */
 .side{background:var(--panel);border-left:1px solid var(--line);min-height:calc(100vh - 120px);position:sticky;top:0;max-height:100vh;overflow:auto}
@@ -309,10 +342,8 @@ button.ph{justify-content:center;font-size:14px;color:var(--mute);border:1px das
 .plan.split{grid-template-columns:272px minmax(0,1fr) minmax(380px,44%)}
 .dock{position:sticky;top:0;max-height:100vh;overflow:auto;border-left:1px solid var(--line);background:var(--bg)}
 .dockhead{display:flex;gap:8px;padding:12px 16px 0;flex-wrap:wrap}.dockhead select{flex:1 1 160px}
-.dock .stats{padding:8px 16px;gap:6px 18px;border:0;background:none}.dock .stat b{font-size:15px}.dock .stat.main{flex-basis:100%}
 .dock .stage{padding:8px 16px 24px}.dock .nav{margin-bottom:8px}
 .dock .dhint{margin:8px 16px 0}
-body.planmode .dock #stats{display:flex}
 @media(max-width:1180px){.plan.split{grid-template-columns:minmax(0,1fr)}.dock{position:static;max-height:none;border-left:0;border-bottom:1px solid var(--line);order:1}.pfil{order:0}.pmain{order:2}}
 .plan:not(.split) .padd{display:none}
 .padd{width:100%;margin-top:6px;min-height:28px;padding:2px 8px;font-size:12px;font-weight:500}
@@ -345,17 +376,7 @@ dialog .chk{display:flex;gap:9px;align-items:center;color:var(--ink);font-size:1
 .zone .lbl{flex-basis:100%}
 .xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
 .xgrid button{justify-content:flex-start}
-dialog.zoom{width:min(1120px,96vw);max-height:94vh;overflow:auto;background:var(--panel)}
-.zwrap{display:grid;grid-template-columns:44px minmax(0,1.05fr) minmax(0,1fr) 44px;gap:18px;align-items:center;padding:22px 12px}
-@media(max-width:760px){.zwrap{grid-template-columns:36px minmax(0,1fr) 36px;gap:10px}.zinfo{grid-column:1/-1;order:3}}
-.zimg{background:var(--bezel);border-radius:16px;padding:18px;clip-path:polygon(0 0,100% 0,100% 100%,44px 100%,0 calc(100% - 44px))}
-.zimg img,.zimg .ph-img{width:100%;max-height:78vh;aspect-ratio:63/88;object-fit:contain;display:block;border-radius:4.5%;position:static}
-.zinfo h2{font-size:24px;font-weight:600}.zinfo dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:12px 0;font-size:14px}.zinfo dt{color:var(--mute)}.zinfo dd{margin:0}
-.zbtn{font-size:26px;min-height:64px;padding:0;border-radius:12px}
-.zdel{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}.zdel:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
 .gtab{border-collapse:collapse;font-size:14px;width:100%;max-width:420px}.gtab th,.gtab td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);font-size:13px}.gtab th:first-child,.gtab td:first-child{text-align:left;font-weight:600;font-family:inherit}.gtab td small{display:block;color:var(--mute);font-size:11px}
-.zclose{position:absolute;top:10px;right:10px;width:38px;padding:0}
-.zinfo .acts{margin-top:12px}
 .viz{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--grid:light-dark(#e6e6ea,#2c2c33);--axis:light-dark(#666,#9c9c9c)}
 dialog.charts{width:min(900px,96vw);max-height:94vh;overflow:auto}
 .chart{position:relative;min-height:200px}.chart svg{display:block;width:100%;overflow:visible}
@@ -384,7 +405,7 @@ details.small>summary{cursor:pointer;color:var(--mute)}
 /* v22: dialogs fit phones. The dialog scrolls up and down only, its contents may not grow wider than it,
    it is sized to the visible screen (dvh, so Safari's toolbars are allowed for) and the button row stays pinned at the bottom. */
 dialog{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;max-width:calc(100vw - 16px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
-dialog.zoom,dialog.charts{max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+dialog.charts{max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 dialog form>*,dialog label>*,dialog .row>*,dialog .cols>*{min-width:0}
 dialog select,dialog textarea,dialog input:not([type=checkbox]):not([type=radio]){max-width:100%;min-width:0}
 dialog label>select,dialog label>textarea,dialog label>input:not([type=checkbox]):not([type=radio]){width:100%}
@@ -427,7 +448,7 @@ label.rxset{display:flex;gap:8px;align-items:center;margin:10px 0 2px;font-weigh
 
 /* v24 accounts */
 #btnAcct{position:relative}
-#btnAcct::after{content:'';position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#9aa0a6;box-shadow:0 0 0 2px var(--dex)}
+#btnAcct::after{content:'';position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#9aa0a6;box-shadow:0 0 0 2px var(--c2)}
 #btnAcct[data-st=on]::after{background:#34c759}#btnAcct[data-st=syncing]::after{background:#ffcc00}#btnAcct[data-st=offline]::after,#btnAcct[data-st=signedout]::after{background:#ff9f0a}#btnAcct[data-st=error]::after{background:#ff3b30}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#9aa0a6;vertical-align:1px}.dot.on{background:#34c759}.dot.syncing{background:#ffcc00}.dot.offline,.dot.signedout{background:#ff9f0a}.dot.error{background:#ff3b30}
 .welcome{position:fixed;inset:0;z-index:50;background:light-dark(rgba(245,246,248,.97),rgba(14,15,18,.97));overflow-y:auto;overscroll-behavior:contain;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
@@ -455,6 +476,119 @@ html.wopen{overflow:hidden}
 .wchoice{display:grid;gap:10px}.wchoice button{display:grid;gap:4px;text-align:left;justify-content:stretch;padding:12px 14px;min-height:0;white-space:normal}
 .wchoice button span{font-size:13px;font-weight:400;opacity:.85;line-height:1.4}
 #acctBox .row{margin-top:8px}
+
+/* ============ v27: panels that keep their older layout, in the new look ============ */
+.side{background:var(--panel);border:0;min-height:0;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+.tabs{background:var(--soft);border-radius:12px}.tabs button{border-radius:9px;min-height:38px}.tabs button.on{background:light-dark(#fff,#f6f7f7);color:#1b2024}
+.plan{gap:24px;padding:6px 26px 26px}
+.pfil{background:var(--panel);border:0;top:14px;max-height:calc(100vh - 28px)}
+.pmain{background:var(--panel)}
+.dock{background:none;border:0;top:14px;max-height:calc(100vh - 28px);padding:6px;margin:-6px}
+.dockhead{padding:0 0 10px}.dockhead select,.dockhead button{background-color:var(--c2);color:#fff;border:0;color-scheme:dark}
+.dock .dhint{margin:0 0 14px;color:#fff}.dock .stage{padding:12px}
+.psum{box-shadow:none;background:var(--soft);border:0}.psum b{font-weight:600}
+.pfil>details>summary,h3.sub,.msub,.rgrid thead th{text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);font-weight:600}
+.pfil .count{background:var(--tint);color:var(--ink);font-size:12px}
+.cat.on button:first-child{border-color:var(--acc);color:var(--ink);background:var(--tint)}
+.modes label:has(input:checked),label.tier:has(input:checked){border-color:var(--acc);background:var(--tint)}
+.chipb.on,.chipb.on:hover{background:light-dark(var(--c),#f6f7f7);border-color:transparent;color:light-dark(#fff,#1b2024);font-weight:600}
+.inb{background:light-dark(var(--c),#f6f7f7);color:light-dark(#fff,#1b2024)}
+.vtab tr.tg td{background:none}.vtab tr.tg td:first-child::after{content:' · this pocket';font-weight:400;color:var(--mute);font-size:13px}
+.vtab button{min-height:34px;padding:3px 12px;font-size:13px;border-radius:17px}.vtab button.h,.vc.h{background:var(--own);border-color:var(--own);color:#06240f}
+.mk{background:var(--yel)}.has .mk{background:var(--own);color:#06240f}
+.res .it:hover img{outline-color:var(--acc)}.ptimg:hover{box-shadow:0 0 0 2px var(--acc)}
+.wlink{color:var(--acc)}.wcard{border-top:0;border-radius:24px}.welcome{background:color-mix(in srgb,var(--c) 97%,transparent)}
+.srcl .y{color:light-dark(#1a7f37,var(--own))}.plist .own{position:static;color:light-dark(#1a7f37,var(--own))}.profbox .ok{color:light-dark(#1a7f37,var(--own))}
+.screen{background:var(--soft);clip-path:none;padding:14px;max-width:290px;box-shadow:none}.screen::before,.screen::after{content:none}
+dialog{border-radius:24px;background:var(--panel);box-shadow:0 0 0 1px light-dark(transparent,rgba(255,255,255,.14)),0 24px 70px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(8,10,13,.5);backdrop-filter:blur(8px) saturate(1.4);-webkit-backdrop-filter:blur(8px) saturate(1.4)}
+dialog form h2::before{content:none}
+#toast{bottom:calc(20px + var(--bars) + var(--sab));width:max-content;background:color-mix(in srgb,#14181d 88%,transparent);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border-radius:24px;padding:11px 18px;font-size:15px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1.5px 0 rgba(255,255,255,.5),0 18px 40px -10px rgba(0,0,0,.6)}
+#toast .tact{border-radius:17px;min-height:34px}
+#busy>div{border-radius:22px}
+
+/* ============ card view: the shell splits open on clear glass ============ */
+dialog.zoom{color-scheme:dark;color:#fff;background:none;box-shadow:none;border-radius:28px;width:min(1000px,94vw);max-width:none;height:min(680px,calc(100dvh - 32px));max-height:none;overflow:hidden;padding:0}
+dialog.zoom[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+dialog.zoom::backdrop{background:rgba(8,10,13,.38);backdrop-filter:none;-webkit-backdrop-filter:none}
+.zsheet{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(13,16,20,.50),rgba(13,16,20,.68));backdrop-filter:blur(16px) saturate(1.7);-webkit-backdrop-filter:blur(16px) saturate(1.7);overflow:hidden}
+.zsheet img{position:absolute;left:-20%;top:-10%;width:90%;height:120%;object-fit:cover;filter:blur(46px) saturate(1.8);opacity:.5}
+.zcap{position:relative;z-index:2;background:var(--c);display:flex;align-items:center;gap:13px;padding:10px 14px 10px 22px}
+.ztop{border-radius:28px 28px 16px 16px;box-shadow:0 3px 0 #fff,0 5px 0 rgba(0,0,0,.35)}.ztop .lens{width:34px;height:34px}
+.ztop b{flex:1;font:600 18px/1.2 var(--disp)}.ztop b small{font-size:14px;font-weight:500;margin-left:8px;opacity:.92}
+.zbot{border-radius:16px 16px 28px 28px;box-shadow:0 -3px 0 #fff,0 -5px 0 rgba(0,0,0,.35);justify-content:flex-end;gap:10px;padding:12px 16px 14px}.zbot:empty{display:none}
+.zcap button{background:var(--c2);border:0;border-radius:12px;color:#fff;font-weight:600;box-shadow:0 3px 0 var(--c3);min-height:44px;padding:6px 18px}.zcap button:hover{background:color-mix(in srgb,var(--c2),#fff 12%)}
+#zClose{width:44px;padding:0;box-shadow:none;font-size:17px}
+.zbody{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:8px;padding:14px 20px;min-height:0}
+.zstage{position:relative;display:grid;place-items:center;min-height:0}
+.zring{position:absolute;width:min(430px,100%);aspect-ratio:1;fill:none;stroke:var(--glow);filter:drop-shadow(0 0 7px var(--glow));opacity:.92}
+.zring g{transform-origin:150px 150px}.zring.spin g{animation:turn 1.25s linear infinite}
+.zimg{position:relative;width:min(272px,62%);aspect-ratio:63/88;border-radius:11px;background:rgba(120,135,145,.28) center/cover;box-shadow:0 22px 44px -12px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.25);padding:0;clip-path:none}
+.zimg img,.zimg .ph-img{width:100%;height:100%;max-height:none;aspect-ratio:63/88;object-fit:cover;display:block;border-radius:11px;position:static}
+.zbtn{position:absolute;z-index:2;top:50%;margin-top:-24px;width:48px;height:48px;min-height:0;padding:0;border:0;border-radius:50%;color:#fff;background:var(--glass);box-shadow:var(--glassrim);backdrop-filter:blur(12px) saturate(1.8);-webkit-backdrop-filter:blur(12px) saturate(1.8)}.zbtn:hover{background:rgba(255,255,255,.28)}.zbtn .ic{width:23px;height:23px;stroke-width:2.4}#zPrev{left:0}#zNext{right:0}
+.zinfo{align-self:center;max-height:100%;overflow-y:auto;overscroll-behavior:contain;border-radius:26px;padding:20px;background:var(--glass);box-shadow:var(--glassrim);backdrop-filter:blur(14px) saturate(1.8);-webkit-backdrop-filter:blur(14px) saturate(1.8)}
+.zoom{--line:rgba(255,255,255,.2);--line2:rgba(255,255,255,.34);--mute:#e1e7ea;--soft:rgba(255,255,255,.14);--ink:#fff}.zoom .viz{--axis:#e1e7ea;--grid:rgba(255,255,255,.26);--s1:#7db8ff;--s2:#ffa168;--s3:#5fe3c4;--s4:#ffd166}
+.zinfo h2{font-size:26px;font-weight:700;line-height:1.12}.zsub{font-size:15px;line-height:1.4;margin:4px 0 12px;color:#e1e7ea}
+.zinfo a{color:#fff}.zinfo h3.sub{margin:20px 0 6px;font-size:15px}
+:is(.zinfo,.det) .vtab{margin:0;display:block}:is(.zinfo,.det) .vtab tbody{display:block}
+:is(.zinfo,.det) .vtab tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+:is(.zinfo,.det) .vtab td{border:0;padding:0}:is(.zinfo,.det) .vtab td:nth-child(1){font-size:16px;font-weight:500;align-self:end}:is(.zinfo,.det) .vtab td:nth-child(2){grid-column:1;text-align:left;font-family:inherit;font-size:14px;color:var(--mute);align-self:start}.zinfo .vtab td:nth-child(2) .mute{color:#e1e7ea}
+:is(.zinfo,.det) .vtab td:nth-child(3){grid-column:2;grid-row:1/3;display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}
+.zinfo .vtab td .tgt{display:inline;min-height:30px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:3px;font-weight:400;font-size:14px;color:#fff;margin-left:8px;box-shadow:none}
+.zinfo .vtab td:nth-child(3) button{min-height:44px;border-radius:22px;padding:0 14px;font-size:14px;font-weight:600;border:0;background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),inset 0 1px 0 rgba(255,255,255,.5)}
+.zinfo .vtab button.w{background:var(--yel)!important;color:#1d1600;box-shadow:none!important}.zinfo .vtab button.h{background:var(--own)!important;color:#06240f;box-shadow:none!important}
+.znote{display:grid;gap:6px;font-size:14px;color:#e1e7ea;margin-top:12px}.znote input,.zmove input,.znote textarea{border:0;border-radius:14px;background:rgba(8,10,13,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#fff;font-size:16px;min-height:44px;padding:9px 14px;width:100%;resize:none;display:block}
+.zmove{display:flex;gap:8px;align-items:center;margin:0 0 12px;font-size:15px}.zmove input{width:96px}.zmove label{display:flex;align-items:center;gap:10px;flex:1;color:#fff;font-size:15px}
+.zmore{margin-top:12px;background:rgba(255,255,255,.10);border:0;width:100%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);border-radius:14px}
+.zinfo dl{margin:10px 0}
+
+/* ============ phone ============ */
+#tabbar{display:none}
+@media(max-width:760px){
+ :root{--bars:68px}
+ header.top{padding:calc(8px + var(--sat)) 16px 10px;flex-wrap:nowrap;gap:8px}
+ .brand{gap:11px;flex:none;margin:0}.brand h1{font-size:19px}body:not(.home):not(.planmode):not(.finding) .brand h1{display:none}
+ .seg,#btnHome,#btnNew,#btnExport,#btnAcct,#btnSettings,.top .grow{display:none!important}
+ .pick{flex:1;justify-content:flex-end}.pick select{flex:0 1 auto;max-width:none;min-width:0;text-overflow:ellipsis;font-size:16px}
+ body.finding .pick{display:none}
+ .app,.plan{padding:0 11px;gap:0}
+ .hpage{margin:0 11px;padding:13px;min-height:calc(100dvh - 160px - var(--sat) - var(--sab))}.hgrid{grid-template-columns:1fr}
+ .stage,.side,.pfil,.pmain,.hpage{box-shadow:0 0 0 5px var(--rim);border-radius:17px}
+ .stage{padding:8px}.glow{inset:-2px -22px -44px;width:calc(100% + 44px);height:calc(100% + 46px);filter:blur(20px) saturate(1.5)}
+ .tools{display:none}.phoneonly{display:flex!important}
+ .spread{max-width:none;padding-bottom:18px}
+ .foot{margin-top:7px;padding:9px 12px 10px}
+ .stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:4px 8px;flex:1 1 100%}
+ .stat.main{min-width:0}.stat b{font-size:17px;white-space:nowrap}.stat b small{font-size:13px}.stat span{font-size:12.5px;white-space:nowrap}.stat .bar{position:absolute;left:0;right:0;top:0;height:3px;margin:0;border-radius:0;background:rgba(255,255,255,.14)}.foot{position:relative;overflow:clip}.stat.main{position:static}
+ /* page keys sit within thumb reach, above the main buttons */
+ .nav{position:fixed;left:0;right:0;bottom:calc(68px + var(--sab));z-index:30;flex-wrap:nowrap;gap:9px;padding:10px 14px 9px;background:color-mix(in srgb,var(--c) 74%,transparent);backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7)}
+ .pager{flex:1;justify-content:space-between}.pager button{width:54px;min-height:48px}.nav .where{padding:0;font-size:16px;text-align:center;line-height:1.1}.where small{display:block;font-size:13px}
+ #msBtn{min-height:48px;padding:0 14px}.pop>summary{min-height:48px}.nav .pop>summary{background:var(--c2);border:0;box-shadow:0 3px 0 var(--c3);color:#fff;padding:0 13px}.nav .pop>summary span{display:none}
+ .nav .pop .menu{width:calc(100vw - 28px);max-height:62dvh;overflow:auto;background:color-mix(in srgb,#15191d,var(--c) 18%)}.menu button,.menu select,.jump input{min-height:44px}
+ body:not(.planmode):not(.home):not(.finding){--bars:136px}
+ #tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;position:fixed;left:0;right:0;bottom:0;z-index:31;padding:6px 14px calc(10px + var(--sab));color-scheme:dark;background:color-mix(in srgb,var(--c) 74%,transparent);backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7)}
+ #tabbar button{position:relative;display:flex;flex-direction:column;gap:2px;border:0;border-radius:12px;background:var(--c2);color:#fff;box-shadow:0 3px 0 var(--c3);min-height:50px;padding:4px 2px;font-size:13px;font-weight:600}#tabbar .ic{width:21px;height:21px}
+ #tabbar button[aria-current=page]{background:#f6f7f7;color:#1b2024;box-shadow:0 3px 0 #bfc5c8}
+ #tabYou::after{content:'';position:absolute;top:7px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 2px var(--c2)}
+ #tabYou[data-st=on]::after{background:#34c759}#tabYou[data-st=syncing]::after{background:#ffcc00}#tabYou[data-st=offline]::after,#tabYou[data-st=signedout]::after{background:#ff9f0a}#tabYou[data-st=error]::after{background:#ff6b62}#tabYou[data-st=off]::after{content:none}
+ #updBar,#iosBar,#saveBar{margin:0 11px 12px;font-size:13.5px;padding:9px 12px}
+ /* Find replaces the binder on screen instead of sitting below it */
+ .app .side{display:none;position:static;max-height:none;min-height:calc(100dvh - 160px - var(--sat) - var(--sab))}body.finding .app .side{display:block}body.finding .app .stage{display:none}
+ .tabs{top:8px}
+ .msbar{padding:9px 11px;gap:8px 10px}.msbar .grow{flex:1;font-size:14px}.msbar .grow i{display:none}.msbar .msacts{flex-wrap:nowrap;overflow-x:auto;margin:0 -11px;padding:0 11px 2px;scrollbar-width:none}.msbar .msacts>*{flex:none}
+ .plan .pfil{display:none;position:static;max-height:none;margin-bottom:22px}.plan.fopen .pfil{display:block}.pmain{padding:12px 12px 24px;min-height:calc(100dvh - 160px - var(--sat) - var(--sab))}.plan:not(.split) .padd{display:flex}.ptools .tgl:has(#psplit){display:none}
+ .ptools select,.ptools .pop,.ptools>button{flex:1 1 40%}.ptools .pop summary{width:100%;justify-content:center}.ptools .pop .menu{right:auto;left:0}
+ .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ dialog{border-radius:22px}
+ dialog.zoom{width:100vw;height:100dvh;max-width:100vw;margin:0;border-radius:0}
+ .ztop{border-radius:0 0 22px 22px;padding:calc(8px + var(--sat)) 14px 9px 20px}.zbot{border-radius:22px 22px 0 0;padding:13px 14px calc(13px + var(--sab));display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:9px}.zbot button{padding:6px}
+ .zbody{display:block;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 22px}
+ .zstage{height:min(300px,40dvh);margin-bottom:14px}.zring{width:auto;height:100%}.zimg{width:calc(min(250px,33dvh)*63/88);height:auto}
+ .zinfo{max-height:none;overflow:visible;padding:17px}
+}
+@media(min-width:761px){.plan .padd.on{display:flex}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.loading .bloom{opacity:.6}}
+@media (prefers-reduced-transparency:reduce){.zsheet{background:#14181d}.zinfo,.zbtn{background:#2a3036}.nav,#tabbar{background:var(--c)!important}}
 </style>
 </head>
 <body>
@@ -467,46 +601,62 @@ html.wopen{overflow:hidden}
  <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
  <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><rect x="3.500" y="4" width="4.500" height="16" rx="1"/><rect x="9.800" y="4" width="4.500" height="16" rx="1"/><path d="M16.700 5.200l3-.8 3.200 14.800-3 .8z"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500zM4 20.500A2.500 2.500 0 0 0 6.500 21H20v-3"/></symbol>
+ <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+ <symbol id="i-plan" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></symbol>
+ <symbol id="i-you" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20a7.500 7.500 0 0 1 15 0"/></symbol>
+ <symbol id="i-mark" viewBox="0 0 24 24"><path d="M3.500 12.500L7 16l6.500-7M11 16l1 1 8-9"/></symbol>
+ <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.200"/></symbol>
  <symbol id="i-sel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 17.5l2 2 4-4"/></symbol>
  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
 </svg>
 
 <header class="top">
-  <div class="brand"><span class="lens" aria-hidden="true"></span><span class="leds" aria-hidden="true"><i></i><i></i><i></i></span><h1>Binder Planner</h1></div>
+  <div class="brand"><span class="lens" aria-hidden="true"><i class="bloom"></i><svg class="wheel" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25.5"/><circle cx="28" cy="28" r="25.5"/><circle cx="28" cy="28" r="25.5"/><circle cx="28" cy="28" r="25.5"/></svg></span><span class="leds" aria-hidden="true"><i></i><i></i><i></i></span><h1 id="ttl">Binder Planner</h1></div>
   <div class="seg" role="tablist" aria-label="Mode"><button data-mode="binders" class="on" role="tab" aria-selected="true">Binders</button><button data-mode="plan" role="tab" aria-selected="false">Plan<span class="lab"> collection</span></button></div>
-  <div class="pick bonly"><select id="binderSel" aria-label="Current binder"></select><button id="btnEdit" class="ib" title="Binder settings" aria-label="Binder settings"><svg class="ic"><use href="#i-gear"/></svg></button></div>
+  <div class="pick bonly"><button id="btnHome" title="All binders" aria-label="All binders"><svg class="ic"><use href="#i-home"/></svg></button><select id="binderSel" aria-label="Current binder"></select><button id="btnEdit" class="ib" title="Binder settings" aria-label="Binder settings"><svg class="ic"><use href="#i-gear"/></svg></button></div>
   <span class="grow"></span>
   <button class="new ib" id="btnNew" title="New binder"><svg class="ic"><use href="#i-plus"/></svg><span class="lab">New binder</span></button>
   <button id="btnExport" class="bonly ib" title="Export, print or download"><svg class="ic"><use href="#i-out"/></svg><span class="lab">Export</span></button>
   <button id="btnAcct" class="ib" title="Sign in to sync"><svg class="ic"><use href="#i-cloud"/></svg><span class="lab">Sign in</span></button>
-  <button id="btnSettings" class="ib" title="Data &amp; backup"><svg class="ic"><use href="#i-db"/></svg><span class="lab">Data &amp; backup</span></button>
+  <button id="btnSettings" class="ib" title="You: look, account, data and backup"><svg class="ic"><use href="#i-you"/></svg><span class="lab">You</span></button>
 </header>
 <div id="updBar" hidden role="status"></div><div id="iosBar" hidden></div><div id="saveBar" hidden></div>
-<div class="stats bonly" id="stats"></div>
+<section class="hpage" id="home" hidden aria-label="All binders"><div class="hgrid" id="hgrid"></div></section>
 
 <div class="app">
 <main class="stage">
   <div id="hint"></div>
-  <div class="nav">
-    <div class="pager"><button id="prev" aria-label="Previous pages" title="Previous pages (←)"><svg class="ic"><use href="#i-l"/></svg></button><span class="where" id="where"></span><button id="next" aria-label="Next pages" title="Next pages (→)"><svg class="ic"><use href="#i-r"/></svg></button></div>
+  <canvas class="glow" width="64" height="64" aria-hidden="true"></canvas><canvas class="glow" width="64" height="64" aria-hidden="true"></canvas>
+  <div class="tools" id="tools">
     <label class="jump"><span>Go to page</span><input id="jump" type="number" min="1" inputmode="numeric" placeholder="#" aria-label="Go to page"></label>
+    <button type="button" class="statbtn" data-ownall="1" title="Mark many cards owned or not owned at once"><svg class="ic" aria-hidden="true"><use href="#i-mark"/></svg>Mark owned / not owned</button><button type="button" class="statbtn" data-charts="1"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Price charts</button>
     <span class="sp"></span>
     <select id="viewSel" aria-label="View"><option value="spread">Two pages</option><option value="single">One page</option></select>
     <select id="filterSel" aria-label="Highlight"><option value="all">Show all</option><option value="missing">Highlight missing</option><option value="owned">Highlight owned</option></select>
-    <label class="tgl" title="When you add or drop a card on a filled pocket, the cards after it move down one pocket, up to the next empty pocket"><input type="checkbox" id="insChk"> Insert mode</label>
-    <button type="button" id="msBtn" aria-pressed="false" title="Or hold Ctrl/Cmd and click pockets; Shift-click selects a range, even across pages"><svg class="ic"><use href="#i-sel"/></svg>Select</button>
-    <details class="pop" id="navMore"><summary title="Display options"><svg class="ic"><use href="#i-sliders"/></svg><span>Options</span></summary>
-      <div class="menu">
-        <label><input type="checkbox" id="greyChk" checked><span>Grey out missing cards<small>Cards you don't own at the target version are dimmed</small></span></label>
-        <label title="Marks pockets whose version only one data source confirms. Versions confirmed by 2 or more sources show no mark."><input type="checkbox" id="flagChk"><span>Flag unconfirmed versions<small>Shows "1 source" when only one database lists the version</small></span></label>
-        <div class="lbl">Binder</div>
-        <button type="button" id="btnOwnAll" class="ghost" style="justify-content:flex-start"><svg class="ic"><use href="#i-sel"/></svg>Mark cards owned or not owned…</button>
-        <button type="button" id="addSheet" class="ghost" style="justify-content:flex-start" title="Adds one more sheet (two pages when double-sided) at the end of this binder"><svg class="ic"><use href="#i-plus"/></svg>Add a sheet at the end</button>
-      </div>
-    </details>
+    <label class="tgl" title="When you add or drop a card on a filled pocket, the cards after it move down one pocket, up to the next empty pocket"><input type="checkbox" id="insChk"><span>Insert mode</span></label>
   </div>
   <div id="msBar" class="msbar" hidden></div>
   <div id="spread" class="spread"></div>
+  <div class="foot"><div class="stats" id="stats"></div>
+  <div class="nav">
+    <div class="pager"><button id="prev" aria-label="Previous pages" title="Previous pages (←)"><svg class="ic"><use href="#i-l"/></svg></button><span class="where" id="where"></span><button id="next" aria-label="Next pages" title="Next pages (→)"><svg class="ic"><use href="#i-r"/></svg></button></div>
+    <button type="button" id="msBtn" aria-pressed="false" title="Choose several cards, then mark, move or empty them together. Or hold Ctrl/Cmd and click pockets; Shift-click selects a range, even across pages"><svg class="ic"><use href="#i-mark"/></svg><span>Mark</span></button>
+    <details class="pop" id="navMore"><summary title="Options" aria-label="Options"><svg class="ic"><use href="#i-more"/></svg><span>Options</span></summary>
+      <div class="menu">
+        <div id="menuTools"></div>
+        <label><input type="checkbox" id="greyChk" checked><span>Grey out missing cards<small>Cards you don't own at the target version are dimmed</small></span></label>
+        <label title="Marks pockets whose version only one data source confirms. Versions confirmed by 2 or more sources show no mark."><input type="checkbox" id="flagChk"><span>Flag unconfirmed versions<small>Shows "1 source" when only one database lists the version</small></span></label>
+        <div class="lbl">This binder</div>
+        <p id="binfo" class="small mute"></p>
+        <button type="button" id="btnOwnAll" class="ghost" style="justify-content:flex-start"><svg class="ic"><use href="#i-mark"/></svg>Mark cards owned or not owned…</button>
+        <button type="button" class="ghost phoneonly" data-charts="1" style="justify-content:flex-start"><svg class="ic"><use href="#i-chart"/></svg>Price charts</button>
+        <button type="button" class="ghost phoneonly" id="menuExport" style="justify-content:flex-start"><svg class="ic"><use href="#i-out"/></svg>Export, print or download</button>
+        <button type="button" id="addSheet" class="ghost" style="justify-content:flex-start" title="Adds one more sheet (two pages when double-sided) at the end of this binder"><svg class="ic"><use href="#i-plus"/></svg>Add a sheet at the end</button>
+      </div>
+    </details>
+  </div></div>
   <div id="dragNav" class="dragnav" hidden><div class="dz" data-flip="-1">◀ Hover here for previous pages</div><div class="dz" data-flip="1">Hover here for next pages ▶</div></div>
   <div id="dropEnd" class="dropend" hidden>Drop here to move them onto new pages after your last card</div>
 </main>
@@ -580,6 +730,7 @@ html.wopen{overflow:hidden}
   </aside>
   <div class="pmain">
     <div class="ptools">
+      <button type="button" id="pFilt" class="phoneonly" aria-expanded="false"><svg class="ic"><use href="#i-sliders"/></svg>Sets and filters</button>
       <input id="pq" type="search" placeholder="Filter by name" aria-label="Filter by name">
       <select id="psort" aria-label="Sort"><option value="set">Sort: set (oldest first)</option><option value="setnew">Sort: set (newest first)</option><option value="setdex">Sort: set, then Pokédex</option><option value="setname">Sort: set, then name</option><option value="dex">Sort: Pokédex number</option><option value="name">Sort: name</option><option value="price">Sort: price (high to low)</option></select>
       <select id="pshow" aria-label="Show"><option value="all">Show: everything</option><option value="plan">Show: my list (wanted + owned)</option><option value="want">Show: still needed</option><option value="have">Show: owned</option><option value="none">Show: not marked yet</option></select>
@@ -620,6 +771,7 @@ html.wopen{overflow:hidden}
 <dialog id="dlgBinder"><form method="dialog" id="fBinder">
   <h2 id="dlgTitle">New binder</h2>
   <label>Name <input id="bName" required maxlength="60"></label>
+  <div><span class="small mute" id="bColL">Color. The app takes this color while the binder is open.</span><div class="sws" id="bCol" role="radiogroup" aria-labelledby="bColL"></div></div>
   <div class="modes" id="modeBox">
     <label><input type="radio" name="mode" value="custom" checked> Custom / themed</label>
     <label><input type="radio" name="mode" value="master"> Master set</label>
@@ -649,6 +801,7 @@ html.wopen{overflow:hidden}
   </div>
   <label class="chk"><input type="checkbox" id="bDs" checked> Double-sided pages (pockets on front and back)</label>
   <p class="small mute" id="sheetNote" style="margin:0">Master set and Pokédex binders set their sheet count to fit the cards.</p>
+  <div id="bShow" class="look"><h4>On each card</h4><p class="small mute" style="margin:-4px 0 0">For all your binders. You can change these later under You.</p><div data-show></div></div>
   <div id="editTools" class="opts" hidden>
     <div class="row"><select id="bSortBy" aria-label="Sort pockets by"><option value="dex">Sort pockets: Pokédex order</option><option value="name">Sort pockets: name</option><option value="set">Sort pockets: set and number</option><option value="setdex">Sort pockets: set, then Pokédex</option></select><button type="button" id="bSort" style="flex:0 0 auto">Sort</button></div>
     <p class="small mute" style="margin:0">Sorting packs the cards together from pocket 1. The "Group evolution families" setting in the Plan view applies here too.</p>
@@ -713,17 +866,24 @@ html.wopen{overflow:hidden}
   <div class="dfoot"><button value="cancel">Close</button></div>
 </form></dialog>
 
-<dialog id="dlgSettings"><form method="dialog">
-  <h2>Data &amp; backup</h2>
+<dialog id="dlgSettings" aria-label="You"><form method="dialog">
+  <h2>You</h2>
   <h3 class="sub" style="margin:4px 0 -4px">Account</h3>
   <div id="acctBox" class="profbox"></div>
+  <div class="look"><h3 class="sub" style="margin:0">Look</h3>
+    <label class="lk"><input type="radio" name="shell" value="match"><i style="background:conic-gradient(#0b7352 0 25%,#2a55b5 0 50%,#94480f 0 75%,#6b3fa0 0)"></i><span>Match the binder<small>Red when no binder is open</small></span></label>
+    <label class="lk"><input type="radio" name="shell" value="red"><i style="background:#d4102e"></i><span>Pokédex red<small>Bright red on every screen</small></span></label>
+    <div id="sColBox"><h4 id="sColL">Color of this binder</h4><div class="sws" id="sCol" role="radiogroup" aria-labelledby="sColL"></div></div>
+    <label class="row-sw" style="border:0"><span>Page light<small>The colors of the cards on the page glow behind the binder</small></span><input type="checkbox" id="sGlow"></label>
+    <h4>On each card</h4><div data-show></div>
+  </div>
   <label>Version to aim for in new pockets <select id="sPref">
     <option value="rev">Reverse holo first (then holo, then normal)</option>
     <option value="std">Standard: holo or normal</option>
     <option value="first">1st Edition first, then Shadowless</option>
     <option value="value">Most valuable version</option></select></label>
   <label>Card images <select id="sImg"><option value="tdx">TCGdex WebP: fast, about 12× smaller (recommended)</option><option value="ptcg">pokemontcg.io PNG: slower</option></select></label>
-  <label>Theme <select id="sTheme"><option value="">Match my device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  <label>Panels and menus <select id="sTheme"><option value="dark">Dark</option><option value="light">Light</option><option value="auto">Match my device</option></select></label>
   <details class="small"><summary>API keys (optional)</summary>
     <div style="display:grid;gap:10px;margin-top:10px">
     <label>PokemonPriceTracker API key, for graded prices (free at pokemonpricetracker.com; 100 credits a day) <input id="sPpt" autocomplete="off" spellcheck="false"></label>
@@ -731,7 +891,7 @@ html.wopen{overflow:hidden}
     </div>
   </details>
   <div class="verline"><span>Binder Planner <span class="mono" id="verNo"></span></span><button type="button" id="btnNews">What's new</button><button type="button" id="btnUpd">Check for updates</button></div>
-  <h3 class="sub" style="margin:4px 0 -4px">Your profile</h3>
+  <h3 class="sub" style="margin:4px 0 -4px">Data &amp; backup</h3>
   <div id="profBox" class="profbox"></div>
   <div class="row"><button type="button" class="pri" id="pSaveFile">Save profile to a file</button><button type="button" id="pLoadFile">Load a profile file</button><input type="file" id="pFile" accept=".json,application/json" hidden></div>
   <div id="pAutoRow" class="row"><button type="button" id="pAuto">Turn on auto-save to a file</button><button type="button" id="pAutoOff" hidden>Stop auto-save</button></div>
@@ -760,9 +920,12 @@ html.wopen{overflow:hidden}
   <div class="dfoot"><button value="cancel">Close</button><button type="button" id="chRefresh">Refresh prices now</button></div>
 </form></dialog>
 <dialog id="dlgZoom" class="zoom" aria-label="Card">
-  <div class="zwrap"><button type="button" class="zbtn" id="zPrev" aria-label="Previous card">‹</button><div class="zimg" id="zImg"></div><div class="zinfo" id="zInfo"></div><button type="button" class="zbtn" id="zNext" aria-label="Next card">›</button></div>
-  <button type="button" id="zClose" class="zclose" aria-label="Close">✕</button>
+  <div class="zsheet" id="zSheet" aria-hidden="true"></div>
+  <div class="zcap ztop"><span class="lens" aria-hidden="true"><i class="bloom"></i><svg class="wheel" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25.5"/><circle cx="28" cy="28" r="25.5"/><circle cx="28" cy="28" r="25.5"/><circle cx="28" cy="28" r="25.5"/></svg></span><b id="zTitle"></b><button type="button" id="zClose" aria-label="Close">✕</button></div>
+  <div class="zbody"><div class="zstage"><svg class="zring" viewBox="0 0 300 300" aria-hidden="true"><g><circle cx="150" cy="150" r="138" stroke-width="7" stroke-dasharray="150 34 96 26 210 40 120 190"/><circle cx="150" cy="150" r="121" stroke-width="3" stroke-opacity=".7" stroke-dasharray="60 20 180 60 30 24"/><circle cx="150" cy="150" r="129" stroke-width="22" stroke-opacity=".13"/></g></svg><div class="zimg" id="zImg"></div><button type="button" class="zbtn" id="zPrev" aria-label="Previous card"><svg class="ic"><use href="#i-l"/></svg></button><button type="button" class="zbtn" id="zNext" aria-label="Next card"><svg class="ic"><use href="#i-r"/></svg></button></div><div class="zinfo" id="zInfo"></div></div>
+  <div class="zcap zbot" id="zActs"></div>
 </dialog>
+<nav id="tabbar" aria-label="Main"><button type="button" data-tabgo="binder"><svg class="ic"><use href="#i-book"/></svg>Binder</button><button type="button" data-tabgo="find"><svg class="ic"><use href="#i-find"/></svg>Find</button><button type="button" data-tabgo="plan"><svg class="ic"><use href="#i-plan"/></svg>Plan</button><button type="button" data-tabgo="you" id="tabYou" data-st="off"><svg class="ic"><use href="#i-you"/></svg>You</button></nav>
 <section id="welcome" class="welcome" hidden aria-label="Welcome to Binder Planner"><div class="wcard"><div class="wtop"><button type="button" id="wBack" class="wlink" hidden>‹ Back</button><span class="grow"></span><button type="button" id="wClose" class="wx" aria-label="Close">✕</button></div><div id="wBody"></div></div></section>
 <div id="busy" role="status" popover="manual"><div><b id="busyT">Working…</b><div class="small mute" id="busyS"></div><div class="bar"><i id="busyB" style="width:0"></i></div></div></div>
 <div id="toast" role="status" aria-live="polite" popover="manual"></div>
@@ -773,6 +936,52 @@ html.wopen{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS='binderPlanner.v1';
+const PHONE=matchMedia('(max-width:760px)'),CALM=matchMedia('(prefers-reduced-motion: reduce)');
+/* ---------- the loading light: on while card data, pictures, a build or sync is in progress ---------- */
+let NETN=0,SYNCBUSY=false,LON=null,LOFF=null,LSINCE=0;const IMGW=new Set();
+const fetch=(...a)=>{NETN++;loadTick();return globalThis.fetch(...a).finally(()=>{NETN--;loadTick()})}; // counts this page's own requests
+const isLoading=()=>NETN>0||IMGW.size>0||SYNCBUSY||$('#busy').classList.contains('on');
+// Waits a moment before lighting up and stays on for half a second, so quick loads don't flicker
+function loadTick(){const h=document.documentElement,lit=h.classList.contains('loading');
+ if(isLoading()){clearTimeout(LOFF);LOFF=null;if(!lit&&!LON)LON=setTimeout(()=>{LON=null;if(!isLoading())return;LSINCE=Date.now();h.classList.add('loading');$$('.wheel').forEach(spinLines)},140)}
+ else{clearTimeout(LON);LON=null;if(lit&&!LOFF)LOFF=setTimeout(()=>{LOFF=null;if(!isLoading())h.classList.remove('loading')},Math.max(60,500-(Date.now()-LSINCE)))}}
+// Each line picks its own length, speed, brightness and distance every time, and one runs the other way, so the pattern never repeats
+function spinLines(svg){if(svg._on||CALM.matches||!svg.animate)return;svg._on=true;const C=160.2,R=Math.random;
+ [...svg.children].forEach((c,k)=>{let a=R()*360,len=10+R()*40,o=.6;
+  const step=()=>{if(!document.documentElement.classList.contains('loading')||!svg.isConnected){svg._on=false;return}
+   const na=a+(k===3?-1:1)*(110+R()*290),nl=R()<.2?1.5:8+R()*(k?36:66),no=R()<.14?.12:.4+R()*.6;
+   const an=c.animate([{transform:`rotate(${a}deg)`,strokeDasharray:`${len} ${C}`,opacity:o},{transform:`rotate(${na}deg)`,strokeDasharray:`${nl} ${C}`,opacity:no}],{duration:620+R()*980,easing:R()<.5?'cubic-bezier(.45,.1,.5,.95)':'linear',fill:'forwards'});
+   c._an?.cancel();c._an=an;a=na%360;len=nl;o=no;an.onfinish=step};step()})}
+const inView=el=>{const q=el.getBoundingClientRect();return q.width>0&&q.bottom>0&&q.top<innerHeight};
+function watchImgs(root){for(const i of IMGW)if(!i.isConnected)IMGW.delete(i);for(const i of root.querySelectorAll('img'))if(!i.complete&&inView(i)){IMGW.add(i);setTimeout(()=>{if(IMGW.delete(i))loadTick()},12000)}loadTick()}
+for(const ev of['load','error'])document.addEventListener(ev,e=>{const t=e.target;if(t?.tagName!=='IMG')return;if(IMGW.delete(t))loadTick();if(ev==='load'&&t.closest('#spread'))glowSoon();if(t.closest('#zImg'))$('.zring').classList.remove('spin')},true);
+/* ---------- the page light: a tiny copy of the page's own card art, blurred behind the frosted binder so its colours spill past the rim ---------- */
+let GLI=0,GLT=null,GLPAGE='';
+function glowSoon(){clearTimeout(GLT);GLT=setTimeout(drawGlow,80)}
+function drawGlow(){const cs=$$('.glow'),b=B();if(!cs.length)return;const off=()=>{cs.forEach(c=>c.classList.remove('on'));GLPAGE=''};
+ const box=cs[0].getBoundingClientRect();if(S.glow===false||!b||!box.width)return off();
+ const faces=$$('#spread .face'),W=72,k=W/box.width,H=Math.max(8,Math.min(200,Math.round(box.height*k)));
+ const page=b.id+':'+b.at+':'+faces.length,same=page===GLPAGE,cv=cs[same?GLI:GLI^1],x=cv.getContext('2d');cv.width=W;cv.height=H;let n=0;
+ faces.forEach((f,fi)=>{const pk=[...f.querySelectorAll('.pk')];pk.forEach((p,i)=>{const im=p.querySelector('img.art');if(!im||!im.complete||!im.naturalWidth)return;
+  const q=p.getBoundingClientRect(),c=i%b.cols,r=Math.floor(i/b.cols);
+  // pockets on the edge reach out to the edge of the light, the rest just cover their gaps
+  const l=c===0&&fi===0?0:(q.left-box.left)*k-1,t=r===0?0:(q.top-box.top)*k-1,rt=c===b.cols-1&&fi===faces.length-1?W:(q.right-box.left)*k+1,bt=r===b.rows-1?Math.min(H,(q.bottom-box.top)*k+9):(q.bottom-box.top)*k+1;
+  x.globalAlpha=p.matches('.miss.grey')?.4:1;try{x.drawImage(im,im.naturalWidth*.06,im.naturalHeight*.09,im.naturalWidth*.88,im.naturalHeight*.46,l,t,rt-l,bt-t);n++}catch(e){}})});
+ if(!n)return off();if(!same){cs[GLI].classList.remove('on');GLI^=1;GLPAGE=page}cv.classList.add('on')}
+/* ---------- app colour ---------- */
+const SWS=[['Red','#b3142c'],['Orange','#94480f'],['Gold','#7a5c00'],['Green','#0b7352'],['Teal','#0c6a78'],['Blue','#2a55b5'],['Purple','#6b3fa0'],['Pink','#a82a66'],['Graphite','#464c55']];
+const C_HOME='#b3142c',C_LOUD='#d4102e',HEXC=/^#[0-9a-f]{6}$/i,GENC=[0,0,2,3,5,8,7,1,6,4];
+// A binder without a colour of its own gets one from its name ("Gen 3") or its ID, the same on every device
+const autoCol=b=>{const g=/\bgen(?:eration)?\s*([1-9])\b/i.exec(b.name||'');if(g)return SWS[GENC[+g[1]]][1];let h=7;for(const c of String(b.id))h=(h*31+c.charCodeAt(0))>>>0;return SWS[1+h%8][1]};
+const binCol=b=>b&&HEXC.test(b.color||'')?b.color:b?autoCol(b):C_HOME;
+const newCol=()=>{const used=new Set(S.binders.map(binCol));return(SWS.slice(1).find(x=>!used.has(x[1]))||SWS[3])[1]};
+function glowCol(c){const [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;let h=0;if(d)h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;return`hsl(${Math.round(h*60)} ${d<.12?30:92}% 80%)`}
+function applyShell(tryCol){const inB=!HOME&&(S.mode!=='plan'||!$('#dock').hidden),c=tryCol||(S.shell==='red'?C_LOUD:inB?binCol(B()):C_HOME),st=document.documentElement.style;
+ if(st.getPropertyValue('--c')===c)return;st.setProperty('--c',c);st.setProperty('--glow',glowCol(c));$('meta[name=theme-color]').content=c}
+function renderSws(el,cur,pick){el.innerHTML=SWS.map(([n,c])=>`<button type="button" role="radio" aria-checked="${c===cur}" aria-label="${n}" title="${n}" data-sw="${c}"><i style="background:${c}"></i></button>`).join('');el.onclick=e=>{const t=e.target.closest('[data-sw]');if(!t)return;for(const x of el.children)x.setAttribute('aria-checked',x===t);pick(t.dataset.sw)}}
+/* ---------- what shows on each card: each person's own setting ---------- */
+const SHOWD={tick:true,ver:true,del:true,price:false},SHOWL={tick:'Owned tick',ver:'Version badge',del:'Remove button',price:'Price'},SH=k=>S.show?.[k]??SHOWD[k];
+function renderShow(){for(const el of $$('[data-show]'))el.innerHTML=Object.keys(SHOWD).map(k=>`<label class="row-sw"><span>${SHOWL[k]}</span><input type="checkbox" data-shk="${k}"${SH(k)?' checked':''}></label>`).join('')}
 const PT='https://api.pokemontcg.io/v2/',TD='https://api.tcgdex.net/v2/en/';
 const BULBA='https://bulbapedia.bulbagarden.net/w/api.php?action=parse&page=Error_cards&prop=wikitext&format=json&origin=*';
 const DAY=864e5;
@@ -812,7 +1021,7 @@ function cleanSlot(s){if(!s||typeof s!=='object'||Array.isArray(s))return null;c
 function cleanBinder(b){if(!b||typeof b!=='object'||!Array.isArray(b.slots)||(typeof b.id!=='string'&&typeof b.id!=='number'))return null;const o={};
  for(const k of Object.keys(b)){const v=b[k];if(k==='__proto__')continue;
   if(k==='id')o.id=plainText(v,120).replace(/[\/]/g,'-')||'b'+Math.random().toString(36).slice(2,9);else if(k==='name')o.name=String(v??'Binder').slice(0,200);
-  else if(k==='rows'||k==='cols')o[k]=intIn(v,1,4,3);else if(k==='sheets')o.sheets=intIn(v,1,MAXSHEETS,1);
+  else if(k==='rows'||k==='cols')o[k]=intIn(v,1,4,3);else if(k==='color'){if(HEXC.test(v))o.color=v.toLowerCase()}else if(k==='sheets')o.sheets=intIn(v,1,MAXSHEETS,1);
   else if(k==='slots')o.slots=v.slice(0,MAXSLOTS).map(cleanSlot);else if(k==='ds')o.ds=!!v;else if(k==='at')o.at=intIn(v,0,1e6,0);
   else if(k==='mode')o.mode=['custom','master','dex','cat'].includes(v)?v:'custom';else if(k==='tpl')o.tpl=typeof v==='string'&&/^vx\w{0,12}$/.test(v)?v:'';
   else if(k==='meta')o.meta=v&&typeof v==='object'&&!Array.isArray(v)?v:{};else if(typeof v==='string')o[k]=v.slice(0,20000);else if(typeof v==='number'||typeof v==='boolean'||v===null)o[k]=v}
@@ -825,7 +1034,8 @@ function cleanCats(l){return arr(l).filter(c=>c&&typeof c==='object'&&c.id).map(
 function cleanPresets(l){return arr(l).filter(p=>p&&typeof p==='object'&&p.id&&p.o&&typeof p.o==='object').map(p=>({...p,id:plainText(p.id,60),name:String(p.name??'Preset').slice(0,120),o:{...p.o,on:obj(p.o.on),noR:arr(p.o.noR),grp:obj(p.o.grp)}}))}
 function cleanState(j){j=obj(j);const o={...j};o.binders=arr(j.binders).map(cleanBinder).filter(Boolean);o.status=cleanMarks(j.status);if(j.ownedAt)o.ownedAt=cleanTimes(j.ownedAt);o.cats=cleanCats(j.cats);if(j.mpre)o.mpre=cleanPresets(j.mpre);
  for(const k of['rimg','xov'])if(j[k])o[k]=obj(j[k]);const p=newState().plan;if(j.plan){o.plan={...p,...obj(j.plan)};for(const k of PLLIST)if(k in o.plan)o.plan[k]=arr(o.plan[k])}return o}
-try{const j=JSON.parse(localStorage.getItem(LS));if(j&&Array.isArray(j.binders))S=Object.assign(S,cleanState(j))}catch(e){}
+let SEEN=null; // the saved copy this tab last read or wrote
+try{SEEN=localStorage.getItem(LS);const j=JSON.parse(SEEN);if(j&&Array.isArray(j.binders))S=Object.assign(S,cleanState(j))}catch(e){}
 const HADLS=(()=>{try{return!!localStorage.getItem(LS)}catch(e){return false}})(),LOADED_T=S._t||0; // when the copy we just loaded was saved
 S.status??={};S.cats??=[];if(S.plan){S.plan.rsets??=[];S.plan.rser??=[];S.plan.xr??=[]}S.xov??={};S.rimg??={};S.rcol??={};
 const vkey=s=>s.v==='error'?'error:'+s.x:s.v==='custom'?'custom:'+(s.vl||''):s.v,skey=(c,v)=>c+'|'+v;
@@ -836,7 +1046,8 @@ const MS=new Set();let MSMODE=false,MSANCHOR=null,DRAG=null,flipT=null;
 function syncOwnedAt(){S.ownedAt??={};const now=Date.now();for(const k in S.status)if(S.status[k]==='h'&&!S.ownedAt[k])S.ownedAt[k]=now;for(const k in S.ownedAt)if(S.status[k]!=='h')delete S.ownedAt[k]}
 let saveT,dirty=false;function save(){dirty=true;clearTimeout(saveT);saveT=setTimeout(saveNow,150)}
 // Writes both copies. _t says which copy is newer if one of them couldn't be written.
-function persist(){S._t=Math.max(Date.now(),(S._t||0)+1);syncOwnedAt();const json=JSON.stringify(S);let ok=true;try{localStorage.setItem(LS,json)}catch(e){ok=false}return{json,ok,p:DB.set('state',{t:S._t,json})}}
+function persist(){try{const cur=localStorage.getItem(LS);if(cur&&SEEN&&cur!==SEEN){takeOther(cur);setTimeout(()=>redraw())}}catch(e){console.warn('combine',e)}
+  S._t=Math.max(Date.now(),(S._t||0)+1);syncOwnedAt();const json=JSON.stringify(S);let ok=true;try{localStorage.setItem(LS,json);SEEN=json}catch(e){ok=false}return{json,ok,p:DB.set('state',{t:S._t,json})}}
 function saveNow(){clearTimeout(saveT);const {json,ok}=persist();
   if(!ok)toast('This browser\'s quick storage is full; your data was saved to its database instead. Save a profile file to be safe.');
   dirty=false;schedFileSave();dailySnap(json);renderSaveBar();if(typeof syncKick==='function')syncKick()}
@@ -1009,35 +1220,55 @@ const filled=s=>s&&(s.c||s.d||s.t);
 const toTop=el=>{try{if(el.matches(':popover-open'))el.hidePopover();el.showPopover()}catch(e){}};
 const offTop=el=>{try{if(el.matches(':popover-open'))el.hidePopover()}catch(e){}};
 let toastT,toastH;function toast(m,act){const t=$('#toast');t.innerHTML='';const sp=document.createElement('span');sp.textContent=m;t.append(sp);if(act){const b=document.createElement('button');b.type='button';b.textContent=act.label;b.className='tact';b.onclick=()=>{act.fn();t.classList.remove('on')};t.append(b)}t.classList.toggle('act',!!act);clearTimeout(toastH);toTop(t);t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>{t.classList.remove('on');toastH=setTimeout(()=>offTop(t),250)},act?7000:3200)}
-function busy(on,t='',s='',p=null){const el=$('#busy');if(on){if(!el.classList.contains('on')){el.classList.add('on');toTop(el)}}else{el.classList.remove('on');offTop(el)}$('#busyT').textContent=t;$('#busyS').textContent=s;$('#busyB').style.width=p==null?'0':Math.round(p*100)+'%'}
+function busy(on,t='',s='',p=null){const el=$('#busy');if(on){if(!el.classList.contains('on')){el.classList.add('on');toTop(el)}}else{el.classList.remove('on');offTop(el)}loadTick();$('#busyT').textContent=t;$('#busyS').textContent=s;$('#busyB').style.width=p==null?'0':Math.round(p*100)+'%'}
 const webUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
 const money=v=>v==null?'':'$'+(v<100?v.toFixed(2):Math.round(v).toLocaleString());
 function priceOf(slot){const c=slot?.c&&CARDS.get(slot.c);if(!c)return null;if(c.pr[slot.v]!=null)return c.pr[slot.v];return null}
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 const fname=s=>String(s).replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'binder';
 
+/* ---------- where you are: all binders, one binder, Find (phones) or Plan ---------- */
+let HOME=false,FIND=false,REPL=null;
+function navUI(){const plan=S.mode==='plan',bd=document.body.classList;bd.toggle('home',HOME);bd.toggle('finding',FIND&&!HOME&&!plan);$('#home').hidden=!HOME;$('.app').hidden=HOME||plan;$('#plan').hidden=HOME||!plan;
+ const at=HOME?'binder':plan?'plan':FIND?'find':'binder';$$('#tabbar [data-tabgo]').forEach(x=>x.dataset.tabgo===at?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+ $('#ttl').textContent=!PHONE.matches?'Binder Planner':HOME?'All binders':plan?'Plan collection':FIND?'Find a card':'Binder Planner';if(HOME)renderHome();applyShell();glowSoon()}
+function renderHome(){$('#hgrid').innerHTML=S.binders.map(b=>{const n=b.slots.filter(filled),o=n.filter(isOwn).length,c=cap(b);return`<button type="button" class="hb" data-home="${esc(b.id)}"><span class="sp" style="background:${binCol(b)}" aria-hidden="true"></span><span class="tx"><b>${esc(b.name)}</b><small>${n.length?`${n.length.toLocaleString()} cards, ${o.toLocaleString()} owned`:`Empty · ${c.toLocaleString()} pockets`}</small></span><svg class="ic" aria-hidden="true"><use href="#i-r"/></svg></button>`}).join('')+'<button type="button" class="hb add" data-home=""><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>New binder</button>'}
+function goHome(){if(S.mode==='plan')setMode('binders');HOME=true;FIND=false;navUI();scrollTo(0,0)}
+function goBinder(){if(S.mode==='plan')setMode('binders');HOME=FIND=false;navUI();renderStage();scrollTo(0,0)}
+function goFind(tab){if(S.mode==='plan')setMode('binders');HOME=false;FIND=true;if(tab)setTab(tab);navUI();if(PHONE.matches)scrollTo(0,0)}
+$('#btnHome').onclick=goHome;
+$('#home').addEventListener('click',e=>{const t=e.target.closest('[data-home]');if(!t)return;if(!t.dataset.home){openBinder(false);return}S.cur=t.dataset.home;S.sel=null;MS.clear();renderMsBar();HOME=FIND=false;navUI();save();render();scrollTo(0,0)});
+$('#tabbar').addEventListener('click',e=>{const g=e.target.closest('[data-tabgo]')?.dataset.tabgo;if(g==='binder')HOME||FIND||S.mode==='plan'?goBinder():goHome();if(g==='find')goFind(S.tab==='errors'?'':'cards');if(g==='plan'&&(HOME||S.mode!=='plan'))setMode('plan');if(g==='you')$('#btnSettings').click()});
+// The less-used tools sit above the binder on a computer and inside Options on a phone
+function placeTools(){const on=PHONE.matches,h=$(on?'#menuTools':'#tools');for(const el of[$('.jump'),$('#filterSel'),$('#insChk').closest('label')])if(el.parentNode!==h)h.append(el);if(!on)h.prepend($('.jump'))}
+PHONE.addEventListener('change',()=>{placeTools();placeStage();navUI();B()&&renderStage()});
+
 /* ---------- render ---------- */
-function renderTop(){const o=S.binders.map(b=>`<option value="${esc(b.id)}"${b.id===S.cur?' selected':''}>${esc(b.name)}</option>`).join('');$('#binderSel').innerHTML=o;const d=$('#dockSel');if(d)d.innerHTML=o}
+function renderTop(){applyShell();if(HOME)renderHome();const o=S.binders.map(b=>`<option value="${esc(b.id)}"${b.id===S.cur?' selected':''}>${esc(b.name)}</option>`).join('');$('#binderSel').innerHTML=o;const d=$('#dockSel');if(d)d.innerHTML=o}
 function renderStats(){const b=B();if(!b){$('#stats').innerHTML='';return}
  let tot=0,own=0,part=0,vOwn=0,vMiss=0,noP=0,used=0;const seen=new Set();for(const s of b.slots){if(!filled(s))continue;used++;tot++;const p=priceOf(s);
   if(s.c)for(const v of ownedVers(s.c)){const k=skey(s.c,v);if(seen.has(k))continue;seen.add(k);const pr=CARDS.get(s.c)?.pr[v];if(pr!=null)vOwn+=pr}
   if(isOwn(s)){own++;if(!s.c&&p!=null)vOwn+=p}else{if(s.c&&ownedVers(s.c).length)part++;if(p!=null)vMiss+=p;else noP++}}
  const pct=tot?own/tot:0;
- $('#stats').innerHTML=`<div class="stat main"><b>${own.toLocaleString()} <small>/ ${tot.toLocaleString()}</small></b><span>at target version (${Math.floor(pct*100)}%)${part?` · ${part} more in another version`:''}</span><div class="bar" aria-hidden="true"><i style="width:${pct*100}%"></i></div></div>
- <div class="stat"><b>${money(vOwn)||'$0'}</b><span>value of every version you own here</span></div>
- <div class="stat"><b>${money(vMiss)||'$0'}</b><span>to finish at target versions${noP?` · ${noP} without a price`:''}</span></div>
- <div class="stat"><b>${used.toLocaleString()} <small>/ ${cap(b).toLocaleString()}</small></b><span>pockets · ${TPL[b.tpl]?esc(TPL[b.tpl].name)+(b.sheets>TPL[b.tpl].sheets?` · <span class="need">needs ${Math.ceil(b.sheets/TPL[b.tpl].sheets)} binders</span>`:'')+' · ':''}${+b.rows}×${+b.cols}, ${+b.sheets} ${TPL[b.tpl]?'pages':'sheets'}${b.ds?' double-sided':''}</span></div><span class="sp"></span><div class="statbtns"><button type="button" class="statbtn" data-ownall="1" title="Mark many cards owned or not owned at once"><svg class="ic" aria-hidden="true"><use href="#i-sel"/></svg>Mark owned / not owned</button><button type="button" class="statbtn" data-charts="1"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Price charts</button></div>`}
+ const tp=TPL[b.tpl],nb=tp?Math.ceil(b.sheets/tp.sheets):1;
+ $('#binfo').innerHTML=`<b>${own.toLocaleString()} of ${tot.toLocaleString()} owned at target version (${Math.floor(pct*100)}%)</b>${part?`, ${part} more in another version`:''}. ${money(vOwn)||'$0'} is the value of every version you own here; ${money(vMiss)||'$0'} to finish${noP?` (${noP} cards have no price)`:''}. ${tp?esc(tp.name)+', ':''}${+b.rows}×${+b.cols}, ${+b.sheets} ${tp?'pages':'sheets'}${b.ds?', double-sided':''}${nb>1?`. <b>Needs ${nb} binders</b>`:''}.`;
+ $('#stats').innerHTML=`<div class="stat main"><b>${own.toLocaleString()} <small>/ ${tot.toLocaleString()}</small></b><span class="lg">at target version (${Math.floor(pct*100)}%)${part?` · ${part} more in another version`:''}</span><span class="sh">owned</span><div class="bar" aria-hidden="true"><i style="width:${pct*100}%"></i></div></div>
+ <div class="stat"><b>${money(vOwn)||'$0'}</b><span class="lg">value of every version you own here</span><span class="sh">value</span></div>
+ <div class="stat"><b>${money(vMiss)||'$0'}</b><span class="lg">to finish at target versions${noP?` · ${noP} without a price`:''}</span><span class="sh" title="${noP?noP+' cards have no price':''}">to finish</span></div>
+ <div class="stat"><b>${used.toLocaleString()} <small>/ ${cap(b).toLocaleString()}</small></b><span class="sh">pockets${nb>1?` · <span class="need">${nb} binders</span>`:''}</span><span class="lg">pockets · ${TPL[b.tpl]?esc(TPL[b.tpl].name)+(b.sheets>TPL[b.tpl].sheets?` · <span class="need">needs ${Math.ceil(b.sheets/TPL[b.tpl].sheets)} binders</span>`:'')+' · ':''}${+b.rows}×${+b.cols}, ${+b.sheets} ${TPL[b.tpl]?'pages':'sheets'}${b.ds?' double-sided':''}</span></div>`}
+const VLET={first:'1',shadowless:'S',holo:'H',reverse:'R',pokeball:'P',masterball:'M',wpromo:'W',error:'!',custom:'C'};
 function pocket(i,s,b){if(!filled(s))return`<div class="pk empty${S.sel===i?' sel':''}${MS.has(i)?' msel':''}" data-i="${i}" tabindex="0" aria-label="Empty pocket ${i+1}"${MS.has(i)?' draggable="true"':''} title="Pocket ${i+1}${MS.has(i)?' (selected gap)':''}"><span class="pn">${i+1}</span></div>`;
  const c=s.c&&CARDS.get(s.c);let inner='',title='';
  if(c){inner=imgTag(c,'class="art" loading="lazy" decoding="async" draggable="false"');title=`${c.name} · ${c.setName} ${c.num}`}
  else if(s.d&&!s.c){const nm=SPECIES?.[s.d]||'';inner=`<div class="dexph"><img loading="lazy" src="${esc(sprite(s.d))}" alt=""><b>No.${esc(String(s.d).padStart(4,'0'))}</b><span>${esc(nm)}</span></div>`;title=`#${s.d} ${nm} — choose a card`}
- else if(s.c)inner=FAILED.has(s.c)?`<div class="txt fail" title="${MISSING.has(s.c)?(isReg(s.c)?'This card is no longer in the regional data':'pokemontcg.io has no card with this ID'):'pokemontcg.io couldn\'t be reached; this card is tried again when you turn the page'}"><b>${esc(s.t||s.c)}</b><span>Couldn't load</span></div>`:`<div class="txt">Loading…</div>`;else{inner=`<div class="txt">${esc(s.t||'Custom card')}</div>`;title=s.t||''}
- const v=s.v&&!['normal','holo','auto'].includes(s.v)&&!String(s.v).startsWith('x.')?`<span class="vt${s.v==='error'?' err':''}">${esc(s.v==='custom'?(s.vl||'Custom'):String(s.v).startsWith('x.')?(XSHORT[s.v]||VAR[s.v]||s.v):VAR[s.v]||s.v)}</span>`:'';
+ else if(s.c)inner=FAILED.has(s.c)?`<div class="txt fail" title="${MISSING.has(s.c)?(isReg(s.c)?'This card is no longer in the regional data':'pokemontcg.io has no card with this ID'):'pokemontcg.io couldn\'t be reached; this card is tried again when you turn the page'}"><b>${esc(s.t||s.c)}</b><span>Couldn't load</span></div>`:`<div class="txt wait">Loading…</div>`;else{inner=`<div class="txt">${esc(s.t||'Custom card')}</div>`;title=s.t||''}
+ const vn=s.v==='custom'?(s.vl||'Custom'):VAR[s.v]||s.v;
+ const v=SH('ver')&&s.v&&!['normal','auto'].includes(s.v)&&!String(s.v).startsWith('x.')?`<span class="vt${s.v==='error'?' err':''}" title="${esc(vn)}"><b>${VLET[s.v]||'•'}</b><span>${esc(vn)}</span></span>`:'';
  const p=priceOf(s);const n=(s.s||[]).length;
  const o=isOwn(s),ov=!o&&s.c?ownedVers(s.c):[],pt=ov.length>0;if(pt)title+=` — you own the ${ov.map(x=>VAR[x]).join(' and ')} version; target is ${VAR[s.v]||s.v}`;
  const pp=c?patternOf(c,s.v):null;
  const cls=['pk',o||pt?'':'miss',pt?'part':'',S.grey?'grey':'',S.sel===i?'sel':'',MS.has(i)?'msel':'',S.filter==='missing'&&o||S.filter==='owned'&&!o?'dim':''].join(' ');
- return`<div class="${cls}" data-i="${i}" draggable="true" tabindex="0" aria-label="${esc(title||'Card')}, pocket ${i+1}${o?', owned':''}" title="${esc(title)} (pocket ${i+1})">${inner}<div class="tl">${c?.reg?`<span class="rgb ${c.reg}${isExcl(c)?' x':''}" title="${esc(REGN[c.reg])}${isExcl(c)?' exclusive art':''}">${REGS[c.reg]}</span>`:''}${!c?.reg&&S.flag!==false&&n===1&&s.v!=='error'&&s.v!=='custom'&&!String(s.v).startsWith('x.')?`<span class="srcb" title="Only ${esc(SRC[s.s[0]]||'one source')} lists this version so far. Open the card to see which sources confirm it.">1 source</span>`:''}${pp?`<span class="pat${pp.ok?'':' guess'}" title="${esc(patTip(pp,c))}">✦ ${esc(patTxt(pp))}</span>`:''}</div>${p!=null?`<span class="price">${money(p)}</span>`:''}${c&&String(s.v).startsWith('x.')?`<span class="xbadge">${esc(xbadgeTxt(s.v))}</span>`:''}<button type="button" class="del" data-del="${i}" aria-label="Remove ${esc(title||'card')} from the binder" title="Remove from binder">✕</button>${v}<button class="own${o?' on':pt?' part':''}" data-own="${i}" aria-label="${o?'Owned at target version':pt?'Own another version: mark target as owned':'Mark as owned'}">${o?'✓':pt?'↑':''}</button></div>`}
+ return`<div class="${cls}" data-i="${i}" draggable="true" tabindex="0" aria-label="${esc(title||'Card')}, pocket ${i+1}${o?', owned':''}" title="${esc(title)} (pocket ${i+1})">${inner}${p!=null&&SH('price')?`<span class="price">${money(p)}</span>`:''}<div class="tl">${c?.reg?`<span class="rgb ${c.reg}${isExcl(c)?' x':''}" title="${esc(REGN[c.reg])}${isExcl(c)?' exclusive art':''}">${REGS[c.reg]}</span>`:''}${!c?.reg&&S.flag!==false&&n===1&&s.v!=='error'&&s.v!=='custom'&&!String(s.v).startsWith('x.')?`<span class="srcb" title="Only ${esc(SRC[s.s[0]]||'one source')} lists this version so far. Open the card to see which sources confirm it.">1 source</span>`:''}${pp?`<span class="pat${pp.ok?'':' guess'}" title="${esc(patTip(pp,c))}">✦ ${esc(patTxt(pp))}</span>`:''}</div>${SH('ver')&&c&&String(s.v).startsWith('x.')?`<span class="xbadge">${esc(xbadgeTxt(s.v))}</span>`:''}${SH('del')?`<button type="button" class="del" data-del="${i}" aria-label="Remove ${esc(title||'card')} from the binder" title="Remove from binder"><i>✕</i></button>`:''}${v}${SH('tick')?`<button type="button" class="own${o?' on':pt?' part':''}" data-own="${i}" aria-label="${o?'Owned at target version':pt?'Own another version: mark target as owned':'Mark as owned'}" title="${o?'Owned':pt?'You own another version':'Mark as owned'}"><i>${o?'✓':pt?'↑':''}</i></button>`:''}</div>`}
 let renderN=0;
 async function renderStage(){const b=B();const sp=$('#spread');if(!b){sp.innerHTML='';return}
  const list=spreads(b);b.at=Math.max(0,Math.min(b.at||0,list.length-1));const cur=list[b.at];const P=per(b);
@@ -1045,8 +1276,8 @@ async function renderStage(){const b=B();const sp=$('#spread');if(!b){sp.innerHT
  sp.style.gridTemplateColumns=`repeat(${cur.length},minmax(0,1fr))`;sp.classList.toggle('two',cur.length>1);
  fitSpread();
  const draw=()=>{const fi=document.activeElement?.closest?.('#spread .pk')?.dataset.i;sp.innerHTML=cur.map(f=>{if(!f)return`<div class="face blank" aria-hidden="true"></div>`;const st=(f-1)*P;let h='';for(let i=st;i<st+P;i++)h+=pocket(i,b.slots[i],b);
-  const sheet=b.ds?`sheet ${Math.ceil(f/2)} ${f%2?'front':'back'}`:`sheet ${f}`;return`<div class="face">${h}<span class="fl">Page ${f} · ${sheet}</span></div>`}).join('');if(fi!=null)sp.querySelector(`.pk[data-i="${fi}"]`)?.focus({preventScroll:true})};
- const real=cur.filter(Boolean);$('#where').textContent=real.length>1?`Pages ${real[0]}–${real[1]} of ${faces(b)}`:`Page ${real[0]} of ${faces(b)}`;
+  const sheet=b.ds?`sheet ${Math.ceil(f/2)} ${f%2?'front':'back'}`:`sheet ${f}`;return`<div class="face">${h}<span class="fl">Page ${f} · ${sheet}</span></div>`}).join('');if(fi!=null)sp.querySelector(`.pk[data-i="${fi}"]`)?.focus({preventScroll:true});watchImgs(sp);glowSoon()};
+ const real=cur.filter(Boolean);$('#where').innerHTML=`${real.length>1?`Pages ${real[0]}–${real[1]}`:`Page ${real[0]}`} <small>of ${faces(b)}</small>`;
  $('#jump').max=faces(b);$('#prev').disabled=b.at===0;$('#next').disabled=b.at>=list.length-1;
  draw();const n=++renderN;
  const ids=[];for(const f of real)for(let i=(f-1)*P;i<f*P;i++)if(b.slots[i]?.c)ids.push(b.slots[i].c);
@@ -1068,9 +1299,9 @@ async function verifyVisible(b,ids,done){const todo=b.slots.filter(s=>s?.c&&!isR
  if(!todo.length)return;let ch=false;
  await pool(todo,3,async s=>{CHECKED.add(skey(s.c,s.v));const c=CARDS.get(s.c);if(!c)return;try{const r=await tdxForCard(c);if(r.found&&(r.card.vars.includes(s.v)||(String(s.v).startsWith('x.')&&extrasOf(c).includes(s.v)))&&!(s.s||[]).includes('t')){s.s=[...(s.s||[]),'t'];ch=true}}catch(e){}});
  if(ch){save();done()}}
-function renderHint(){const b=B();const empty=!b||!b.slots.some(filled);$('#hint').innerHTML=empty?`<div class="empty-hint"><p><b>This binder is empty.</b> Search for cards on the right and click one to drop it into the selected pocket, or start a binder that fills itself.</p><button data-quick="master">Build a master set</button><button data-quick="dex">Pokédex binder</button><button data-quick="plan">Plan by sets or generation</button>${S.binders.length<2?'<p class="small mute" style="flex-basis:100%;margin:0">Already have binders in another browser, the downloaded file or Safari? Save a profile file there under Data &amp; backup, then <button type="button" data-loadprof style="min-height:26px;padding:1px 8px;font-size:12.5px">load it here</button>.</p>':''}</div>`:''}
+function renderHint(){const b=B();const empty=!b||!b.slots.some(filled);$('#hint').innerHTML=empty?`<div class="empty-hint"><p><b>This binder is empty.</b> Find a card and pick it to drop it into the selected pocket, or start a binder that fills itself.</p><button data-quick="master">Build a master set</button><button data-quick="dex">Pokédex binder</button><button data-quick="plan">Plan by sets or generation</button>${S.binders.length<2?'<p class="small mute" style="flex-basis:100%;margin:0">Already have binders in another browser, the downloaded file or Safari? Save a profile file there under Data &amp; backup, then <button type="button" data-loadprof style="min-height:26px;padding:1px 8px;font-size:12.5px">load it here</button>.</p>':''}</div>`:''}
 const PREF_DONE=new Set();
-function render(){if(!B()&&S.binders.length)S.cur=S.binders[0].id;resolveAllAuto();{const b=B();if(b&&!PREF_DONE.has(b.id)){PREF_DONE.add(b.id);setTimeout(()=>refreshPrices(b).then(r=>{if(r&&B()===b){renderStats();renderStage()}}),2500)}}renderTop();renderStats();renderHint();renderStage();renderSlot();$('#viewSel').value=S.view;$('#filterSel').value=S.filter;$('#greyChk').checked=S.grey;setTab(S.tab,true)}
+function render(){if(!B()&&S.binders.length)S.cur=S.binders[0].id;resolveAllAuto();{const b=B();if(b&&!PREF_DONE.has(b.id)){PREF_DONE.add(b.id);setTimeout(()=>refreshPrices(b).then(r=>{if(r&&B()===b){renderStats();renderStage()}}),2500)}}renderTop();renderStats();renderHint();renderStage();renderSlot();$('#viewSel').value=S.view;$('#filterSel').value=S.filter;$('#greyChk').checked=S.grey;setTab(S.tab,true);if(HOME)navUI()}
 function setTab(t,quiet){S.tab=t;$$('.tabs button').forEach(x=>{x.classList.toggle('on',x.dataset.tab===t);x.setAttribute('aria-selected',x.dataset.tab===t)});$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='pane-'+t));if(t==='errors'&&!ERRS)loadErrors();if(!quiet)save()}
 
 /* ---------- pocket details ---------- */
@@ -1124,11 +1355,11 @@ function removeAt(b,idxs,quiet){const undo=idxs.map(i=>[i,b.slots[i]]).filter(([
 function insertAt(b,i,slot){let j=-1;for(let k=i;k<b.slots.length;k++)if(!filled(b.slots[k])){j=k;break}if(j>=0)b.slots.splice(j,1);b.slots.splice(i,0,slot);normalize(b)}
 function place(cardId,slotIdx,vf){const b=B();const c=CARDS.get(cardId);if(!b||!c)return;let i=slotIdx??S.sel;
  if(i==null||i>=b.slots.length){i=b.slots.findIndex((s,k)=>!filled(s)&&k>=firstOfView(b));if(i<0)i=b.slots.findIndex(s=>!filled(s));if(i<0){i=b.slots.length;b.sheets++;normalize(b)}}
- const old=b.slots[i]||{};const v=vf&&VAR[vf]?vf:pickBest(c);const ns={c:cardId,v,o:false,n:'',s:srcFor(c,v),at:Date.now()};let ins=false;const replaced=!(S.ins&&old.c)&&(old.c||old.t)?{...old}:null;
- if(S.ins&&old.c){insertAt(b,i,ns);ins=true}else b.slots[i]={...ns,o:old.o||false,n:old.n||'',...(old.d?{d:old.d}:{})};
+ const old=b.slots[i]||{};const v=vf&&VAR[vf]?vf:pickBest(c);const ns={c:cardId,v,o:false,n:'',s:srcFor(c,v),at:Date.now()};let ins=false;const rep=REPL===i;REPL=null;const replaced=(rep||!(S.ins&&old.c))&&(old.c||old.t)?{...old}:null;
+ if(S.ins&&old.c&&!rep){insertAt(b,i,ns);ins=true}else b.slots[i]={...ns,o:old.o||false,n:old.n||'',...(old.d?{d:old.d}:{})};
  if(slotIdx==null){if(ins)S.sel=i+1<b.slots.length?i+1:i;else{const nx=b.slots.findIndex((x,k)=>k>i&&openPocket(x));S.sel=nx>=0?nx:null}}goTo(b,i);save();
  const oc=replaced?(CARDS.get(replaced.c)?.name||replaced.t||'a card'):'';
- toast(ins?`${c.name} inserted at pocket ${i+1}; the cards after it moved down`:replaced?`${c.name} replaced ${oc} in pocket ${i+1}`:`${c.name} placed in pocket ${i+1}`,replaced?{label:'Undo',fn:()=>{b.slots[i]=replaced;save();render();if(S.mode==='plan')refreshTiles(cardId)}}:undefined);render();if(S.mode==='plan')refreshTiles(cardId)}
+ toast(ins?`${c.name} inserted at pocket ${i+1}; the cards after it moved down`:replaced?`${c.name} replaced ${oc} in pocket ${i+1}`:`${c.name} placed in pocket ${i+1}${S.mode==='plan'?' of '+b.name:''}`,replaced?{label:'Undo',fn:()=>{b.slots[i]=replaced;save();render();if(S.mode==='plan')refreshTiles(cardId)}}:undefined);render();if(rep&&PHONE.matches)goBinder();if(S.mode==='plan')refreshTiles(cardId)}
 const openPocket=x=>!x||(!x.c&&!x.t);
 function firstOfView(b){const sp=spreads(b)[b.at||0].filter(Boolean)[0];return(sp-1)*per(b)}
 function goTo(b,i){const f=Math.floor(i/per(b))+1;b.at=spreads(b).findIndex(x=>x.includes(f))}
@@ -1331,7 +1562,8 @@ async function doRebuild(){const b=rebuilding;const rows=+$('#bRows').value,cols
 $('#bRebuild').onclick=()=>{const b=editing;if(!b)return;$('#dlgBinder').close();openRebuild(b)};
 
 /* ---------- dialogs ---------- */
-let editing=null;
+let editing=null,BCOL=C_HOME;
+$('#dlgBinder').addEventListener('close',()=>applyShell());
 // True when the open binder was removed meanwhile (on another device or in another tab)
 function goneBinder(b){if(S.binders.includes(b))return false;$('#dlgBinder').close();toast(`"${b.name}" was removed on another device`);render();return true}
 function fillSetSelect(sel,blank){const by={};for(const s of SETS)(by[s.series]??=[]).push(s);sel.innerHTML=(blank?'<option value="">All sets</option>':'')+Object.entries(by).map(([k,v])=>`<optgroup label="${esc(k)}">${v.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.releaseDate?.slice(0,4))})</option>`).join('')}</optgroup>`).join('')}
@@ -1349,20 +1581,20 @@ async function openBinder(edit,mode,rb){editing=edit?B():null;rebuilding=rb||nul
  const b=editing||{name:'',mode:mode||'custom',rows:3,cols:3,sheets:10,ds:true};
  $('#bName').value=b.name||DEFN[b.mode];$$('input[name=mode]').forEach(r=>{r.checked=r.value===b.mode;r.disabled=!!editing});
  $('#bRows').value=b.rows;$('#bCols').value=b.cols;$('#bSheets').value=b.sheets;$('#bTpl').value=b.tpl||'';$('#bDs').checked=b.ds;
- modeUI();gridPrev();$('#catRefresh').hidden=!(editing&&editing.mode==='cat');$('#editTools').hidden=!editing;$('#bRebuild').hidden=!(editing&&editing.mode==='master'&&editing.meta?.set);$('#bZone').hidden=!editing;$$('.famChk').forEach(x=>x.checked=!!S.fam);d.showModal();
+ BCOL=editing?binCol(editing):rb?binCol(rb):newCol();renderSws($('#bCol'),BCOL,c=>{BCOL=c;if(S.shell!=='red')applyShell(c)});$('#bShow').hidden=!!(editing||rb);renderShow();if(S.shell!=='red')applyShell(BCOL);modeUI();gridPrev();$('#catRefresh').hidden=!(editing&&editing.mode==='cat');$('#editTools').hidden=!editing;$('#bRebuild').hidden=!(editing&&editing.mode==='master'&&editing.meta?.set);$('#bZone').hidden=!editing;$$('.famChk').forEach(x=>x.checked=!!S.fam);d.showModal();
  if(!SETS.length){try{await loadSets()}catch(e){toast('Couldn\'t load the set list from pokemontcg.io.')}}if(SETS.length&&$('#bSet').options.length<2){fillSetSelect($('#bSet'));fillSetSelect($('#qset'),true);if(MO&&!rebuilding&&!$('#masterOpts').hidden)mEnsure()}}
 $('#fBinder').addEventListener('submit',async ev=>{if(ev.submitter?.value!=='ok')return;ev.preventDefault();const d=$('#dlgBinder');
  if(rebuilding){await doRebuild();return}
  const rows=+$('#bRows').value,cols=+$('#bCols').value,ds=$('#bDs').checked,name=$('#bName').value.trim()||'Binder',sheets=Math.max(1,Math.min(300,+$('#bSheets').value||1));
  const tpl=$('#bTpl').value||'';
- if(editing){const b=editing;if(goneBinder(b))return;const items=b.slots;Object.assign(b,{name,rows,cols,ds,sheets,tpl});b.slots=items;normalize(b);d.close();save();render();return}
- const mode=$('input[name=mode]:checked').value;const b={id:uid(),name,mode,rows,cols,ds,sheets,tpl,slots:[],at:0,created:Date.now()};
+ if(editing){const b=editing;if(goneBinder(b))return;const items=b.slots;Object.assign(b,{name,rows,cols,ds,sheets,tpl,color:BCOL});b.slots=items;normalize(b);d.close();save();render();return}
+ const mode=$('input[name=mode]:checked').value;const b={id:uid(),name,mode,rows,cols,ds,sheets,tpl,color:BCOL,slots:[],at:0,created:Date.now()};
  if(mode==='master'&&!$('#bSet').value){toast('Pick a set first');return}
  d.close();
  try{if(mode==='master'){const n=$('#bSet');const mo=MO||mDefault(),tr=mTierOf(mo),tn=(MTIERS.find(x=>x[0]===tr)||[0,'master set'])[1].toLowerCase();if(b.name===DEFN.master)b.name=n.options[n.selectedIndex].text.replace(/ \(\d+\)$/,'')+' '+(tn==='custom'?'master set':tn);await buildMaster(b,n.value,mo)}
   else if(mode==='dex'){const a=Math.max(1,+$('#dFrom').value||1),z=Math.max(a,+$('#dTo').value||a);if(b.name===DEFN.dex)b.name=`Pokédex #${a}–${z}`;await buildDex(b,a,z)}
   else normalize(b)}catch(e){busy(false);toast('Couldn\'t build the binder: '+e.message);return}
- S.binders.push(b);S.cur=b.id;S.sel=null;save();render()});
+ S.binders.push(b);S.cur=b.id;S.sel=null;HOME=FIND=false;if(S.mode!=='plan')navUI();save();render()});
 $$('input[name=mode]').forEach(r=>r.addEventListener('change',modeUI));$('#bRows').onchange=$('#bCols').onchange=()=>{gridPrev();tplCheck('b')};$('#bSheets').addEventListener('input',()=>tplCheck('b'));$('#bTpl').onchange=()=>applyTpl('b');$('#cTpl').onchange=()=>applyTpl('c');$('#cRows').addEventListener('change',()=>tplCheck('c'));$('#cCols').addEventListener('change',()=>tplCheck('c'));
 $('#bRows').innerHTML=$('#bCols').innerHTML=[1,2,3,4].map(n=>`<option>${n}</option>`).join('');
 $('#gens').innerHTML=GENS.map((g,i)=>`<button type="button" data-g="${i}">Gen ${i+1}</button>`).join('')+`<button type="button" data-g="all">All</button>`;
@@ -1412,8 +1644,11 @@ $('#xPrint').onclick=async()=>{const b=B();await allCards(b);const art=$('#xArt'
  $('#print').innerHTML=h;$('#dlgExport').close();if(art){const imgs=[...$('#print').querySelectorAll('img')];let n=0;busy(true,'Preparing print',`Loading ${imgs.length} pictures…`,.1);await Promise.all(imgs.map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=()=>{busy(true,'Preparing print',`Loading pictures: ${++n} of ${imgs.length}`,n/imgs.length);r()}})));busy(false)}window.print()};
 
 /* ---------- settings ---------- */
-const applyTheme=()=>{if(S.theme)document.documentElement.dataset.theme=S.theme;else delete document.documentElement.dataset.theme};
-$('#btnSettings').onclick=()=>{renderProf();$('#sTheme').value=S.theme||'';$('#sKey').value=S.key||'';$('#sPpt').value=S.pptKey||'';$('#sPref').value=S.pref||'rev';$('#sImg').value=S.img||'tdx';$('#dlgSettings').showModal()};
+const applyTheme=()=>{document.documentElement.dataset.theme=['light','auto'].includes(S.theme)?S.theme:'dark'};
+function lookUI(){const sh=S.shell==='red'?'red':'match';$$('input[name=shell]').forEach(x=>x.checked=x.value===sh);const b=B();$('#sColBox').hidden=sh==='red'||!b||HOME;if(b){$('#sColL').textContent=`Color of “${b.name}”`;renderSws($('#sCol'),binCol(b),c=>{const x=B();if(!x)return;x.color=c;applyShell();save()})}$('#sGlow').checked=S.glow!==false;renderShow()}
+$$('input[name=shell]').forEach(x=>x.onchange=()=>{S.shell=x.value;applyShell();lookUI();save()});$('#sGlow').onchange=e=>{S.glow=e.target.checked;GLPAGE='';drawGlow();save()};
+document.addEventListener('change',e=>{const k=e.target.dataset?.shk;if(!k)return;S.show={...SHOWD,...S.show,[k]:e.target.checked};$$(`[data-shk="${k}"]`).forEach(x=>x.checked=e.target.checked);save();renderStage()});
+$('#btnSettings').onclick=()=>{renderProf();lookUI();$('#sTheme').value=S.theme||'dark';$('#sKey').value=S.key||'';$('#sPpt').value=S.pptKey||'';$('#sPref').value=S.pref||'rev';$('#sImg').value=S.img||'tdx';$('#dlgSettings').showModal()};
 $('#sSave').onclick=()=>{S.theme=$('#sTheme').value;applyTheme();S.key=$('#sKey').value.trim();S.pptKey=$('#sPpt').value.trim();S.pref=$('#sPref').value;const im=$('#sImg').value;if(im!==(S.img||'tdx')){S.img=im;render();if(S.mode==='plan')renderGrid()}save()};
 $('#sBackup').onclick=()=>download('binder-planner-backup.json',new Blob([JSON.stringify({app:'binder-planner',v:2,binders:S.binders,status:S.status,ownedAt:S.ownedAt,cats:S.cats},null,1)],{type:'application/json'}));
 function fromPkmnBindr(j){const b=j.binder||j;if(!b?.cards)return null;const miss=new Set(b.metadata?.missingInstances||[]);const [ca,ra]=String(b.settings?.gridSize||'3x3').split('x').map(n=>Math.max(1,Math.min(4,+n||3)));
@@ -1434,7 +1669,7 @@ $('#binderSel').onchange=e=>{S.cur=e.target.value;S.sel=null;MS.clear();renderMs
 $('#prev').onclick=()=>{const b=B();b.at=Math.max(0,(b.at||0)-1);save();renderStage()};$('#next').onclick=()=>{const b=B();b.at=(b.at||0)+1;save();renderStage()};
 $('#jump').onchange=e=>{const b=B();const f=Math.max(1,Math.min(faces(b),+e.target.value||1));b.at=spreads(b).findIndex(x=>x.includes(f));e.target.value='';save();renderStage()};
 $('#viewSel').onchange=e=>{const b=B();const f=b&&spreads(b)[b.at||0].filter(Boolean)[0];S.view=e.target.value;if(b)b.at=spreads(b).findIndex(x=>x.includes(f));save();renderStage()};
-$('#filterSel').onchange=e=>{S.filter=e.target.value;save();renderStage()};$('#insChk').checked=!!S.ins;$('#flagChk').checked=S.flag!==false;$('#flagChk').onchange=e=>{S.flag=e.target.checked;save();renderStage()};$('#insChk').onchange=e=>{S.ins=e.target.checked;save()};$('#greyChk').onchange=e=>{S.grey=e.target.checked;save();renderStage()};
+$('#filterSel').onchange=e=>{S.filter=e.target.value;save();renderStage()};placeTools();$('#menuExport').onclick=()=>{$('#navMore').open=false;$('#btnExport').click()};$('#navMore').addEventListener('click',e=>{if(e.target.closest('[data-charts]')){$('#navMore').open=false;openCharts()}});$('#insChk').checked=!!S.ins;$('#flagChk').checked=S.flag!==false;$('#flagChk').onchange=e=>{S.flag=e.target.checked;save();renderStage()};$('#insChk').onchange=e=>{S.ins=e.target.checked;save()};$('#greyChk').onchange=e=>{S.grey=e.target.checked;save();renderStage()};
 $$('.tabs button').forEach(t=>t.onclick=()=>setTab(t.dataset.tab));
 $('#searchForm').onsubmit=e=>{e.preventDefault();search()};$('#qset').onchange=()=>{if(!$('#q').value.trim())search()};
 let eqT;$('#eq').oninput=()=>{clearTimeout(eqT);eqT=setTimeout(()=>{eShow=150;renderErrors()},200)};$('#eera').onchange=()=>{eShow=150;renderErrors()};
@@ -1447,7 +1682,8 @@ sp.addEventListener('click',e=>{const b=B();const dl=e.target.closest('[data-del
  if(e.ctrlKey||e.metaKey||MSMODE){MS.has(i)?MS.delete(i):MS.add(i);MSANCHOR=i;renderStage();renderMsBar();return}
  if(MS.size){MS.clear();renderMsBar()}MSANCHOR=i;
  S.sel=i;setTab('slot');renderStage();renderSlot();const s=b.slots[i];
- if(s?.c&&CARDS.has(s.c)){const idx=[];b.slots.forEach((x,k)=>{if(x?.c)idx.push(k)});zoomOpen(idx.map(k=>({pocket:k})),idx.indexOf(i),'binder')}});
+ if(s?.c&&CARDS.has(s.c)){const idx=[];b.slots.forEach((x,k)=>{if(x?.c)idx.push(k)});zoomOpen(idx.map(k=>({pocket:k})),idx.indexOf(i),'binder')}
+ else if(PHONE.matches){if(filled(s))goFind('slot');else toast(`Pocket ${i+1} chosen`,{label:'Find a card',fn:()=>goFind('cards')})}});
 sp.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('pk')){e.preventDefault();e.target.click()}});
 document.addEventListener('click',e=>{for(const d of $$('details.pop[open]'))if(!d.contains(e.target))d.open=false},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=$$('details.pop[open]');if(o.length){o.forEach(d=>{d.open=false;d.querySelector('summary')?.focus()});e.stopPropagation()}}},true);
@@ -1482,9 +1718,9 @@ function moveBlock(b,idxs,to){idxs=[...new Set(idxs)].filter(i=>i>=0&&i<b.slots.
 function renderMsBar(){requestAnimationFrame(fitSpread);const bar=$('#msBar');const b=B();if(b)for(const i of[...MS])if(i>=b.slots.length)MS.delete(i);if(!MS.size||!b){bar.hidden=true;return}bar.hidden=false;
  const pages=[...new Set([...MS].map(i=>Math.floor(i/per(b))+1))];
  const nc=[...MS].filter(i=>filled(b.slots[i])).length,ng=MS.size-nc;
- bar.innerHTML=`<b>${MS.size} selected</b>${ng?`<span class="small">(${nc} card${nc===1?'':'s'}, ${ng} gap${ng>1?'s':''})</span>`:''}<span class="grow">on page${pages.length>1?'s':''} ${pages.slice(0,6).join(', ')}${pages.length>6?'…':''}. Drag them onto any pocket; hover ◀ ▶ while dragging to turn pages. Selected gaps move with the cards and stay empty.</span>
- <label>Move to pocket <input id="msTo" type="number" min="1" inputmode="numeric"></label><button type="button" data-ms="to">Move</button><button type="button" data-ms="end">Move to new pages at the end</button>
- <button type="button" data-ms="own">Mark owned</button><button type="button" data-ms="unown">Mark not owned</button><button type="button" data-ms="empty">Empty pockets</button><button type="button" data-ms="page">Select these pages</button><button type="button" data-ms="clear">Clear selection</button>`}
+ bar.innerHTML=`<b>${MS.size} selected</b>${ng?`<span class="small">(${nc} card${nc===1?'':'s'}, ${ng} gap${ng>1?'s':''})</span>`:''}<span class="grow">on page${pages.length>1?'s':''} ${pages.slice(0,6).join(', ')}${pages.length>6?'…':''}<i style="font-style:normal">. Drag them onto any pocket; hover ◀ ▶ while dragging to turn pages. Selected gaps move with the cards and stay empty.</i></span>
+ <div class="msacts"><label>Move to pocket <input id="msTo" type="number" min="1" inputmode="numeric"></label><button type="button" data-ms="to">Move</button><button type="button" data-ms="end">Move to new pages at the end</button>
+ <button type="button" data-ms="own">Mark owned</button><button type="button" data-ms="unown">Mark not owned</button><button type="button" data-ms="empty">Empty pockets</button><button type="button" data-ms="page">Select these pages</button><button type="button" data-ms="clear">Clear selection</button></div>`}
 $('#msBar').addEventListener('click',e=>{const a=e.target.closest('[data-ms]')?.dataset.ms;if(!a)return;const b=B();const idxs=[...MS].sort((x,y)=>x-y);
  if(a==='to'){const n=+$('#msTo').value;if(!(n>=1)){toast('Type a pocket number first');return}moveBlock(b,idxs,n-1)}
  if(a==='end')moveBlock(b,idxs,endTarget(b,idxs));
@@ -1494,13 +1730,13 @@ $('#msBar').addEventListener('click',e=>{const a=e.target.closest('[data-ms]')?.
  if(a==='clear'){MS.clear();renderStage();renderMsBar()}});
 $('#msBar').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='msTo'){e.preventDefault();$('#msBar [data-ms=to]').click()}});
 $('#addSheet').onclick=()=>{const b=B();if(!b)return;b.sheets++;normalize(b);b.at=spreads(b).length-1;save();render();toast(`Added a sheet: ${b.name} now has ${b.sheets} sheets (${faces(b)} pages)`)};
-$('#msBtn').onclick=()=>{MSMODE=!MSMODE;$('#msBtn').setAttribute('aria-pressed',MSMODE);$('#msBtn').textContent=MSMODE?'Done selecting':'Select multiple';if(!MSMODE&&!MS.size)renderMsBar();toast(MSMODE?'Click pockets to select them. Shift-click selects a range.':'Selection mode off')};
+$('#msBtn').onclick=()=>{MSMODE=!MSMODE;$('#msBtn').setAttribute('aria-pressed',MSMODE);$('#msBtn span').textContent=MSMODE?'Done':'Mark';if(!MSMODE&&!MS.size)renderMsBar();if(MSMODE)toast('Choose cards, then mark, move or empty them together')};
 document.addEventListener('dragstart',e=>{const it=e.target.closest?.('.res .it,.pt[data-card]');if(it)e.dataTransfer.setData('text/plain','card:'+it.dataset.card+(it.dataset.tv?'|'+it.dataset.tv:''))});
 document.addEventListener('click',e=>{const it=e.target.closest('.res .it');if(it){const b=B();const inDex=it.closest('#dexRes');if(inDex&&S.sel!=null){const s=b.slots[S.sel];const c=CARDS.get(it.dataset.card);const v=pickBest(c);Object.assign(s,{c:c.id,v,s:srcFor(c,v),at:Date.now()});save();renderStage();renderSlot();renderStats();return}place(it.dataset.card);return}
  const vs=e.target.closest('[data-vst]');if(vs){const b=B(),s=b?.slots[S.sel];if(s?.c){const [v,st]=vs.dataset.vst.split(':'),k=skey(s.c,v);if(S.status[k]===st)delete S.status[k];else S.status[k]=st;save();renderStage();renderStats();renderSlot();zoomRefresh();if(S.mode==='plan'){refreshTiles(s.c);renderGridSummaryOnly()}}return}
  const vt=e.target.closest('[data-vtarget]');if(vt){const b=B(),s=b?.slots[S.sel];const c=s?.c&&CARDS.get(s.c);if(c){s.v=vt.dataset.vtarget;s.s=[...srcFor(c,s.v),...(curatedFor(c).includes(s.v)?['c']:[])];save();renderStage();renderStats();renderSlot();zoomRefresh()}return}
  const ae=e.target.closest('[data-adderr]');if(ae){addError(ae.dataset.adderr);return}
- const pk=e.target.closest('[data-peek]');if(pk){const b=B();const i=b.slots.findIndex(s=>s?.c===pk.dataset.peek);if(i<0)toast('That card isn\'t in this binder yet');else{S.sel=i;goTo(b,i);setTab('slot');render()}return}
+ const pk=e.target.closest('[data-peek]');if(pk){const b=B();const i=b.slots.findIndex(s=>s?.c===pk.dataset.peek);if(i<0)toast('That card isn\'t in this binder yet');else{S.sel=i;goTo(b,i);setTab('slot');FIND=false;navUI();render()}return}
  if(e.target.id==='eMore'){eShow+=150;renderErrors();return}
  const q=e.target.closest('[data-quick]');if(q){if(q.dataset.quick==='plan')setMode('plan');else openBinder(false,q.dataset.quick);return}
  const a=e.target.closest('[data-act]');if(a){const b=B(),i=S.sel,act=a.dataset.act;const before=b.slots.slice(),bs=b.sheets,was=b.slots[i],had=filled(was);
@@ -1512,7 +1748,7 @@ document.addEventListener('change',e=>{if(e.target.classList?.contains('famChk')
  if(e.target.id==='ownChk'){setOwn(s,e.target.checked);renderStage();renderStats()}
  if(e.target.id==='varSel'){s.v=e.target.value;const c=CARDS.get(s.c);s.s=s.v==='custom'?['u']:[...srcFor(c,s.v),...(curatedFor(c).includes(s.v)?['c']:[])];if(s.v!=='error')delete s.x;save();renderStage();renderSlot();renderStats()}
  if(e.target.id==='moveTo'){const to=Math.max(1,Math.min(cap(b),+e.target.value||1))-1;const [x]=b.slots.splice(i,1);b.slots.splice(to,0,x);normalize(b);S.sel=to;goTo(b,to);save();render()}});
-document.addEventListener('input',e=>{const b=B(),s=b?.slots[S.sel];if(!s)return;if(e.target.id==='noteTx'){s.n=e.target.value;save()}if(e.target.id==='vlab'){s.vl=e.target.value;save();renderStage()}});
+document.addEventListener('input',e=>{const b=B(),s=b?.slots[S.sel];if(!s)return;if(e.target.id==='noteTx'||e.target.id==='zNote'){s.n=e.target.value;save()}if(e.target.id==='vlab'){s.vl=e.target.value;save();renderStage()}});
 
 
 /* ---------- plan collection ---------- */
@@ -1574,12 +1810,12 @@ function eraOf(st){if(!st)return null;if(!['Other','NP','POP'].includes(st.serie
  let e=null;for(const [m,d0] of ERAR)if(d0<=st.releaseDate)e=m;return e}
 function selIds(F=PS()){const ids=SETS.filter(s=>F.series.includes(s.series)||F.series.includes(eraOf(s))||F.sets.includes(s.id)).map(s=>s.id);return ids.length||!(F.tags||[]).length?ids:SETS.map(s=>s.id)}
 const rel=id=>{const s=setById(id);return s?.sortDate||s?.releaseDate||''};
-function setMode(m){S.mode=m;document.body.classList.toggle('planmode',m==='plan');$$('.seg button').forEach(b=>{b.classList.toggle('on',b.dataset.mode===m);b.setAttribute('aria-selected',b.dataset.mode===m)});
- $('.app').hidden=m!=='binders';$('#plan').hidden=m!=='plan';placeStage();save();if(m==='plan'){renderPlan();if(S.split)render()}else render()}
-function placeStage(){const app=$('.app'),st=$('.stage'),stats=$('#stats'),dock=$('#dock');const on=S.mode==='plan'&&!!S.split;
+function setMode(m){S.mode=m;HOME=FIND=false;document.body.classList.toggle('planmode',m==='plan');$$('.seg button').forEach(b=>{b.classList.toggle('on',b.dataset.mode===m);b.setAttribute('aria-selected',b.dataset.mode===m)});
+ placeStage();navUI();save();if(m==='plan'){if(PHONE.matches){const F=PS();filtOpen(!['sets','series','gens','tags','rsets','rser','xr'].some(k=>F[k]?.length)&&!F.q);scrollTo(0,0)}renderPlan();if(S.split)render()}else render()}
+const filtOpen=o=>{$('#plan').classList.toggle('fopen',o);$('#pFilt').setAttribute('aria-expanded',o)};$('#pFilt').onclick=()=>{filtOpen(!$('#plan').classList.contains('fopen'));scrollTo(0,0)};
+function placeStage(){const app=$('.app'),st=$('.stage'),dock=$('#dock');const on=S.mode==='plan'&&!!S.split&&!PHONE.matches;
  dock.hidden=!on;$('#plan').classList.toggle('split',on);$('#psplit').checked=!!S.split;
- if(on){if(stats.parentNode!==dock)dock.insertBefore(stats,dock.children[1]);if(st.parentNode!==dock)dock.append(st)}
- else{if(stats.nextElementSibling!==app)app.parentNode.insertBefore(stats,app);if(st.parentNode!==app)app.prepend(st)}}
+ if(on){if(st.parentNode!==dock)dock.append(st)}else if(st.parentNode!==app)app.prepend(st);applyShell()}
 let INB=new Map(),INBV=new Map();function calcINB(){INB=new Map();INBV=new Map();const b=B();if(b)for(const s of b.slots)if(s?.c){const x=String(s.v).startsWith('x.');if(!x)INB.set(s.c,(INB.get(s.c)||0)+1);else INBV.set(s.c+'|'+s.v,(INBV.get(s.c+'|'+s.v)||0)+1)}}
 function refreshTiles(cid){calcINB();$('#pgrid').querySelectorAll(`.pt[data-tc="${CSS.escape(cid)}"]`).forEach(el=>{const c=CARDS.get(cid);if(c)el.outerHTML=tile({c,v:el.dataset.tv||undefined})})}
 function renderSetTree(){const el=$('#setTree');if(!SETS.length){el.innerHTML='<p class="mute small">Loading sets…</p>';renderRegTrees();return}
@@ -1829,7 +2065,7 @@ $('#fOwn').addEventListener('submit',async e=>{if(e.submitter?.value!=='ok')retu
 
 
 /* ---------- version, updates, What's new, Home Screen install ---------- */
-const APP_VER=26,NOTES=[{"v": 26, "d": "2026-12-18", "t": "Profile files load again", "n": ["Fixed: loading a profile file with price history stopped with \"Couldn't read that profile\". Your files were fine; version 25 had a mistake in it.", "A damaged price history entry is now skipped instead of stopping your binders from loading."]}, {"v": 25, "d": "2026-12-18", "t": "Safer saving and sync", "n": ["Turning pages no longer syncs. Each device keeps its own place, so browsing on your phone and PC can't create duplicate binders.", "Delete always removes the binder you opened, even if another device changes it at that moment.", "Loading a profile file or snapshot while signed in now asks whether to add it to your binders or replace everything on every device.", "Categories and presets made on different devices are combined instead of overwriting each other.", "Changes are saved when you switch apps on iPhone, and the newest copy always loads, even if the browser's storage filled up.", "Signing out sends your last changes first and tells you if anything hasn't been saved. Clearing a shared computer now removes snapshots and API keys too.", "Sync starts again by itself if the app was opened without signal. A binder that's too big to sync no longer holds up the others.", "Rebuilding a master set keeps the day each card was added, so price charts stay right.", "Every binder is checked when it's loaded or synced, ready for sharing with friends."]}, {"v": 24, "d": "2026-12-18", "t": "Accounts and sync", "n": ["Create a free account to keep your binders on every device: changes on your phone show up on your PC within seconds, and the other way round.", "Only you can read or change your binders. Friends will see your username, never your email.", "New welcome page for first-time visitors, also at the #join link, to share with friends.", "Everything still saves on your device first and works offline; it syncs when you're back online.", "If the same binder changes on two devices while offline, both versions are kept.", "Account panel in Data & backup: sync status, sign out (optionally clearing a shared computer) and delete account."]}, {"v": 23, "d": "2026-12-18", "t": "Master sets your way", "n": ["Build a master set now has five levels, each with a short description: Base, Complete, Master, Grandmaster and Completionist.", "Tick exactly what to include: reverse holos, pattern reverses, stamped versions, box and blister exclusives, error cards, jumbos, and same-name reprints from later sets (like Ascended Heroes), which you can untick one by one.", "Rarity checklist split into Pokémon, Trainer and Energy. For example, keep Trainer special illustration rares but skip the Pokémon ones.", "Keep full arts, golds, illustration rares and promos next to the regular card with the same name.", "Save your mix as a named preset and make it the default. Rebuild an existing master set from Binder settings, with a preview of what changes and Undo.", "Fixed: Ascended Heroes cards with two pattern reverses (Energy and a ball, or Team Rocket) now show both."]}, {"v": 22, "d": "2026-12-18", "t": "Dialogs fit your phone", "n": ["Windows like Data & backup no longer slide sideways on iPhone.", "The Save and Close buttons now stay at the bottom of the window while you scroll, above Safari's toolbar.", "Long windows fit the visible screen, even when Safari's address bar is showing."]}, {"v": 21, "d": "2026-12-18", "t": "Install it and get updates", "n": ["The planner now lives at a web address, so everyone always has the latest version.", "When an update is out, a bar at the top says so. Reload to get it, and see what changed under What's new.", "On iPhone, add it to your Home Screen (Share, then Add to Home Screen). It opens like an app and keeps your binders saved.", "Works offline after your first visit. Card pictures you've already seen stay available.", "Your version number and these notes are under Data & backup."]}, {"v": 20, "d": "2026-12-18", "t": "Mark many cards owned or not owned", "n": ["New Mark owned / not owned button next to Price charts. Set a whole binder, the pages on screen, selected pockets or every binder at once.", "It can also clear the marks an imported binder put on the wrong version of a card.", "Everything can be undone right after."]}, {"v": 19, "d": "2026-12-18", "t": "Japanese and Chinese cards", "n": ["Plan view now has English, Japanese and Simplified Chinese blocks. Switch each on or off; ones that are off fold away.", "Regional exclusives: mix in cards whose art was never printed in English, from the same eras you've picked.", "Japanese and Chinese cards can go in binders and show JP or CN badges (with a star when the art is exclusive)."]}, {"v": 18, "d": "2026-12-17", "t": "New look and fixes", "n": ["Cleaner Pokédex-style design. The open binder fits your screen, with a spine between the pages.", "Binders can be duplicated or deleted (with Undo) from Binder settings.", "Undo for replacing, emptying and removing cards. Pressing Enter in a dialog now saves it.", "Light or dark theme under Data & backup. Fixed the PNG export and messages hidden behind dialogs."]}],UPDATE_URL="https://wmonprode.github.io/binder-planner/",SCHEMA=1;
+const APP_VER=27,NOTES=[{"v": 27, "d": "2026-12-18", "t": "A new look", "n": ["The whole app takes the color of the open binder, and turns red when none is open. Prefer it always bright red? Choose Pokédex red under You.", "Page light: the colors of the cards on the page glow behind the binder through frosted glass, and change with every page. You can turn it off under You.", "Cards pop out when you tap them: the shell splits open on clear glass with the card, its versions, your note and its prices. Move, Replace and Remove sit at the bottom.", "The blue light flashes whenever something is loading, with lines that circle it differently every time.", "On phones, the page buttons and Binder, Find, Plan and You sit at the bottom, within reach of your thumb.", "All binders: a new page that lists every binder with its color. On a phone, tap Binder while a binder is open.", "Every binder has a color. Yours got a starting color; change it in the binder's settings or under You.", "Choose what shows on each card: owned tick, version badge, remove button and price. Prices on cards are off to begin with.", "Menus are dark to match the new look. Light is still there under You, Panels and menus.", "Fixed: removing a card from its enlarged view can be undone again, and two open tabs that save at the same moment now keep both changes."]}, {"v": 26, "d": "2026-12-18", "t": "Profile files load again", "n": ["Fixed: loading a profile file with price history stopped with \"Couldn't read that profile\". Your files were fine; version 25 had a mistake in it.", "A damaged price history entry is now skipped instead of stopping your binders from loading."]}, {"v": 25, "d": "2026-12-18", "t": "Safer saving and sync", "n": ["Turning pages no longer syncs. Each device keeps its own place, so browsing on your phone and PC can't create duplicate binders.", "Delete always removes the binder you opened, even if another device changes it at that moment.", "Loading a profile file or snapshot while signed in now asks whether to add it to your binders or replace everything on every device.", "Categories and presets made on different devices are combined instead of overwriting each other.", "Changes are saved when you switch apps on iPhone, and the newest copy always loads, even if the browser's storage filled up.", "Signing out sends your last changes first and tells you if anything hasn't been saved. Clearing a shared computer now removes snapshots and API keys too.", "Sync starts again by itself if the app was opened without signal. A binder that's too big to sync no longer holds up the others.", "Rebuilding a master set keeps the day each card was added, so price charts stay right.", "Every binder is checked when it's loaded or synced, ready for sharing with friends."]}, {"v": 24, "d": "2026-12-18", "t": "Accounts and sync", "n": ["Create a free account to keep your binders on every device: changes on your phone show up on your PC within seconds, and the other way round.", "Only you can read or change your binders. Friends will see your username, never your email.", "New welcome page for first-time visitors, also at the #join link, to share with friends.", "Everything still saves on your device first and works offline; it syncs when you're back online.", "If the same binder changes on two devices while offline, both versions are kept.", "Account panel in Data & backup: sync status, sign out (optionally clearing a shared computer) and delete account."]}, {"v": 23, "d": "2026-12-18", "t": "Master sets your way", "n": ["Build a master set now has five levels, each with a short description: Base, Complete, Master, Grandmaster and Completionist.", "Tick exactly what to include: reverse holos, pattern reverses, stamped versions, box and blister exclusives, error cards, jumbos, and same-name reprints from later sets (like Ascended Heroes), which you can untick one by one.", "Rarity checklist split into Pokémon, Trainer and Energy. For example, keep Trainer special illustration rares but skip the Pokémon ones.", "Keep full arts, golds, illustration rares and promos next to the regular card with the same name.", "Save your mix as a named preset and make it the default. Rebuild an existing master set from Binder settings, with a preview of what changes and Undo.", "Fixed: Ascended Heroes cards with two pattern reverses (Energy and a ball, or Team Rocket) now show both."]}, {"v": 22, "d": "2026-12-18", "t": "Dialogs fit your phone", "n": ["Windows like Data & backup no longer slide sideways on iPhone.", "The Save and Close buttons now stay at the bottom of the window while you scroll, above Safari's toolbar.", "Long windows fit the visible screen, even when Safari's address bar is showing."]}, {"v": 21, "d": "2026-12-18", "t": "Install it and get updates", "n": ["The planner now lives at a web address, so everyone always has the latest version.", "When an update is out, a bar at the top says so. Reload to get it, and see what changed under What's new.", "On iPhone, add it to your Home Screen (Share, then Add to Home Screen). It opens like an app and keeps your binders saved.", "Works offline after your first visit. Card pictures you've already seen stay available.", "Your version number and these notes are under Data & backup."]}, {"v": 20, "d": "2026-12-18", "t": "Mark many cards owned or not owned", "n": ["New Mark owned / not owned button next to Price charts. Set a whole binder, the pages on screen, selected pockets or every binder at once.", "It can also clear the marks an imported binder put on the wrong version of a card.", "Everything can be undone right after."]}, {"v": 19, "d": "2026-12-18", "t": "Japanese and Chinese cards", "n": ["Plan view now has English, Japanese and Simplified Chinese blocks. Switch each on or off; ones that are off fold away.", "Regional exclusives: mix in cards whose art was never printed in English, from the same eras you've picked.", "Japanese and Chinese cards can go in binders and show JP or CN badges (with a star when the art is exclusive)."]}, {"v": 18, "d": "2026-12-17", "t": "New look and fixes", "n": ["Cleaner Pokédex-style design. The open binder fits your screen, with a spine between the pages.", "Binders can be duplicated or deleted (with Undo) from Binder settings.", "Undo for replacing, emptying and removing cards. Pressing Enter in a dialog now saves it.", "Light or dark theme under Data & backup. Fixed the PNG export and messages hidden behind dialogs."]}],UPDATE_URL="https://wmonprode.github.io/binder-planner/",SCHEMA=1;
 const APP_BASE=/^https?:$/.test(location.protocol)?new URL('.',location.href).href:(UPDATE_URL?UPDATE_URL.replace(/[^/]*$/,''):'');
 S.schema??=SCHEMA;
 function newsHTML(list,cur){return list.map(n=>`<h3>${esc(n.t)} <span class="mono">v${n.v} · ${esc(n.d)}</span>${n.v===cur?' <span class="now">You have this</span>':''}</h3><ul>${n.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
@@ -2023,7 +2259,7 @@ async function openCharts(){const b=B();if(!b)return;const d=$('#dlgCharts');$('
  $('#chTable').innerHTML=`<table><thead><tr><th>Date</th><th>Value owned</th><th>Cost to finish</th></tr></thead><tbody>${r.value.map((q,i)=>`<tr><td>${esc(fmtDay(q[0]))}</td><td>${esc(money(q[1]))}</td><td>${esc(money(r.cost[i][1]))}</td></tr>`).join('')}</tbody></table>`}
 $('#chProg').onchange=e=>{S.chProg=e.target.checked;save();openCharts()};
 $('#chRefresh').onclick=async()=>{const b=B();busy(true,'Refreshing prices','Asking pokemontcg.io for today\'s prices…',.5);let ok=false;try{ok=await refreshPrices(b,true)}finally{busy(false)}toast(ok?'Prices updated':'Couldn\'t reach pokemontcg.io; showing the prices already saved');renderStats();openCharts()};
-$('#stats').addEventListener('click',e=>{if(e.target.closest('[data-charts]'))openCharts()});
+$('#tools').addEventListener('click',e=>{if(e.target.closest('[data-charts]'))openCharts()});
 async function cardChart(c){const el=$('#zChart');if(!el)return;const H=(await histFor([c.id])).get(c.id);if(!H){el.innerHTML='<div class="empty">No price history yet. Cards in a binder or marked ★/✓ get one price point per day you open the planner.</div>';return}
  const vs=Object.keys(H).filter(v=>H[v]?.length).slice(0,4);lineChart(el,vs.map(v=>({name:VAR[v]||v,pts:H[v]})),{h:180,label:'Price history for '+c.name})}
 
@@ -2054,32 +2290,51 @@ async function gradedPanel(c,ver,load){const el=$('#zGraded');if(!el)return;
 
 /* ---------- card zoom ---------- */
 let ZL=null;
-function zoomOpen(list,i,from){if(!list.length)return;ZL={list,i:Math.max(0,i),from};zoomRender();const d=$('#dlgZoom');if(!d.open)d.showModal()}
+function zoomOpen(list,i,from){if(!list.length)return;ZL={list,i:Math.max(0,i),from};const it=list[ZL.i],el=it.pocket!=null?$(`#spread .pk[data-i="${it.pocket}"]`):$(`#pgrid .pt[data-tc="${CSS.escape(it.cid||'')}"] img`);const at=el?.getBoundingClientRect();
+ zoomRender();const d=$('#dlgZoom');if(!d.open){d.showModal();zoomIn(at&&at.width?at:null)}}
+// The shell opens from the pocket you tapped: its two ends slide apart, the card lifts out and the ring settles behind it
+function zoomIn(f){const d=$('#dlgZoom');if(CALM.matches||!d.animate)return;const q=x=>d.querySelector(x),sh=q('.zsheet'),tp=q('.ztop'),bt=q('.zbot'),cd=q('.zimg'),rg=q('.zring'),E='cubic-bezier(.2,.85,.25,1)',go=(e,k,o)=>e.animate(k,{duration:300,easing:E,fill:'backwards',...o});
+ const A=sh.getBoundingClientRect(),T=tp.getBoundingClientRect(),O=bt.getBoundingClientRect(),C=cd.getBoundingClientRect();f??={left:A.left+A.width/2-50,top:A.top+A.height/2-70,width:100,height:140};
+ const a=Math.max(A.top+20,Math.min(f.top-8,A.bottom-60)),b=Math.max(a+40,Math.min(f.top+f.height+8,A.bottom));
+ go(sh,[{clipPath:`inset(${a-A.top}px 0 ${A.bottom-b}px 0 round 18px)`,opacity:.3},{clipPath:'inset(0 0 0 0 round 28px)',opacity:1}]);
+ go(tp,[{transform:`translateY(${a-T.bottom}px)`,opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}]);
+ if(O.height)go(bt,[{transform:`translateY(${b-O.top}px)`,opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}]);
+ if(C.width)go(cd,[{transform:`translate(${f.left+f.width/2-C.left-C.width/2}px,${f.top+f.height/2-C.top-C.height/2}px) scale(${f.width/C.width})`},{transform:'none'}],{duration:340});
+ go(rg,[{opacity:0,transform:'rotate(-300deg) scale(.5)'},{opacity:1,offset:.4},{opacity:.92,transform:'none'}],{duration:680,delay:40,easing:'cubic-bezier(.15,.7,.2,1)'});
+ for(const e of[q('.zinfo'),...d.querySelectorAll('.zbtn')])go(e,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:240,delay:130})}
 function zoomRefresh(){if(ZL&&$('#dlgZoom').open)zoomRender()}
 async function zoomRender(){const it=ZL.list[ZL.i];const b=B();let cid=it.cid,v=it.v,pocket=it.pocket;
- if(pocket!=null){const s=b?.slots[pocket];if(!s?.c){$('#zInfo').innerHTML='<p class="mute">This pocket is empty now.</p>';$('#zImg').innerHTML='';return}cid=s.c;S.sel=pocket}
- await ensureCards([cid]);const c=CARDS.get(cid);if(!c)return;await ensureThumbs([c.set]);if(ZL.list[ZL.i]!==it)return;
- $('#zImg').innerHTML=imgTag(c,'',true);
+ if(pocket!=null){const s=b?.slots[pocket];if(!s?.c){$('#zInfo').innerHTML='<p>This pocket is empty now.</p>';$('#zImg').innerHTML='';$('#zActs').innerHTML='';return}cid=s.c;S.sel=pocket}
+ $('#zTitle').innerHTML=pocket!=null?`Pocket ${pocket+1}<small>page ${Math.floor(pocket/per(b))+1}</small>`:'Card';
+ if(!CARDS.has(cid)){await ensureCards([cid]);if(ZL.list[ZL.i]!==it)return}const c=CARDS.get(cid);if(!c)return;
+ // Draw straight away with what's known; version and picture details from TCGdex fill in when they arrive
+ if(thumbsPending([c.set]))ensureThumbs([c.set]).then(()=>{if(ZL?.list[ZL.i]===it&&$('#dlgZoom').open)zoomRender()});
+ const low=thumb(c),zi=$('#zImg');if(zi.dataset.c!==cid||!zi.querySelector('img')){zi.dataset.c=cid;zi.style.backgroundImage=low?`url("${String(low).replace(/["\\\n]/g,'')}")`:'';zi.innerHTML=imgTag(c,'',true);$('#zSheet').innerHTML=low?`<img src="${esc(low)}" alt="">`:'';$('.zring').classList.toggle('spin',!!zi.querySelector('img')&&!zi.querySelector('img').complete);requestAnimationFrame(()=>watchImgs(zi))}
  const s=pocket!=null?b.slots[pocket]:null;const vs=[...new Set([...varsOf(c),...(s&&VAR[s.v]&&!['error','custom','auto'].includes(s.v)?[s.v]:[]),...(v?[v]:[])])];
- const rows=vs.map(x=>{const st=S.status[skey(c.id,x)];const tg=s?x===s.v:x===v;return`<tr class="${tg?'tg':''}"><td>${esc(VAR[x])}${patSpan(c,x)}</td><td>${c.pr[x]!=null?money(c.pr[x]):'<span class="mute">—</span>'}</td><td style="text-align:right;white-space:nowrap"><button type="button" class="${st==='w'?'w':''}" data-zst="${esc(x)}:w">★ Want</button> <button type="button" class="${st==='h'?'h':''}" data-zst="${esc(x)}:h">✓ Own</button>${s&&!tg?` <button type="button" data-vtarget="${esc(x)}">Make target</button>`:''}${!s?` <button type="button" data-zadd="${esc(x)}">+ Add</button>`:''}</td></tr>`}).join('');
- const inb=(b?.slots||[]).filter(x=>x?.c===c.id).length;
- $('#zInfo').innerHTML=`${c.reg?`<span class="rgb ${c.reg}${isExcl(c)?' x':''}">${esc(REGN[c.reg])}${isExcl(c)?' exclusive':''}</span>`:''}${c.dex.length?`<div class="dexno">No.${esc(String(c.dex[0]).padStart(4,'0'))}</div>`:''}<h2>${esc(c.name)}</h2><dl><dt>Set</dt><dd>${esc(c.setName)} · #${esc(c.num)}</dd><dt>Rarity</dt><dd>${esc(c.rarity||'—')}</dd>${c.reg?regRows(c):''}${s?`<dt>Pocket</dt><dd>${pocket+1} · page ${Math.floor(pocket/per(b))+1}</dd>`:''}${inb?`<dt>In binder</dt><dd>${inb}× in ${esc(b.name)}</dd>`:''}</dl>
- <table class="vtab"><tbody>${rows}</tbody></table>${c.reg?regActs(c):''}${s?'<p class="small mute">The highlighted row is this pocket\'s target version.</p>':'<p class="small mute">+ Add puts that version into the selected pocket of '+esc(b?.name||'your binder')+(S.ins?' (insert mode)':'')+'.</p>'}
- <p class="small">${webUrl(c.url)?`<a href="${esc(c.url)}">TCGplayer</a> · `:''}<a href="https://bulbapedia.bulbagarden.net/w/index.php?search=${encodeURIComponent(c.name+' '+c.setName+' '+c.num)}">Bulbapedia</a></p>
- <div class="acts">${s?'<button type="button" class="zdel" data-zdel="pocket">✕ Remove from binder</button>':inb?`<button type="button" class="zdel" data-zdel="all">✕ Remove from binder${inb>1?` (all ${inb})`:''}</button>`:''}</div>
- <h3 class="sub">Graded prices</h3><div id="zGraded"></div>
+ const rows=vs.map(x=>{const st=S.status[skey(c.id,x)];const tg=s?x===s.v:x===v;return`<tr class="${s&&tg?'tg':''}"><td>${esc(VAR[x])}${patSpan(c,x)}</td><td>${c.pr[x]!=null?money(c.pr[x]):'<span class="mute">No price</span>'}${s&&!tg?`<button type="button" class="tgt" data-vtarget="${esc(x)}">Use in this pocket</button>`:''}</td><td><button type="button" class="${st==='w'?'w':''}" aria-pressed="${st==='w'}" data-zst="${esc(x)}:w">Want</button><button type="button" class="${st==='h'?'h':''}" aria-pressed="${st==='h'}" data-zst="${esc(x)}:h">Own</button>${!s?`<button type="button" data-zadd="${esc(x)}">+ Add</button>`:''}</td></tr>`}).join('');
+ const inb=(b?.slots||[]).filter(x=>x?.c===c.id).length,extra=(c.reg?regRows(c):'')+(inb&&(!s||inb>1)?`<dt>In binder</dt><dd>${inb}× in ${esc(b.name)}</dd>`:'');
+ $('#zInfo').innerHTML=`${c.reg?`<span class="rgb ${c.reg}${isExcl(c)?' x':''}">${esc(REGN[c.reg])}${isExcl(c)?' exclusive':''}</span>`:''}<h2>${esc(c.name)}</h2><p class="zsub">${esc(c.setName)} #${esc(c.num)}${c.rarity?`, ${esc(c.rarity)}`:''}${c.dex.length?` · No. ${esc(String(c.dex[0]).padStart(4,'0'))}`:''}</p>
+ <table class="vtab"><tbody>${rows}</tbody></table>${extra?`<dl>${extra}</dl>`:''}${c.reg?regActs(c):''}
+ ${s?`<label class="znote">Note<textarea id="zNote" rows="1" placeholder="Condition, grade, where you got it">${esc(s.n||'')}</textarea></label><button type="button" class="zmore" data-zmore>More: sources, known errors, gaps</button>`:`<p class="small">+ Add puts that version into ${S.sel!=null?'the selected':'the next empty'} pocket of ${esc(b?.name||'your binder')}${S.ins?' (insert mode)':''}.</p>`}
  <h3 class="sub">Price history</h3><div class="chart" id="zChart"></div>
- <p class="small mute">${ZL.i+1} of ${ZL.list.length} · use ← → to move</p>`;cardChart(c);gradedPanel(c,s?s.v:v||pickBest(c),false);
+ <h3 class="sub">Graded prices</h3><div id="zGraded"></div>
+ <p class="small" style="margin-bottom:0">${webUrl(c.url)?`<a href="${esc(c.url)}">TCGplayer</a> · `:''}<a href="https://bulbapedia.bulbagarden.net/w/index.php?search=${encodeURIComponent(c.name+' '+c.setName+' '+c.num)}">Bulbapedia</a> · ${ZL.i+1} of ${ZL.list.length}</p>`;cardChart(c);gradedPanel(c,s?s.v:v||pickBest(c),false);
+ $('#zActs').innerHTML=s?`<button type="button" data-zmove>Move</button><button type="button" data-zrep>Replace</button><button type="button" data-zdel="pocket">Remove</button>`:inb?`<button type="button" data-zdel="all">Remove from binder${inb>1?` (all ${inb})`:''}</button>`:'';
  $('#zPrev').disabled=ZL.i===0;$('#zNext').disabled=ZL.i>=ZL.list.length-1}
 function zoomStep(d){if(!ZL)return;const n=ZL.i+d;if(n<0||n>=ZL.list.length)return;ZL.i=n;zoomRender();const it=ZL.list[n];if(it.pocket!=null){const b=B();goTo(b,it.pocket);renderStage();renderSlot()}}
 $('#zPrev').onclick=()=>zoomStep(-1);$('#zNext').onclick=()=>zoomStep(1);$('#zClose').onclick=()=>$('#dlgZoom').close();
-$('#dlgZoom').addEventListener('click',e=>{if(e.target===e.currentTarget){$('#dlgZoom').close();return}
+$('#dlgZoom').addEventListener('close',()=>{if(B())renderSlot()});
+$('#dlgZoom').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.matches('.zbody,.zstage')){$('#dlgZoom').close();return}
+ if(e.target.closest('[data-zmove]')){const o=$('.zmove');if(o){o.remove();return}$('#zInfo').insertAdjacentHTML('afterbegin',`<div class="zmove"><label>Move to pocket <input id="zMoveTo" type="number" min="1" inputmode="numeric"></label><button type="button" data-zgo>Move</button></div>`);$('#zInfo').scrollIntoView({block:'nearest'});$('#zMoveTo').focus();return}
+ if(e.target.closest('[data-zgo]')){const n=+$('#zMoveTo').value,i=ZL.list[ZL.i].pocket;if(!(n>=1&&n<=MAXSLOTS)){toast('Type a pocket number first');return}$('#dlgZoom').close();if(n-1!==i){moveBlock(B(),[i],Math.floor(n)-1);MS.clear();renderStage();renderMsBar()}return}
+ if(e.target.closest('[data-zrep]')){const i=ZL.list[ZL.i].pocket;$('#dlgZoom').close();S.sel=REPL=i;renderStage();goFind('cards');if(!PHONE.matches)$('#q').focus();toast(`Find the card to put in pocket ${i+1}`);return}
+ if(e.target.closest('[data-zmore]')){$('#dlgZoom').close();renderSlot();goFind('slot');return}
  const st=e.target.closest('[data-zst]');if(st){const it=ZL.list[ZL.i];const cid=it.pocket!=null?B().slots[it.pocket]?.c:it.cid;if(!cid)return;const [x,val]=st.dataset.zst.split(':'),k=skey(cid,x);if(S.status[k]===val)delete S.status[k];else S.status[k]=val;save();
   zoomRender();renderStage();renderStats();renderSlot();if(S.mode==='plan'){refreshTiles(cid);renderGridSummaryOnly()}return}
- const zd=e.target.closest('[data-zdel]');if(zd){const it=ZL.list[ZL.i];const b=B();if(zd.dataset.zdel==='pocket'){removeAt(b,[it.pocket]);ZL.list.splice(ZL.i,1);if(!ZL.list.length){$('#dlgZoom').close();return}ZL.i=Math.min(ZL.i,ZL.list.length-1);zoomRender()}else{unbindCard(it.cid);zoomRender()}return}
+ const zd=e.target.closest('[data-zdel]');if(zd){const it=ZL.list[ZL.i];const b=B();if(zd.dataset.zdel==='pocket'){$('#dlgZoom').close();removeAt(b,[it.pocket])}else{unbindCard(it.cid);zoomRender()}return}
  const gl=e.target.closest('[data-grload]');if(gl){const it=ZL.list[ZL.i];const cid=it.pocket!=null?B().slots[it.pocket]?.c:it.cid;const c=CARDS.get(cid);if(c)gradedPanel(c,gl.dataset.grload,true);return}
  const ad=e.target.closest('[data-zadd]');if(ad){const it=ZL.list[ZL.i];place(it.cid,undefined,ad.dataset.zadd);zoomRender();return}});
-$('#dlgZoom').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();zoomStep(-1)}if(e.key==='ArrowRight'){e.preventDefault();zoomStep(1)}});
+$('#dlgZoom').addEventListener('keydown',e=>{if(e.target.matches('input,textarea')){if(e.key==='Enter'&&e.target.id==='zMoveTo'){e.preventDefault();$('[data-zgo]').click()}return}if(e.key==='ArrowLeft'){e.preventDefault();zoomStep(-1)}if(e.key==='ArrowRight'){e.preventDefault();zoomStep(1)}});
 let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>B()&&renderStage(),200)});
 /* ---------- start ---------- */
 recoverState().then(()=>{initFS();renderSaveBar()});try{navigator.storage?.persisted?.().then(p=>{if(!p&&S.binders.some(b=>b.slots.some(filled)))navigator.storage.persist?.()})}catch(e){}
@@ -2088,12 +2343,13 @@ function regStateVersions(){for(const k of Object.keys(S.status)){const v=k.slic
 for(const b of S.binders)for(const x of b.slots||[])if(typeof x?.v==='string'&&x.v.startsWith('x.'))regX(x.v)}
 regStateVersions();
 if(!S.binders.length){const b={id:uid(),name:'My binder',mode:'custom',rows:3,cols:3,sheets:10,ds:true,slots:[],at:0,created:Date.now()};normalize(b);S.binders.push(b);S.cur=b.id;save()}
-applyTheme();render();if(S.mode==='plan')setMode('plan');
+if(S.mode!=='plan')S.mode='binders';applyTheme();render();navUI();if(S.mode==='plan')setMode('plan');
 loadSets().then(()=>{fillSetSelect($('#qset'),true);fillSetSelect($('#bSet'));if(S.mode==='plan')renderPlan()}).catch(()=>{$('#hint').insertAdjacentHTML('afterbegin',`<div class="empty-hint"><p><b>Can't reach the card sites from here.</b> If this page is open in a preview pane (like inside the Claude app), download the file and open it in Chrome, Edge or Firefox. Preview panes block outside websites. Otherwise, check your internet connection.</p></div>`)});
 setTimeout(loadErrors,1500);
 /* ---------- v24: accounts and cloud sync (Firebase). Binders stay on the device first; changes sync within a few seconds. ---------- */
 const FB_CFG={apiKey:'AIzaSyCWhuRmn-PF5dCzGPCGmMl6MuH4Dyf9JCU',authDomain:'binder-planner-c9afe.firebaseapp.com',projectId:'binder-planner-c9afe',storageBucket:'binder-planner-c9afe.firebasestorage.app',messagingSenderId:'1055017111713',appId:'1:1055017111713:web:feb6abca215954d630a0e0'};
-const SYNC_KEYS=['pref','img','fam','theme','cats','mpre','mpreDef','xov','chProg','grey','rimg']; // the Plan view's filters stay on each device
+const SYNC_KEYS=['pref','img','fam','theme','cats','mpre','mpreDef','xov','chProg','grey','rimg','shell','show','glow'];
+const LATER=new Set(['shell','show','glow']); // added in v27: a copy saved by an older version doesn't have them, which isn't the same as clearing them // the Plan view's filters stay on each device
 const UNAME=/^[a-z0-9_]{3,20}$/;
 let FBA=null,AUTH=null,FDB=null,USER=null,UNSUB=[],PUSHT=null,PUSHING=false,PUSHAGAIN=false,SYNCST='off',SYNCERR='',MKB=null,AUTHWAIT=null,ATTACHING=false,FBINIT=null,STB=null,TOOBIG=[];
 // What sync stores for a binder: everything except the page you're on, which each device keeps for itself
@@ -2127,9 +2383,9 @@ async function fbStart(){const F=await loadFBX();FBA??=F.initializeApp(FB_CFG);
  AUTHWAIT=new Promise(r=>{let first=true;F.onAuthStateChanged(AUTH,u=>{USER=u;if(first){first=false;r(u)}onAuth(u)})})}
 const fref=(...p)=>FBX.doc(FDB,'users',USER.uid,...p);
 const syncOK=()=>TOOBIG.length?setSync('error',`${TOOBIG.map(n=>`"${n}"`).join(', ')} ${TOOBIG.length===1?'is':'are'} too big to sync (over 900 KB), so ${TOOBIG.length===1?'it stays':'they stay'} on this device only. Everything else is synced.`):setSync('on');
-function setSync(st,err){SYNCST=st;SYNCERR=err?(err.message||String(err)):'';renderAcct()}
+function setSync(st,err){SYNCST=st;SYNCBUSY=st==='syncing';loadTick();SYNCERR=err?(err.message||String(err)):'';renderAcct()}
 function onAuth(u){if(!linked())return;if(u&&u.uid===S.sy.uid){if(!UNSUB.length&&!WBUSY&&!ATTACHING)startSync()}else{stopSync();setSync('signedout')}}
-function stopSync(){for(const f of UNSUB)try{f()}catch(e){}UNSUB=[];clearTimeout(PUSHT)}
+function stopSync(){for(const f of UNSUB)try{f()}catch(e){}UNSUB=[];clearTimeout(PUSHT);SYNCBUSY=false;loadTick()}
 function syncKick(){if(!linked()||SYNCST==='signedout')return;clearTimeout(PUSHT);PUSHT=setTimeout(()=>pushAll(),2500)}
 function pickSettings(){const o={};for(const k of SYNC_KEYS)if(S[k]!==undefined)o[k]=S[k];return o}
 const mkKey=()=>'sync:mk:'+(S.sy?.uid||'');
@@ -2139,17 +2395,17 @@ function saveMkb(){DB.set(mkKey(),MKB)}
    When both sides changed the same thing, the first one given wins. Order follows the account's copy, so devices settle on one version. */
 const stKey=()=>'sync:st:'+(S.sy?.uid||'');
 const normSet=o=>{const r={};for(const k of SYNC_KEYS)if(o&&o[k]!==undefined)r[k]=o[k];return r};
-function cleanSet(o){const r=normSet(obj(o));if(r.cats)r.cats=cleanCats(r.cats);if(r.mpre)r.mpre=cleanPresets(r.mpre);for(const k of['rimg','xov'])if(r[k])r[k]=obj(r[k]);return r}
+function cleanSet(o){const r=normSet(obj(o));if(r.cats)r.cats=cleanCats(r.cats);if(r.mpre)r.mpre=cleanPresets(r.mpre);for(const k of['rimg','xov'])if(r[k])r[k]=obj(r[k]);if(r.shell!==undefined&&r.shell!=='red')r.shell='match';if(r.show!==undefined){const w=obj(r.show);r.show={};for(const k in SHOWD)r.show[k]=typeof w[k]==='boolean'?w[k]:SHOWD[k]}if(r.glow!==undefined)r.glow=r.glow!==false;return r}
 function mergeSet(b,l,r){b=b||{};const J=JSON.stringify,out={};
  const pick=(bv,lv,rv)=>{const B=J(bv),L=J(lv),R=J(rv);return L===B?rv:lv};
  for(const k of SYNC_KEYS){let v;
   if(k==='cats'||k==='mpre'){if(!l[k]&&!r[k])continue;const M=a=>new Map(arr(a).map(x=>[x.id,x])),B=M(b[k]),L=M(l[k]),R=M(r[k]);v=[];
    for(const id of new Set([...R.keys(),...L.keys()])){const x=pick(B.get(id),L.get(id),R.get(id));if(x!==undefined)v.push(x)}}
   else if(k==='xov'||k==='rimg'){if(!l[k]&&!r[k])continue;const B=obj(b[k]),L=obj(l[k]),R=obj(r[k]);v={};for(const id of new Set([...Object.keys(R),...Object.keys(L)])){const x=pick(B[id],L[id],R[id]);if(x!==undefined)v[id]=x}}
-  else v=pick(b[k],l[k],r[k]);
+  else v=LATER.has(k)&&r[k]===undefined?l[k]:LATER.has(k)&&l[k]===undefined?r[k]:pick(b[k],l[k],r[k]);
   if(v!==undefined)out[k]=v}
  return out}
-function useSet(o){for(const k of SYNC_KEYS){if(o[k]!==undefined)S[k]=o[k];else if(k!=='cats')delete S[k]}applyTheme()}
+function useSet(o){for(const k of SYNC_KEYS){if(o[k]!==undefined)S[k]=o[k];else if(k!=='cats'&&!LATER.has(k))delete S[k]}applyTheme();applyShell()}
 function setSTB(o){STB=o;S.sy.sh=hstr(JSON.stringify(o));DB.set(stKey(),o)}
 async function pushSettings(){const cur=pickSettings(),sj=JSON.stringify(cur);if(S.sy.sh===hstr(sj))return false;const r=fref('data','settings');let m=cur;
  await FBX.runTransaction(FDB,async tx=>{m=cur;const s=await tx.get(r);const d=s.exists()?s.data():null;if(d?.j){try{m=mergeSet(STB,cur,cleanSet(JSON.parse(d.j)))}catch(e){}}tx.set(r,{j:JSON.stringify(m),at:Date.now()})});
@@ -2204,8 +2460,18 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* what hasn't reached the account yet */
 function unsynced(){if(!linked())return[];const l=S.binders.filter(b=>hstr(bj(b))!==S.sy.h[b.id]).map(b=>`"${b.name}"`);const m=MKB?.m||{};if(Object.keys(S.status).some(k=>m[k]!==S.status[k])||Object.keys(m).some(k=>!(k in S.status)))l.push('owned and wanted marks');if(hstr(JSON.stringify(pickSettings()))!==S.sy.sh)l.push('categories and settings');return l}
 async function flushSync(ms=8000){const end=Date.now()+ms;if(dirty)saveNow();clearTimeout(PUSHT);while(Date.now()<end&&unsynced().length){if(!AUTH||!USER||!MKB)break;await Promise.race([pushAll(),new Promise(r=>setTimeout(r,Math.max(0,end-Date.now())))]);if(SYNCST==='offline')break;if(SYNCST==='error'&&!PUSHING)break;await new Promise(r=>setTimeout(r,150))}return unsynced()}
+/* Another tab saved since this one last looked, and this one has changes too: combine them, pocket by pocket and mark by mark.
+   Only when both changed the very same thing does this tab's version win. */
+function takeOther(raw){const r=cleanState(JSON.parse(raw)),b=cleanState(JSON.parse(SEEN)),by=l=>new Map(l.map(x=>[x.id,x])),bm=by(b.binders),rm=by(r.binders),out=[];
+ for(const l of[...S.binders]){const B0=bm.get(l.id),R=rm.get(l.id);if(!R){if(!B0||bj(l)!==bj(B0))out.push(l);continue}
+  const lj=bj(l),rj=bj(R);if(lj!==rj){const m=merge3(B0?bj(B0):'{}',lj,rj);if(m)adopt(l.id,cleanBinder(m))}out.push(l)}
+ for(const R of r.binders)if(!S.binders.some(x=>x.id===R.id)){const B0=bm.get(R.id);if(!B0||bj(B0)!==bj(R))out.push(R)}
+ S.binders=out;if(!out.some(x=>x.id===S.cur)){S.cur=out[0]?.id||null;S.sel=null}
+ const mix=(bo,lo,ro)=>{bo=obj(bo);ro=obj(ro);for(const k of new Set([...Object.keys(bo),...Object.keys(ro)]))if(lo[k]===bo[k]&&ro[k]!==bo[k]){if(ro[k]===undefined)delete lo[k];else lo[k]=ro[k]}};
+ mix(b.status,S.status,r.status);mix(b.ownedAt,S.ownedAt??={},r.ownedAt);useSet(mergeSet(normSet(b),pickSettings(),normSet(r)));
+ if(S.sy&&S.sy.uid===r.sy?.uid){mix(b.sy?.rev,S.sy.rev??={},r.sy.rev);mix(b.sy?.h,S.sy.h??={},r.sy.h)}S._t=Math.max(S._t||0,r._t||0)}
 /* another tab saved: take its changes so this tab doesn't overwrite them. Each tab keeps its own page, selection and view. */
-addEventListener('storage',e=>{if(e.key!==LS||!e.newValue||dirty)return;let j;try{j=cleanState(JSON.parse(e.newValue))}catch(x){return}if((j._t||0)<=(S._t||0))return;
+addEventListener('storage',e=>{if(e.key!==LS||!e.newValue||dirty)return;let j;try{j=cleanState(JSON.parse(e.newValue))}catch(x){return}if((j._t||0)<=(S._t||0))return;SEEN=e.newValue;
  const own={cur:S.cur,sel:S.sel,mode:S.mode,tab:S.tab,view:S.view,filter:S.filter,plan:S.plan,split:S.split},old=S.binders,ids=new Set(j.binders.map(b=>b.id)),order=j.binders.map(b=>b.id),list=j.binders;delete j.binders;
  S=Object.assign(newState(),j,own,{binders:old.filter(b=>ids.has(b.id))});for(const b of list)adopt(b.id,b);S.binders.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));if(!S.binders.some(b=>b.id===S.cur)){S.cur=S.binders[0]?.id||null;S.sel=null}
  regStateVersions();applyTheme();if(linked()){loadBase();loadMkb();DB.get(stKey()).then(v=>{STB=v||STB});if(!AUTH)bootSync()}else{stopSync();renderAcct()}redraw();if(S.mode==='plan')renderPlan()});
@@ -2297,7 +2563,7 @@ $('#wBack').onclick=()=>{WSTEP='start';wRender()};$('#wClose').onclick=wClose;
 /* ---------- account box (Data & backup) and header status ---------- */
 const ago=t=>{if(!t)return'not yet';const s=(Date.now()-t)/1000;return s<60?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':new Date(t).toLocaleDateString()};
 function renderAcct(){const btn=$('#btnAcct');const st=linked()?SYNCST:'off';
- if(btn){btn.dataset.st=st;const lab={off:'Sign in to sync',on:'Synced',syncing:'Syncing…',offline:'Offline: changes will sync later',error:'Sync problem',signedout:'Signed out: sign in to sync'}[st];btn.title=btn.ariaLabel=lab+(linked()?` (@${S.sy.user})`:'');const l=btn.querySelector('.lab');if(l)l.textContent=linked()?'@'+S.sy.user:'Sign in'}
+ $('#tabYou').dataset.st=st;if(btn){btn.dataset.st=st;const lab={off:'Sign in to sync',on:'Synced',syncing:'Syncing…',offline:'Offline: changes will sync later',error:'Sync problem',signedout:'Signed out: sign in to sync'}[st];btn.title=btn.ariaLabel=lab+(linked()?` (@${S.sy.user})`:'');const l=btn.querySelector('.lab');if(l)l.textContent=linked()?'@'+S.sy.user:'Sign in'}
  const box=$('#acctBox');if(!box)return;
  if(!linked()){box.innerHTML=`<p style="margin:0">Not signed in. Your binders are only on this device.</p><div class="row"><button type="button" class="pri" data-acct="signup">Create an account</button><button type="button" data-acct="signin">Sign in</button></div>`;return}
  const msg={on:`Synced ${ago(S.sy.at)}`,syncing:'Syncing…',offline:'Offline. Changes are saved here and will sync when you\'re back online.',error:'Sync problem: '+esc(SYNCERR),signedout:'You\'re signed out on this device. Sign in again to keep syncing.',off:'Starting…'}[SYNCST]||'';
@@ -2312,7 +2578,7 @@ $('#dlgSettings').addEventListener('click',async e=>{const t=e.target.closest('[
   busy(true,'Signing out','Sending your last changes to your account…',.5);let left;try{left=await flushSync()}finally{busy(false)}
   const wipe=confirm('Also remove the binders from this device? Choose this on a shared computer.\n\n'+(left.length?`NOT SAVED TO YOUR ACCOUNT YET: ${left.slice(0,4).join(', ')}${left.length>4?` and ${left.length-4} more`:''}. If you press OK, those changes are lost. Press Cancel to keep everything on this device.`:'Everything is saved in your account. OK removes your binders, marks, snapshots and API keys from here. Cancel keeps them.'));
   stopSync();try{await fbInit();await FBX.signOut(AUTH)}catch(x){}
-  if(wipe){const keep={theme:S.theme,welcomed:1,seenVer:S.seenVer,iosHintOff:S.iosHintOff,schema:S.schema};clearTimeout(saveT);clearTimeout(fileT);FS=null;FS_OK=false;await DB.clearPersonal();BASE.clear();MKB=null;STB=null;S=Object.assign(newState(),keep);const b=blankBinder();S.binders=[b];S.cur=b.id;MS.clear();renderMsBar();S._snap=today()}
+  if(wipe){const keep={theme:S.theme,welcomed:1,seenVer:S.seenVer,iosHintOff:S.iosHintOff,schema:S.schema};clearTimeout(saveT);clearTimeout(fileT);FS=null;FS_OK=false;await DB.clearPersonal();BASE.clear();MKB=null;STB=null;SEEN=null;S=Object.assign(newState(),keep);const b=blankBinder();S.binders=[b];S.cur=b.id;MS.clear();renderMsBar();S._snap=today()}
   S.sy=null;TOOBIG=[];save();render();if(S.mode==='plan')setMode('plan');renderAcct();renderProf();toast(wipe?'Signed out and cleared this device':'Signed out. Your binders stay on this device.');return}
  if(a==='delete'){if(!confirm(`Delete the account @${S.sy.user} and every binder saved in it? The binders on this device stay. This can't be undone.`))return;
   try{busy(true,'Deleting your account','',.5);await fbInit();await AUTHWAIT;if(!USER)throw new Error('Sign in again first.');

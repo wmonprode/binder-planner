@@ -1,8 +1,25 @@
 {
- "version": 26,
+ "version": 27,
  "date": "2026-12-18",
- "title": "Profile files load again",
+ "title": "A new look",
  "notes": [
+  {
+   "v": 27,
+   "d": "2026-12-18",
+   "t": "A new look",
+   "n": [
+    "The whole app takes the color of the open binder, and turns red when none is open. Prefer it always bright red? Choose Pokédex red under You.",
+    "Page light: the colors of the cards on the page glow behind the binder through frosted glass, and change with every page. You can turn it off under You.",
+    "Cards pop out when you tap them: the shell splits open on clear glass with the card, its versions, your note and its prices. Move, Replace and Remove sit at the bottom.",
+    "The blue light flashes whenever something is loading, with lines that circle it differently every time.",
+    "On phones, the page buttons and Binder, Find, Plan and You sit at the bottom, within reach of your thumb.",
+    "All binders: a new page that lists every binder with its color. On a phone, tap Binder while a binder is open.",
+    "Every binder has a color. Yours got a starting color; change it in the binder's settings or under You.",
+    "Choose what shows on each card: owned tick, version badge, remove button and price. Prices on cards are off to begin with.",
+    "Menus are dark to match the new look. Light is still there under You, Panels and menus.",
+    "Fixed: removing a card from its enlarged view can be undone again, and two open tabs that save at the same moment now keep both changes."
+   ]
+  },
   {
    "v": 26,
    "d": "2026-12-18",
