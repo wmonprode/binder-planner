@@ -1,8 +1,22 @@
 {
- "version": 29,
- "date": "2026-12-18",
- "title": "Bigger cards, artist search and Back",
+ "version": 30,
+ "date": "2026-12-19",
+ "title": "Subsets that light up, Team Plasma and easier long lists",
  "notes": [
+  {
+   "v": 30,
+   "d": "2026-12-19",
+   "t": "Subsets that light up, Team Plasma and easier long lists",
+   "n": [
+    "Subsets & special cards now light up when your ticked sets have them, with how many cards each has. They're all on to begin with; tap one to hide it.",
+    "Only what I pick: starts with nothing, then shows just the subsets you choose.",
+    "New subset: Team Plasma. It goes by the marking on the card, so it finds the Pokémon, Trainers and Energy in any set.",
+    "Long lists on the Plan page: scroll up a little and the top bar, filter and sort slide back in, without losing your place. A button takes you to the top and then back to the card you were at.",
+    "Clearing the name filter, or closing Sets and filters on a phone, returns you to where you were. The search box in the Cards tab stays in view while you scroll the results.",
+    "The EX (Black & White, XY) button found nothing; fixed. Owner's, Dark and Light Pokémon no longer pick up Trainer cards such as Professor's Research.",
+    "Trial: Continue with Google now shows in the iPhone Home Screen app too. If it doesn't bring you back signed in, it says so with a code, and email sign-in still works."
+   ]
+  },
   {
    "v": 29,
    "d": "2026-12-18",
