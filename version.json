@@ -1,8 +1,19 @@
 {
- "version": 30,
+ "version": 31,
  "date": "2026-12-19",
- "title": "Subsets that light up, Team Plasma and easier long lists",
+ "title": "Drag a version into a pocket",
  "notes": [
+  {
+   "v": 31,
+   "d": "2026-12-19",
+   "t": "Drag a version into a pocket",
+   "n": [
+    "Grab a version (Normal, Reverse, Holo, a stamp) on the Plan page or in the Cards tab and drop it on a pocket to put exactly that version there. Dropping it on a pocket with the same card switches the version and keeps your note. A click still marks it as wanted or owned.",
+    "With the binder alongside on the Plan page, the scrollbar for the results is now at the edge of the results, not past the binder. Sets, results and binder each scroll on their own, and the top bar stays in view.",
+    "The mouse wheel over the binder still scrolls the results. Switching Binder alongside on or off keeps you at the same card.",
+    "Dropping a card into a binder with no saved empty pockets could put it in the first free pocket instead of the one you chose; fixed."
+   ]
+  },
   {
    "v": 30,
    "d": "2026-12-19",
