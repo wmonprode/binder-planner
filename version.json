@@ -17,6 +17,10 @@
     "Every binder has a color. Yours got a starting color; change it in the binder's settings or under You.",
     "Choose what shows on each card: owned tick, version badge, remove button and price. Prices on cards are off to begin with.",
     "Menus are dark to match the new look. Light is still there under You, Panels and menus.",
+    "Insert mode now works when you move a card that's already in the binder: the ones in between move over by one, with Undo. On a phone, the switch is next to Move. The switch could also show on while the setting was off; fixed.",
+    "Gen 3 reverse holos are listed once. The set logo printed on them made 934 cards show up a second time as \"Set logo stamp\", and a few energy and Cosmos holos were doubled too. Marks and pockets under the old name moved to the reverse holo.",
+    "Regional exclusives load again. TCGdex changed what it accepts, and some Japanese sets could also show another set's cards.",
+    "New pockets now pick holo over reverse holo, and reverse holo over non-holo. Versions are listed the other way up: non-holo, reverse holo, holo, each followed by its own promos. Pockets you already filled don't change. You can still pick reverse holo first under You.",
     "Fixed: removing a card from its enlarged view can be undone again, and two open tabs that save at the same moment now keep both changes."
    ]
   },
