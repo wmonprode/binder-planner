@@ -1,8 +1,21 @@
 {
- "version": 32,
+ "version": 33,
  "date": "2026-12-19",
- "title": "True reprints and Play! stamps",
+ "title": "Smoother Google sign-in",
  "notes": [
+  {
+   "v": 33,
+   "d": "2026-12-19",
+   "t": "Smoother Google sign-in",
+   "n": [
+    "Continue with Google now has a waiting screen. Going to another app for a two-step code and coming back no longer shows an error while the sign-in is still going.",
+    "If your phone closes the app while you're getting the code, it picks up where you left off. If Google's window gets lost, you can try again or use your email.",
+    "\"Your binders are only saved in this browser\" no longer shows while you're signed in, because your binders are in your account.",
+    "If syncing stops, because you got signed out or something can't be saved to your account, that spot now says so and has a button to fix it or see why.",
+    "Opening Binder settings no longer opens your phone's keyboard. Tap the name when you want to change it.",
+    "The rebuild preview now says why each card is removed: listed twice before, a different card with the same name, left out by your choices, or a card database that didn't answer. Versions show their names instead of codes."
+   ]
+  },
   {
    "v": 32,
    "d": "2026-12-19",

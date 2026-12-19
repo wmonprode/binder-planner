@@ -1,5 +1,5 @@
-// Binder Planner offline support (version 32). Pages come from the network first, so updates arrive straight away; the saved copy is used only offline.
-const CACHE='binder-planner-32';
+// Binder Planner offline support (version 33). Pages come from the network first, so updates arrive straight away; the saved copy is used only offline.
+const CACHE='binder-planner-33';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-64.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('binder-planner-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
