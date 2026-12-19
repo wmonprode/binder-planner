@@ -1,8 +1,23 @@
 {
- "version": 28,
+ "version": 29,
  "date": "2026-12-18",
- "title": "Promo versions listed once",
+ "title": "Bigger cards, artist search and Back",
  "notes": [
+  {
+   "v": 29,
+   "d": "2026-12-18",
+   "t": "Bigger cards, artist search and Back",
+   "n": [
+    "Enlarged cards are much bigger. On a computer the card fills the height of the window, with its details and buttons beside it. On phones it's about half again as wide.",
+    "Search by artist: type a name in the Cards tab, or in the filter on the Plan page. The Plan page can also search every set for what you typed.",
+    "Click a Pokémon's name, a set or an artist to see every matching card from every set. Tick sets while you're there to narrow it down.",
+    "Back returns to the search, filters and place you came from, step by step. Your browser's own Back and the swipe on a phone do the same.",
+    "Anything you look up this way can be saved as a category or made into a binder.",
+    "McDonald's cards from 2011 to 2016 no longer show a \"Box or blister version\" that never existed.",
+    "When a whole set has the same stamp on every card, it no longer shows up as a second version: McDonald's 2012, 2014 and 2021, and 30th Celebration.",
+    "Want and own marks and binder pockets saved on those extra copies moved to the real card."
+   ]
+  },
   {
    "v": 28,
    "d": "2026-12-18",
