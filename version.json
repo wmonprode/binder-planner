@@ -1,8 +1,20 @@
 {
- "version": 34,
- "date": "2026-12-19",
- "title": "Share links, folders and a better way to add cards",
+ "version": 35,
+ "date": "2026-12-20",
+ "title": "Japanese promos and exclusives",
  "notes": [
+  {
+   "v": 35,
+   "d": "2026-12-20",
+   "t": "Japanese promos and exclusives",
+   "n": [
+    "Japanese exclusives now include the promos: Pokémon Center, CoroCoro, McDonald's, tournament and movie cards from 1996 on, plus vending machine, VS and other cards only Japan got. That's over 1,000 more cards, like the poncho Pikachu cards.",
+    "What counts as exclusive: art English never had, or had only in another era, like old cards Japan reprinted years later.",
+    "New JP stamp switch under Regional exclusives, on by default: over 900 cards whose art is in English too, but with a stamp only Japan used, like Pokémon Card Gym, Pokémon Center or CoroCoro. Set logos don't count.",
+    "Each card says where it came from and which stamp it has, and links to its Bulbapedia page. The filter box on the Plan page searches that too: try \"Pokémon Center\".",
+    "Turn on Japanese under Sets to browse whole promo sets, like XY-P or BW-P. Most have a picture, shown from TCGplayer; for the rest you can add a picture link from the enlarged card."
+   ]
+  },
   {
    "v": 34,
    "d": "2026-12-19",
