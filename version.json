@@ -1,8 +1,21 @@
 {
- "version": 35,
+ "version": 36,
  "date": "2026-12-20",
- "title": "Japanese promos and exclusives",
+ "title": "Bug fixes",
  "notes": [
+  {
+   "v": 36,
+   "d": "2026-12-20",
+   "t": "Bug fixes",
+   "n": [
+    "Adding a card from the Plan page no longer replaces one by accident. On a phone, this happened after you cancelled Replace, or just looked at a card, and then pressed + Add. It now goes to the next empty pocket, unless you started with Replace.",
+    "Undo no longer overwrites a card you put in that pocket in the meantime.",
+    "Remove from binder now works for stamped and other special versions, and an empty Pokédex pocket can be removed.",
+    "Arrow keys only turn the pages of the binder you're looking at. With a shared binder open, they also turned pages in your own.",
+    "Japanese cards that haven't been compared with English ones yet say so and have a Check it now button, instead of staying on \"Checking…\".",
+    "Smaller fixes: the Plan page updates after you change a pocket from its details, and syncing no longer clears the password box when you delete an account."
+   ]
+  },
   {
    "v": 35,
    "d": "2026-12-20",
