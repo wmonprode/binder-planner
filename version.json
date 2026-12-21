@@ -1,8 +1,19 @@
 {
- "version": 37,
+ "version": 38,
  "date": "2026-12-20",
- "title": "Collection, card details and type colours",
+ "title": "Cards you have for now",
  "notes": [
+  {
+   "v": 38,
+   "d": "2026-12-20",
+   "t": "Cards you have for now",
+   "n": [
+    "Press Own on a different version of a card in a pocket (like the Normal when the pocket is planned as Reverse holo) and the pocket shows the one you have for now. The planned version stays as a greyed Goal tag, until you press Own on it.",
+    "Using a Japanese card until you find the English one? Open the pocket, press \"Have a different card here for now?\" and choose it. The pocket shows its picture, with the English card as the goal.",
+    "Press Want on another version in a pocket and that version becomes the pocket's goal.",
+    "Replacing a card with another version of the same card keeps its condition, date and price paid."
+   ]
+  },
   {
    "v": 37,
    "d": "2026-12-20",
