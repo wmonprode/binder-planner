@@ -1,8 +1,21 @@
 {
- "version": 36,
+ "version": 37,
  "date": "2026-12-20",
- "title": "Bug fixes",
+ "title": "Collection, card details and type colours",
  "notes": [
+  {
+   "v": 37,
+   "d": "2026-12-20",
+   "t": "Collection, card details and type colours",
+   "n": [
+    "Opening a card now colours the card view by the Pokémon's type, like green for Grass and red for Fire. Trainers keep your binder's colour.",
+    "Every pocket has boxes for Condition (NM to Damaged), Date bought, Price paid and Notes. Your old notes are in Notes.",
+    "New Collection, the fanned-cards tile on the Binders page: cards you own that aren't in a binder. Press + Collection on any card to add a copy. Collection copies can also be marked Graded, with the company and grade.",
+    "In the Collection, turn on Show cards in binders to see what you own in each binder. Each binder opens and closes, and has its own Show switch.",
+    "If you have the card somewhere else, the card view lists it under Other copies, like \"Pidgeotto δ · Reverse holo – Eras Binder, page 12\". The ↗ button takes you straight to it.",
+    "Undo now works on messages that pop up while a window is open."
+   ]
+  },
   {
    "v": 36,
    "d": "2026-12-20",
