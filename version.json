@@ -1,8 +1,26 @@
 {
- "version": 39,
+ "version": 40,
  "date": "2026-12-22",
- "title": "Chapters, themes and faster page turning",
+ "title": "Bug fixes and faster everywhere",
  "notes": [
+  {
+   "v": 40,
+   "d": "2026-12-22",
+   "t": "Bug fixes and faster everywhere",
+   "n": [
+    "Making a chapter from pages that aren't next to each other could put the wrong pages in it. It now holds exactly the pages you selected.",
+    "Move to page now lands on the page you typed. Moving a page to a later spot used to stop one page short, and nothing could be moved to the very last page.",
+    "In the page overview on a phone: the first tap after swiping to select pages counts, a fast swipe no longer skips pages, and the overview opens at the page you're on and keeps its place.",
+    "Undo now works after moving several cards, sorting a binder, emptying pockets and switching to your preferred versions. Undo after moving pages no longer says the binder has changed when it hasn't.",
+    "Plan with the binder beside it stays on the page you were on, and so does changing the page size or the width of the window.",
+    "Rebuilding a master set keeps each card's condition, date bought, price paid and the copy you have for now. Before, only notes were kept.",
+    "Loading a profile file with Add to my binders brings its Collection too. Use my account's binders now replaces this device's Collection and folders as well, instead of adding them to the account.",
+    "Editing chapters: moving one past another no longer says a chapter was removed, and Go to follows the pages you typed.",
+    "Faster: turning a page no longer saves your whole collection again, signed-in devices start quicker, Data & backup opens quicker, and long lists on the Plan page add cards as you scroll instead of starting over.",
+    "Turning pages quickly asks the card site for each card once instead of twice. On a very slow connection the app opens from its saved copy after 4 seconds.",
+    "Gem, pearl and metallic pages look the same, but no longer keep your phone busy while you're only looking at them."
+   ]
+  },
   {
    "v": 39,
    "d": "2026-12-22",
