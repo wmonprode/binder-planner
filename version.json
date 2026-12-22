@@ -1,8 +1,27 @@
 {
- "version": 38,
- "date": "2026-12-20",
- "title": "Cards you have for now",
+ "version": 39,
+ "date": "2026-12-22",
+ "title": "Chapters, themes and faster page turning",
  "notes": [
+  {
+   "v": 39,
+   "d": "2026-12-22",
+   "t": "Chapters, themes and faster page turning",
+   "n": [
+    "New arrows take you to the first page, or to the last page with cards. Tap the last-page arrow again to go to the very last page, even if it's empty. On a computer, Home and End do the same.",
+    "Page slider: drag along the bottom to flip through your binder, with the page number and chapter shown as you go. Tap anywhere on it to jump.",
+    "Chapters: name a run of pages, like Kanto for pages 1 to 20, and give it its own colour or theme. Jump to any chapter from the list above the binder. The slider shows each chapter's colour.",
+    "Page overview: the new grid button shows every page at once, with pockets coloured by card type. Press and hold a page to drag it somewhere else, and its cards move with it. Select several pages to move them together or make them a chapter.",
+    "Themes: 30 game version themes from Red to Scarlet and Violet, including gem, pearl and metallic finishes. Choose one for a whole binder or a single chapter. Plain keeps today's look.",
+    "Binder covers: choose an emblem and a cover colour for each binder in Binder settings, or let it follow the theme.",
+    "Cards you own that aren't in a binder now have a red ring and a No binder tag on the Plan page. Show: owned, not in a binder lists them, and the Collection tile counts them. Graded and sealed Collection copies don't count, and Collection copies can now be marked Sealed.",
+    "Search eBay: every card view has a link that searches eBay for that card by name, number and set.",
+    "Six more Arceus movie promos: the three Spiky-eared Pichu M and three Arceus cards from the 2009 Movie Random Pack. The PokéPark Forest cards are back together as one set, numbered 001 to 009, and cards you already placed move with them.",
+    "Japanese cards like PokéPark's Latias and Latios no longer go missing when you filter by Pokémon generation.",
+    "Fixed: the Melee! Pokémon Scramble cards showed each other's pictures, and Add the cards marked Own that aren't in a binder added cards a second time when they were in a pocket for now.",
+    "Friends who open your shared binders see your chapters and themes too."
+   ]
+  },
   {
    "v": 38,
    "d": "2026-12-20",

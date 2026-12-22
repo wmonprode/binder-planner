@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://wmonprode.github.io/binder-planner/ https://apis.google.com 'sha256-Wbbd6ml9fOoR63FSvQuTyrgkQAC0gnlOpLNkXGJWtPI=' 'sha256-L9zmT5J6YosOCLBVnccemdTebFYJQkgN/lvAucwAtEw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; frame-src https://binder-planner-c9afe.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://wmonprode.github.io/binder-planner/ https://apis.google.com 'sha256-Wbbd6ml9fOoR63FSvQuTyrgkQAC0gnlOpLNkXGJWtPI=' 'sha256-qAyzTmQHQ0GI9M/pAzPg+V6zadSyfbXGChywP32Lr5Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; frame-src https://binder-planner-c9afe.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b3142c">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,11 +86,11 @@ header.top{position:relative;color-scheme:dark;color:#fff;display:flex;flex-wrap
 .brand{display:flex;align-items:center;gap:13px;margin-right:4px}
 .brand h1{font-size:19px;font-weight:600;white-space:nowrap}
 .top .grow{flex:1}
-.top button,.key{background:var(--c2);border:0;border-radius:12px;color:#fff;font-weight:500;box-shadow:0 3px 0 var(--c3);min-height:42px;padding:6px 14px}
+.top button,.key{background:var(--c2);border:0;border-radius:12px;color:var(--onc2,#fff);font-weight:500;box-shadow:0 3px 0 var(--c3);min-height:42px;padding:6px 14px}
 .top button:hover,.key:hover{background:color-mix(in srgb,var(--c2),#fff 12%)}
 .top button:active,.key:active{transform:translateY(2px);box-shadow:0 1px 0 var(--c3)}
 .top button.new,.key.lite{background:#f6f7f7;color:#1b2024;box-shadow:0 3px 0 #bfc5c8;font-weight:600}.top button.new:hover,.key.lite:hover{background:#fff}
-.top select{background-color:var(--c2);color:#fff;border:0;border-radius:12px;min-height:42px;max-width:280px;font-weight:600;padding-left:14px;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%)}
+.top select{background-color:var(--c2);color:var(--onc2,#fff);border:0;border-radius:12px;min-height:42px;max-width:280px;font-weight:600;padding-left:14px;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%)}
 .pick{display:flex;gap:6px;align-items:center}
 .pick button{width:42px;padding:0}
 .seg{display:flex;background:var(--c3);border-radius:12px;padding:3px;gap:2px}
@@ -166,7 +166,7 @@ a.btnlink{display:inline-flex;align-items:center;border-radius:10px;background:l
 
 /* the open binder */
 .spread{--gap:clamp(5px,.8vw,9px);display:grid;gap:clamp(12px,1.8vw,24px);margin:0 auto;position:relative;padding-bottom:20px;
- max-width:max(calc((100vh - var(--top,200px) - 188px) / var(--rows) * .716 * var(--cols) * var(--nf) + var(--nf) * 82px), calc(var(--nf) * 300px))}
+ max-width:max(calc((100vh - var(--top,200px) - 188px - var(--slh,0px)) / var(--rows) * .716 * var(--cols) * var(--nf) + var(--nf) * 82px), calc(var(--nf) * 300px))}
 .face{border-radius:13px;padding:var(--gap);display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap);position:relative;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 1px 0 rgba(255,255,255,.30)}
 .face.blank{background:none;box-shadow:none;border:2px dashed rgba(255,255,255,.14)}
 .face .fl{position:absolute;bottom:0;left:0;right:0;transform:translateY(100%);text-align:center;font-size:12px;color:#cfd6da;padding-top:2px;font-family:var(--mono)}
@@ -504,7 +504,7 @@ html.wopen{overflow:hidden}
 .pfil{background:var(--panel);border:0;top:14px;max-height:calc(100vh - 28px)}
 .pmain{background:var(--panel)}
 .dock{background:none;border:0;top:14px;max-height:calc(100vh - 28px);padding:6px;margin:-6px}
-.dockhead{padding:0 0 10px}.dockhead select,.dockhead button{background-color:var(--c2);color:#fff;border:0;color-scheme:dark}
+.dockhead{padding:0 0 10px}.dockhead select,.dockhead button{background-color:var(--c2);color:var(--onc2,#fff);border:0;color-scheme:dark}
 .dock .dhint{margin:0 0 14px;color:#fff}.dock .stage{padding:12px}
 .psum{box-shadow:none;background:var(--soft);border:0}.psum b{font-weight:600}
 .pfil>details>summary,h3.sub,.msub,.rgrid thead th{text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);font-weight:600}
@@ -537,7 +537,7 @@ dialog.zoom::backdrop{background:rgba(8,10,13,.38);backdrop-filter:none;-webkit-
 .ztop{border-radius:28px 28px 16px 16px;box-shadow:0 3px 0 #fff,0 5px 0 rgba(0,0,0,.35)}.ztop .lens{width:34px;height:34px}
 .ztop b{flex:1;font:600 18px/1.2 var(--disp)}.ztop b small{font-size:14px;font-weight:500;margin-left:8px;opacity:.92}
 .zbot{border-radius:16px 16px 28px 28px;box-shadow:0 -3px 0 #fff,0 -5px 0 rgba(0,0,0,.35);justify-content:flex-end;gap:10px;padding:12px 16px 14px}.zbot:empty{display:none}
-.zcap button{background:var(--c2);border:0;border-radius:12px;color:#fff;font-weight:600;box-shadow:0 3px 0 var(--c3);min-height:44px;padding:6px 18px}.zcap button:hover{background:color-mix(in srgb,var(--c2),#fff 12%)}
+.zcap button{background:var(--c2);border:0;border-radius:12px;color:var(--onc2,#fff);font-weight:600;box-shadow:0 3px 0 var(--c3);min-height:44px;padding:6px 18px}.zcap button:hover{background:color-mix(in srgb,var(--c2),#fff 12%)}
 #zClose{width:44px;padding:0;box-shadow:none;font-size:17px}
 .zbody{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:8px;padding:14px 20px;min-height:0}
 .zstage{position:relative;display:grid;place-items:center;min-height:0}
@@ -589,9 +589,9 @@ dialog.zoom{--c2:color-mix(in srgb,var(--c),#000 27%);--c3:color-mix(in srgb,var
 .hcoll .cofan{width:30px;height:30px;color:var(--acc);margin:0 2px}
 dialog.coll{width:min(980px,96vw);max-width:none;height:min(860px,calc(100dvh - 24px));max-height:none;padding:0;overflow:hidden}
 dialog.coll[open]{display:flex;flex-direction:column}
-.cohead{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;background:var(--c);color:#fff}.cohead .cofan{fill:var(--c2);color:#fff}
+.cohead{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;background:var(--c);color:var(--onc,#fff)}.cohead .cofan{fill:var(--c2);color:#fff}
 .cohead h2{flex:1;margin:0;font:600 20px/1.2 var(--disp);color:#fff}.cohead h2 small{font-size:15px;font-weight:500;opacity:.9;margin-left:6px}
-#coClose{width:44px;min-height:44px;padding:0;border:0;border-radius:12px;background:var(--c2);color:#fff;font-size:17px;box-shadow:none}
+#coClose{width:44px;min-height:44px;padding:0;border:0;border-radius:12px;background:var(--c2);color:var(--onc2,#fff);font-size:17px;box-shadow:none}
 .cobody{overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 24px;flex:1}
 .cogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin:10px 0}
 .cot{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);text-align:left;min-height:0;color:var(--ink);font-weight:400;box-shadow:none}
@@ -633,11 +633,11 @@ dialog.coll[open]{display:flex;flex-direction:column}
  /* page keys sit within thumb reach, above the main buttons */
  .nav{position:fixed;left:0;right:0;bottom:calc(68px + var(--sab));z-index:30;flex-wrap:nowrap;gap:9px;padding:10px 14px 9px;background:color-mix(in srgb,var(--c) 74%,transparent);backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7)}
  .pager{flex:1;justify-content:space-between}.pager button{width:54px;min-height:48px}.nav .where{padding:0;font-size:16px;text-align:center;line-height:1.1}.where small{display:block;font-size:13px}
- #msBtn{min-height:48px;padding:0 14px}.pop>summary{min-height:48px}.nav .pop>summary{background:var(--c2);border:0;box-shadow:0 3px 0 var(--c3);color:#fff;padding:0 13px}.nav .pop>summary span{display:none}
+ #msBtn{min-height:48px;padding:0 14px}.pop>summary{min-height:48px}.nav .pop>summary{background:var(--c2);border:0;box-shadow:0 3px 0 var(--c3);color:var(--onc2,#fff);padding:0 13px}.nav .pop>summary span{display:none}
  .nav .pop .menu{width:calc(100vw - 28px);max-height:62dvh;overflow:auto;background:color-mix(in srgb,#15191d,var(--c) 18%)}.menu button,.menu select,.jump input{min-height:44px}
  body:not(.planmode):not(.home){--bars:136px}
  #tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;position:fixed;left:0;right:0;bottom:0;z-index:31;padding:6px 14px calc(10px + var(--sab));color-scheme:dark;background:color-mix(in srgb,var(--c) 74%,transparent);backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7)}
- #tabbar button{position:relative;display:flex;flex-direction:column;gap:2px;border:0;border-radius:12px;background:var(--c2);color:#fff;box-shadow:0 3px 0 var(--c3);min-height:50px;padding:4px 2px;font-size:13px;font-weight:600}#tabbar .ic{width:21px;height:21px}
+ #tabbar button{position:relative;display:flex;flex-direction:column;gap:2px;border:0;border-radius:12px;background:var(--c2);color:var(--onc2,#fff);box-shadow:0 3px 0 var(--c3);min-height:50px;padding:4px 2px;font-size:13px;font-weight:600}#tabbar .ic{width:21px;height:21px}
  #tabbar button[aria-current=page]{background:#f6f7f7;color:#1b2024;box-shadow:0 3px 0 #bfc5c8}
  #tabYou::after{content:'';position:absolute;top:7px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 2px var(--c2)}
  #tabYou[data-st=on]::after{background:#34c759}#tabYou[data-st=syncing]::after{background:#ffcc00}#tabYou[data-st=offline]::after,#tabYou[data-st=signedout]::after{background:#ff9f0a}#tabYou[data-st=error]::after{background:#ff6b62}#tabYou[data-st=off]::after{content:none}
@@ -720,7 +720,7 @@ dialog.coll[open]{display:flex;flex-direction:column}
 /* looking at a shared binder */
 .viewer{position:fixed;inset:0;z-index:45;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--c);color:#fff;color-scheme:dark}
 .vtop{display:flex;align-items:center;gap:14px;padding:calc(10px + var(--sat)) 14px 10px 20px}.vtop #vHead{flex:1;display:grid;line-height:1.3}.vtop b{font:600 19px/1.2 var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vtop small{font-size:14px}.vtop .lnk{min-height:0}
-.vtop>button,.vfoot button{background:var(--c2);border:0;border-radius:12px;color:#fff;font-weight:600;box-shadow:0 3px 0 var(--c3);min-height:44px}.vtop>button{width:46px;padding:0}
+.vtop>button,.vfoot button{background:var(--c2);border:0;border-radius:12px;color:var(--onc2,#fff);font-weight:600;box-shadow:0 3px 0 var(--c3);min-height:44px}.vtop>button{width:46px;padding:0}
 #vBody{overflow-y:auto;overscroll-behavior:contain;padding:8px 22px 22px}.vst{background:color-mix(in srgb,#0d1013,var(--c) 14%);border-radius:20px;box-shadow:0 0 0 6px var(--rim);padding:14px;max-width:calc(28px + max(calc((100vh - var(--top,26px) - 188px)/var(--rows)*.716*var(--cols)*var(--nf) + var(--nf)*82px),calc(var(--nf)*300px)));margin:0 auto}.vst .spread{margin:0 auto}.viewer .pk.empty{cursor:default}.viewer .own{pointer-events:none}
 .vlist,.vmsg{background:color-mix(in srgb,#101316,var(--c) 16%);border-radius:20px;box-shadow:0 0 0 6px var(--rim);padding:18px;max-width:1000px;margin:0 auto;color:var(--ink)}.vmsg{max-width:440px;margin-top:8vh;text-align:center}.vadd{margin-bottom:13px}
 .vfoot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;padding:10px 16px calc(12px + var(--sab))}.vfoot .where{font:600 17px var(--disp);padding:0 8px;min-width:120px;text-align:center}.vacts{display:flex;gap:9px}#vCopy{background:#f6f7f7;color:#1b2024;box-shadow:0 3px 0 #bfc5c8}
@@ -743,6 +743,156 @@ dialog.zoom.vw .tg td:first-child::after{content:none}
  .plan.picking .ptools #pq{flex:1 1 100%;order:-1;min-height:48px;font-size:17px}}
 .plan.picking :is(#pMake,#pErr,#pshow,.ptools .pop,.psum,#pstatus,.ptools .tgl){display:none!important}
 @media(max-width:350px){#tabbar button{font-size:11.5px}}
+/* ---------- v39: first and last page arrows, page slider, chapter list ---------- */
+.pager .pend{width:44px}
+.pager button:disabled{opacity:.38;cursor:default;transform:none}
+.pslide{flex:1 1 100%;position:relative;height:30px;touch-action:none;cursor:pointer;margin:2px 0 -2px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;outline:none}
+.pstrack{position:absolute;left:15px;right:15px;top:12px;height:6px;border-radius:3px;background:var(--psbg,rgba(255,255,255,.18));box-shadow:inset 0 0 0 1px rgba(0,0,0,.28)}
+.psthumb{position:absolute;top:1px;left:calc(15px + (100% - 30px) * var(--p,0));width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 0 0 7px var(--pc,#23282b);transition:left .12s}
+.psthumb::before{content:'';position:absolute;inset:-8px}
+.pslide.drag .psthumb{transition:none;transform:scale(1.12)}
+.pslide:focus-visible .psthumb{outline:3px solid var(--glow,#fff);outline-offset:2px}
+.psbub{position:absolute;bottom:calc(100% + 6px);left:calc(15px + (100% - 30px) * var(--p,0));transform:translateX(-50%);background:#15191d;color:#fff;border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.25;white-space:nowrap;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.45);pointer-events:none;z-index:5}
+.psbub b{display:block;font-weight:600}
+.psbub span{display:block;opacity:.8;font-size:12px}
+body.hasSlide .spread{--slh:34px}
+.chbar{margin:0 auto 8px;width:max-content;max-width:100%}
+.chbar>summary{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;background:rgba(10,13,16,.52);color:#fff;font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.chbar>summary::after{content:'▾';opacity:.7;margin-left:2px}
+.chbar>summary span{max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chdot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.chbar .menu{min-width:240px;left:50%;transform:translateX(-50%);max-height:min(60vh,420px);overflow:auto}
+.chbar .menu button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;min-height:44px}
+.chbar .menu button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chbar .menu button small{opacity:.7;font-variant-numeric:tabular-nums}
+.chbar .menu button[aria-current]{background:rgba(255,255,255,.1)}
+.chbar .menu .chedit{border-top:1px solid rgba(255,255,255,.12)}
+@media(max-width:760px){
+ /* phone, with a slider: the page keys get the whole first row; slider, Mark and Options share the second */
+ body.hasSlide .nav{flex-wrap:wrap!important;row-gap:6px!important}
+ body.hasSlide .nav .pager{flex:1 1 100%;order:0}
+ body.hasSlide .nav .pslide{flex:1 1 auto;order:1;min-width:120px;margin:0}
+ body.hasSlide #msBtn{order:2}
+ body.hasSlide #navMore{order:3}
+ .pager .pend{width:46px}
+ .nav .where{color:var(--onc,#fff)}
+ body.hasSlide:not(.planmode):not(.home){--bars:192px}
+}
+/* chapter editor */
+.chrows{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.chrow{border:1px solid var(--line2);border-radius:14px;padding:10px 12px;margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.chtop{display:flex;align-items:center;gap:8px}
+.chtop input{flex:1;min-width:0;font-weight:600}
+.chdel{width:44px;min-height:44px;padding:0;font-size:22px;line-height:1}
+.chpg{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chpg label,dialog .chth{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px}
+.chpg input{width:4.6em}
+
+.chth select{flex:1;min-width:0}
+.chtn{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chtn>span{font-size:14px;opacity:.8}
+.sws i.none{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.35) 6px 8px)}
+/* page overview */
+#ovBtn{min-height:44px;width:48px;padding:0;border-radius:12px;background:#23282b;border:0;box-shadow:0 3px 0 #0b0d0e;color:#fff}
+.ovdlg{width:min(1100px,96vw);max-width:none;height:min(92dvh,900px);padding:0;display:flex;flex-direction:column}
+.ovdlg:not([open]){display:none}
+.ovhead{display:flex;align-items:center;gap:8px;padding:12px 16px 4px}
+.ovhead h2{margin:0}
+.ovhead .sp{flex:1}
+.ovhead button{min-height:44px}
+.ovhint{margin:0 16px 6px}
+.ovgrid{flex:1;overflow:auto;padding:4px 16px 90px;overscroll-behavior:contain}
+.ovsec{margin:0 0 14px}
+.ovsec>.ovpages{content-visibility:auto;contain-intrinsic-size:auto 220px}
+.ovsec.shut>.ovpages{display:none}
+.ovch{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:4px 6px;margin:0 0 6px;background:none;border:0;border-bottom:1px solid var(--line2);border-radius:0;color:var(--ink);font-weight:600;text-align:left}
+.ovch span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ovch small{opacity:.7;font-weight:500}
+button.ovch::before{content:'▾';opacity:.7;width:14px;transition:transform .15s}
+.ovsec.shut button.ovch::before{transform:rotate(-90deg)}
+.ovch.plain{color:var(--mute)}
+.ovpages{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.ot{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 6px 4px;min-height:0;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line2);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;color:var(--ink)}
+.ovgrid.selmode .ot{touch-action:pan-y}
+.ot b{font-size:12px;font-weight:600;opacity:.85}
+.otg{display:grid;grid-template-columns:repeat(var(--k),1fr);gap:2px;width:100%;aspect-ratio:calc(var(--k) * .716) / var(--r)}
+.otg i{border-radius:2px;background:rgba(255,255,255,.12)}
+.otg i.t0{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.otg .tG{background:#3a7d1e}.otg .tR{background:#b8361a}.otg .tW{background:#1f63b5}.otg .tL{background:#c9a400}.otg .tP{background:#7b3b9c}.otg .tF{background:#8c4a1c}
+.otg .tD{background:#34404a}.otg .tM{background:#7d8a94}.otg .tY{background:#b03a7a}.otg .tN{background:#7a6514}.otg .tC{background:#8b9096}.otg .tT{background:#c3c7cc}.otg .tE{background:#e0b83a}.otg .tU{background:#5c6166}
+.ot.on{outline:3px solid var(--glow,#fff);outline-offset:1px;background:rgba(255,255,255,.12)}
+.ovgrid.selmode .ot::after{content:'';position:absolute;top:4px;right:4px;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff;background:rgba(0,0,0,.35)}
+.ovgrid.selmode .ot.on::after{background:var(--own,#4ade80) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%2306240f' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/100% no-repeat}
+.ot.lifted{opacity:.25}
+.ot.dropL::before,.ot.dropR::before{content:'';position:absolute;top:2px;bottom:2px;width:4px;border-radius:2px;background:var(--glow,#fff);box-shadow:0 0 8px var(--glow,#fff)}
+.ot.dropL::before{left:-8px}.ot.dropR::before{right:-8px}
+.ovghost{position:fixed;left:0;top:0;z-index:100;pointer-events:none;opacity:.92;transform-origin:center;box-shadow:0 12px 30px rgba(0,0,0,.5);background:var(--panel,#222)}
+.ovghost[data-n]::after{content:attr(data-n);position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;border-radius:11px;background:var(--yel,#ffcb05);color:#1d1600;font:700 13px/22px var(--disp,inherit);text-align:center}
+.ovbar{position:absolute;left:12px;right:12px;bottom:calc(12px + var(--sab,0px));display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#15191d,var(--c) 22%);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.ovbar b{margin-right:auto}
+.ovbar button,.ovbar select{min-height:44px}
+.ovmv{display:flex!important;align-items:center;gap:6px;color:var(--ink)!important;white-space:nowrap;font-size:14px!important}
+.ovmv input{width:4.6em!important;flex:none}
+@media(max-width:760px){
+ .ovdlg{width:100vw;height:100dvh;max-height:none;border-radius:0}
+ .ovhead #ovChap span{display:none}
+ .ovpages{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+}
+@media(max-width:370px){
+ .pager .pend{width:40px}
+ body.hasSlide .nav .pager button:not(.pend),.pager button:not(.pend){width:44px}
+ body.hasSlide #msBtn span{display:none}
+ body.hasSlide #msBtn{padding:0 13px}
+ body.hasSlide .nav .pslide{min-width:60px}
+ .nav .where{font-size:15px}
+}
+/* ---------- v39: binder themes. Each themed page re-declares the shades mixed from --c, so everything inside follows it. ---------- */
+.face[data-th],.face[data-tn]{--c2:color-mix(in srgb,var(--c),#000 27%);--c3:color-mix(in srgb,var(--c),#000 48%)}
+.face[data-th]{background:color-mix(in srgb,var(--c) 34%,rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,rgba(255,255,255,.3)),inset 0 1px 0 rgba(255,255,255,.35)}
+.face[data-tn]{background:color-mix(in srgb,var(--tn) 34%,rgba(255,255,255,.04))}
+.face[data-th][data-tn]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tn) 55%,rgba(255,255,255,.3)),inset 0 1px 0 rgba(255,255,255,.35)}
+.face[data-fx]>*{position:relative;z-index:1}
+.face[data-fx]>.fl{position:absolute}
+/* fades: top colour to bottom colour */
+.face[data-fx=fade]{background:linear-gradient(180deg,color-mix(in srgb,var(--ft) 70%,transparent),color-mix(in srgb,var(--c) 55%,transparent))}
+/* gem: angled light and dark bands like cut facets, with a glint now and then */
+.face[data-fx=gem]{background:repeating-linear-gradient(118deg,rgba(255,255,255,.11) 0 22px,transparent 22px 46px),repeating-linear-gradient(62deg,rgba(0,0,0,.12) 0 26px,transparent 26px 52px),linear-gradient(160deg,color-mix(in srgb,var(--c) 48%,rgba(255,255,255,.1)),color-mix(in srgb,var(--c) 26%,rgba(0,0,0,.1)))}
+.face[data-th=diamond]{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.55) 0 1.5px,transparent 2.5px) 0 0/58px 61px,radial-gradient(circle at 70% 64%,rgba(255,255,255,.45) 0 1px,transparent 2px) 0 0/47px 53px,repeating-linear-gradient(118deg,rgba(255,255,255,.11) 0 22px,transparent 22px 46px),repeating-linear-gradient(62deg,rgba(0,0,0,.1) 0 26px,transparent 26px 52px),color-mix(in srgb,var(--c) 40%,rgba(255,255,255,.06))}
+/* pearl: a soft sheen between pink, blue and white */
+.face[data-fx=pearl]{background:conic-gradient(from 210deg at 30% 30%,rgba(246,213,227,.42),rgba(214,230,247,.42),rgba(255,255,255,.42),rgba(246,213,227,.42)),color-mix(in srgb,var(--c) 30%,rgba(255,255,255,.05))}
+/* metallic: a brushed sheen */
+.face[data-fx=metal]{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 3px),linear-gradient(160deg,rgba(255,255,255,.2),transparent 40%,rgba(255,255,255,.1) 75%,transparent),color-mix(in srgb,var(--c) 38%,rgba(255,255,255,.04))}
+.face[data-fx=gem]::after,.face[data-fx=pearl]::after,.face[data-fx=metal]::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.26) 50%,transparent 58%);background-size:260% 100%;background-position:160% 0;animation:thglint 7s ease-in-out infinite}
+.face[data-fx=pearl]::after{background:linear-gradient(105deg,transparent 35%,rgba(255,230,245,.22) 45%,rgba(220,235,255,.22) 55%,transparent 65%);background-size:260% 100%;animation-duration:9s}
+.face[data-fx=metal]::after{animation-duration:11s;opacity:.7}
+@keyframes thglint{0%,72%{background-position:160% 0}100%{background-position:-60% 0}}
+body.paused .face::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.face::after{animation:none!important}}
+/* light themes: dark text on the page, and on the app bars when the colour is light */
+.face[data-light] .pk.empty .pn{color:rgba(255,255,255,.78)}
+/* cover: emblem on the spine in the binder list, emblem picker, any-colour swatch */
+.hb .sp{display:grid;place-items:center}
+.ic.spem{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;opacity:.92;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));margin-left:5px}
+.ems{display:flex;flex-wrap:wrap;gap:4px}
+.ems button{width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--line2);color:var(--ink)}
+.ems button .ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+.ems button[aria-checked=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px light-dark(#1b2024,#fff)}
+.emno{font-size:11px;opacity:.75}
+.sws i.thc{display:grid;place-items:center}
+.sws i.thc b{font-size:12px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.swx{display:block!important;position:relative;width:44px;height:44px;cursor:pointer}
+.swx input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0;border:0}
+.swx i{width:34px;height:34px;margin:5px;border-radius:10px;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);pointer-events:none}
+.swx i.on{box-shadow:0 0 0 2px var(--panel),0 0 0 5px light-dark(#1b2024,#fff)}
+/* v39: owned cards with no binder: red ring and tag on the Plan page, a line in the card view, a count on the Binders page */
+:root{--nob:#e0313c}
+.pt.has.nob .ptimg{box-shadow:0 0 0 3px var(--nob)!important}
+.nobt{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:var(--nob);color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em;border-radius:6px;padding:2px 7px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}
+.nobl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:12px 0 0;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--nob) 70%,transparent);background:color-mix(in srgb,var(--nob) 14%,transparent)}
+.nobl b{flex:1 1 100%}
+.nobl span{flex:1;font-size:13.5px;opacity:.85}
+.nobl button{min-height:40px}
+.nobn{color:#ff7b84;font-weight:600}
 </style>
 </head>
 <body>
@@ -756,7 +906,7 @@ dialog.zoom.vw .tg td:first-child::after{content:none}
  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .4-8A6 6 0 0 0 6.3 9.2 4.7 4.7 0 0 0 7 18.5z"/></symbol>
  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
  <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
- <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+ <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol><symbol id="i-em-star" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z"/></symbol><symbol id="i-em-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5L5.5 13.5h5.5l-1 8 8-11h-5.5z"/></symbol><symbol id="i-em-leaf" viewBox="0 0 24 24"><path d="M5 19.5C5 10.5 11 4.5 20 4.5c0 9-6 15-15 15z"/><path d="M5 19.5l8-8"/></symbol><symbol id="i-em-flame" viewBox="0 0 24 24"><path d="M12 2.8c1.2 3.4 5.8 5.6 5.8 11a5.8 5.8 0 0 1-11.6 0c0-2.9 1.5-4.4 2.6-5.7.4 1.7 1.2 2.6 2.2 2.9C10.6 8.6 11 5.7 12 2.8z"/></symbol><symbol id="i-em-drop" viewBox="0 0 24 24"><path d="M12 3c2.6 4 6 7.4 6 11.4a6 6 0 0 1-12 0C6 10.4 9.4 7 12 3z"/></symbol><symbol id="i-em-moon" viewBox="0 0 24 24"><path d="M15.5 3.5a8.6 8.6 0 1 0 5 12.6 7 7 0 0 1-5-12.6z"/></symbol><symbol id="i-em-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol><symbol id="i-em-gem" viewBox="0 0 24 24"><path d="M6.5 4h11l3.5 5-9 11-9-11z"/><path d="M3 9h18M9.5 4L12 9l2.5-5M12 9v11"/></symbol><symbol id="i-em-pearl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="9.4" cy="9.4" r="1.7"/></symbol><symbol id="i-em-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8v6c0 4.9-3.3 8-7.5 9.2C7.8 19.8 4.5 16.7 4.5 11.8v-6z"/><path d="M12 7.5v9M8 11.5h8"/></symbol><symbol id="i-first" viewBox="0 0 24 24"><path d="M17 18l-6-6 6-6M7 6v12"/></symbol><symbol id="i-last" viewBox="0 0 24 24"><path d="M7 18l6-6-6-6M17 6v12"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></symbol>
  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
  <symbol id="i-home" viewBox="0 0 24 24"><rect x="3.500" y="4" width="4.500" height="16" rx="1"/><rect x="9.800" y="4" width="4.500" height="16" rx="1"/><path d="M16.700 5.200l3-.8 3.200 14.800-3 .8z"/></symbol>
  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500zM4 20.500A2.500 2.500 0 0 0 6.500 21H20v-3"/></symbol>
@@ -788,7 +938,7 @@ dialog.zoom.vw .tg td:first-child::after{content:none}
   <canvas class="glow" width="64" height="64" aria-hidden="true"></canvas><canvas class="glow" width="64" height="64" aria-hidden="true"></canvas>
   <div class="tools" id="tools">
     <label class="jump"><span>Go to page</span><input id="jump" type="number" min="1" inputmode="numeric" placeholder="#" aria-label="Go to page"></label>
-    <button type="button" class="statbtn" data-ownall="1" title="Mark many cards owned or not owned at once"><svg class="ic" aria-hidden="true"><use href="#i-mark"/></svg>Mark owned / not owned</button><button type="button" class="statbtn" data-charts="1"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Price charts</button>
+    <button type="button" class="statbtn" data-ownall="1" title="Mark many cards owned or not owned at once"><svg class="ic" aria-hidden="true"><use href="#i-mark"/></svg>Mark owned / not owned</button><button type="button" class="statbtn" data-charts="1"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Price charts</button><button type="button" class="statbtn" data-chapters="1" title="Name runs of pages and give them their own colour or theme"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Chapters</button>
     <span class="sp"></span>
     <select id="viewSel" aria-label="View"><option value="spread">Two pages</option><option value="single">One page</option></select>
     <select id="filterSel" aria-label="Highlight"><option value="all">Show all</option><option value="missing">Highlight missing</option><option value="owned">Highlight owned</option></select>
@@ -796,10 +946,12 @@ dialog.zoom.vw .tg td:first-child::after{content:none}
     <button type="button" class="statbtn" id="sideBtn" aria-expanded="false" title="Add cards, browse error cards and see pocket details beside the binder"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg>Add cards</button>
   </div>
   <div id="msBar" class="msbar" hidden></div>
+  <details class="pop chbar" id="chbar" hidden><summary id="chCur" title="Chapters"></summary><div class="menu" id="chList"></div></details>
   <div id="spread" class="spread"></div>
   <div class="foot"><div class="stats" id="stats"></div>
   <div class="nav">
-    <div class="pager"><button id="prev" aria-label="Previous pages" title="Previous pages (←)"><svg class="ic"><use href="#i-l"/></svg></button><span class="where" id="where"></span><button id="next" aria-label="Next pages" title="Next pages (→)"><svg class="ic"><use href="#i-r"/></svg></button></div>
+    <div class="pager"><button id="first" class="pend" aria-label="First page" title="First page (Home)"><svg class="ic"><use href="#i-first"/></svg></button><button id="prev" aria-label="Previous pages" title="Previous pages (←)"><svg class="ic"><use href="#i-l"/></svg></button><span class="where" id="where"></span><button id="next" aria-label="Next pages" title="Next pages (→)"><svg class="ic"><use href="#i-r"/></svg></button><button id="last" class="pend" aria-label="Last page with cards" title="Last page with cards (End)"><svg class="ic"><use href="#i-last"/></svg></button></div>
+    <button type="button" id="ovBtn" title="See every page at once, move pages and make chapters" aria-label="Page overview"><svg class="ic"><use href="#i-grid"/></svg></button>
     <button type="button" id="msBtn" aria-pressed="false" title="Choose several cards, then mark, move or empty them together. Or hold Ctrl/Cmd and click pockets; Shift-click selects a range, even across pages"><svg class="ic"><use href="#i-mark"/></svg><span>Mark</span></button>
     <details class="pop" id="navMore"><summary title="Options" aria-label="Options"><svg class="ic"><use href="#i-more"/></svg><span>Options</span></summary>
       <div class="menu">
@@ -815,6 +967,7 @@ dialog.zoom.vw .tg td:first-child::after{content:none}
         <button type="button" id="addSheet" class="ghost" style="justify-content:flex-start" title="Adds one more sheet (two pages when double-sided) at the end of this binder"><svg class="ic"><use href="#i-plus"/></svg>Add a sheet at the end</button>
       </div>
     </details>
+    <div id="pslide" class="pslide" role="slider" tabindex="0" aria-label="Page" aria-valuemin="1" hidden><div class="pstrack"></div><div class="psthumb"></div><div class="psbub" aria-hidden="true" hidden></div></div>
   </div></div>
   <div id="dragNav" class="dragnav" hidden><div class="dz" data-flip="-1">◀ Hover here for previous pages</div><div class="dz" data-flip="1">Hover here for next pages ▶</div></div>
   <div id="dropEnd" class="dropend" hidden>Drop here to move them onto new pages after your last card</div>
@@ -893,7 +1046,7 @@ dialog.zoom.vw .tg td:first-child::after{content:none}
       <button type="button" id="pFilt" class="phoneonly" aria-expanded="false"><svg class="ic"><use href="#i-sliders"/></svg>Sets and filters</button>
       <input id="pq" type="search" placeholder="Filter by name or artist" aria-label="Filter by name or artist">
       <select id="psort" aria-label="Sort"><option value="set">Sort: set (oldest first)</option><option value="setnew">Sort: set (newest first)</option><option value="setdex">Sort: set, then Pokédex</option><option value="setname">Sort: set, then name</option><option value="dex">Sort: Pokédex number</option><option value="name">Sort: name</option><option value="price">Sort: price (high to low)</option></select>
-      <select id="pshow" aria-label="Show"><option value="all">Show: everything</option><option value="plan">Show: my list (wanted + owned)</option><option value="want">Show: still needed</option><option value="have">Show: owned</option><option value="none">Show: not marked yet</option></select>
+      <select id="pshow" aria-label="Show"><option value="all">Show: everything</option><option value="plan">Show: my list (wanted + owned)</option><option value="want">Show: still needed</option><option value="have">Show: owned</option><option value="nob">Show: owned, not in a binder</option><option value="none">Show: not marked yet</option></select>
       <details class="pop"><summary><svg class="ic"><use href="#i-sliders"/></svg><span>Options</span></summary>
         <div class="menu">
           <label><input type="checkbox" id="pexp"><span>One tile per version<small>Normal, reverse, 1st Edition… each get their own tile</small></span></label>
@@ -934,7 +1087,9 @@ dialog.zoom.vw .tg td:first-child::after{content:none}
 <dialog id="dlgBinder"><form method="dialog" id="fBinder">
   <h2 id="dlgTitle" tabindex="-1" autofocus>New binder</h2>
   <label>Name <input id="bName" required maxlength="60"></label>
-  <div><span class="small mute" id="bColL">Color. The app takes this color while the binder is open.</span><div class="sws" id="bCol" role="radiogroup" aria-labelledby="bColL"></div></div>
+  <label>Theme <select id="bTh"></select></label>
+  <div><span class="small mute" id="bColL">Cover color. The app takes this color while the binder is open.</span><div class="sws" id="bCol" role="radiogroup" aria-labelledby="bColL"></div></div>
+  <div><span class="small mute" id="bEmL">Emblem, shown on the cover in your binder list</span><div class="ems" id="bEm" role="radiogroup" aria-labelledby="bEmL"></div></div>
   <div id="bFoldBox" class="cols"><label>Folder <select id="bFold"></select></label><input id="bFoldN" maxlength="60" placeholder="Folder name" aria-label="New folder name" hidden></div>
   <div class="modes" id="modeBox">
     <label><input type="radio" name="mode" value="custom" checked> Custom / themed</label>
@@ -1029,6 +1184,21 @@ dialog.zoom.vw .tg td:first-child::after{content:none}
     </div>
   </div>
   <div class="dfoot"><button value="cancel">Close</button></div>
+</form></dialog>
+
+<dialog id="dlgOverview" class="ovdlg" aria-label="Page overview">
+  <div class="ovhead"><h2>Pages</h2><span class="sp"></span><button type="button" id="ovChap" title="Name runs of pages and give them their own colour or theme"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span>Chapters</span></button><button type="button" id="ovSel" aria-pressed="false">Select</button><button type="button" id="ovClose" class="pri">Done</button></div>
+  <p class="small mute ovhint" id="ovHint">Tap a page to open it. Press and hold a page, then drag it to move it with its cards.</p>
+  <div id="ovGrid" class="ovgrid"></div>
+  <div id="ovBar" class="ovbar" hidden></div>
+</dialog>
+
+<dialog id="dlgChapter" aria-label="Chapters"><form method="dialog">
+  <h2>Chapters</h2>
+  <p class="small mute" style="margin:0">Name a run of pages, like Kanto for pages 1 to 20, and give it its own colour or theme. Chapters show in the list above the binder and as colours on the page slider.</p>
+  <div id="chRows" class="chrows"></div>
+  <button type="button" id="chAdd"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add chapter</button>
+  <div class="dfoot"><button value="cancel" autofocus>Done</button></div>
 </form></dialog>
 
 <dialog id="dlgSettings" aria-label="You"><form method="dialog">
@@ -1156,11 +1326,11 @@ const SWS=[['Red','#b3142c'],['Orange','#94480f'],['Gold','#7a5c00'],['Green','#
 const C_HOME='#b3142c',C_LOUD='#d4102e',HEXC=/^#[0-9a-f]{6}$/i,GENC=[0,0,2,3,5,8,7,1,6,4];
 // A binder without a colour of its own gets one from its name ("Gen 3") or its ID, the same on every device
 const autoCol=b=>{const g=/\bgen(?:eration)?\s*([1-9])\b/i.exec(b.name||'');if(g)return SWS[GENC[+g[1]]][1];let h=7;for(const c of String(b.id))h=(h*31+c.charCodeAt(0))>>>0;return SWS[1+h%8][1]};
-const binCol=b=>b&&HEXC.test(b.color||'')?b.color:b?autoCol(b):C_HOME;
+const binCol=b=>b&&HEXC.test(b.color||'')?b.color:b?themeOf(b.th)?.c||autoCol(b):C_HOME;
 const newCol=()=>{const used=new Set(S.binders.map(binCol));return(SWS.slice(1).find(x=>!used.has(x[1]))||SWS[3])[1]};
 function glowCol(c){const [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;let h=0;if(d)h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;return`hsl(${Math.round(h*60)} ${d<.12?30:92}% 80%)`}
-function applyShell(tryCol){const inB=!HOME&&(S.mode!=='plan'||!$('#dock').hidden),c=tryCol||(VIEW?VIEW.color:S.shell==='red'?C_LOUD:inB?binCol(B()):C_HOME),st=document.documentElement.style;
- if(st.getPropertyValue('--c')===c)return;st.setProperty('--c',c);st.setProperty('--glow',glowCol(c));$('meta[name=theme-color]').content=c}
+function applyShell(tryCol){const inB=!HOME&&(S.mode!=='plan'||!$('#dock').hidden),c=tryCol||(VIEW?VIEW.color:S.shell==='red'?C_LOUD:inB?curCol(B()):C_HOME),st=document.documentElement.style;
+ if(st.getPropertyValue('--c')===c)return;st.setProperty('--c',c);st.setProperty('--onc',inkOn(c));st.setProperty('--onc2',inkOn(mixBlack(c,.27)));st.setProperty('--glow',glowCol(c));$('meta[name=theme-color]').content=c}
 function renderSws(el,cur,pick){el.innerHTML=SWS.map(([n,c])=>`<button type="button" role="radio" aria-checked="${c===cur}" aria-label="${n}" title="${n}" data-sw="${c}"><i style="background:${c}"></i></button>`).join('');el.onclick=e=>{const t=e.target.closest('[data-sw]');if(!t)return;for(const x of el.children)x.setAttribute('aria-checked',x===t);pick(t.dataset.sw)}}
 /* ---------- what shows on each card: each person's own setting ---------- */
 const SHOWD={tick:true,ver:true,del:true,price:false},SHOWL={tick:'Owned tick',ver:'Version badge',del:'Remove button',price:'Price'},SH=k=>S.show?.[k]??SHOWD[k];
@@ -1173,6 +1343,32 @@ VAR.auto='Best available';
 const VBASE={first:-2,shadowless:-1,normal:0,wpromo:3,reverse:10,pokeball:11,masterball:12,holo:20,error:90,custom:91,auto:92},VXT={normal:5,reverse:15,holo:25};
 const vrank=v=>VBASE[v]??VXT[String(v).split('.')[1]]??30,byRank=(a,b)=>vrank(a)-vrank(b);
 const VORD=Object.keys(VAR).sort(byRank);
+/* ---------- v39: binder themes. One entry per theme: add a theme by adding a line. ----------
+   c: the theme's colour (pages, app bars, slider). fx: gem | pearl | metal | fade. top: a fade's top colour (c is the bottom). em: default emblem.
+   r: region, in order of the region's debut generation. Later batches add pattern and frame styles. */
+const THEMES=[
+ {id:'red',n:'Red',r:'Kanto',c:'#cc1f2f',em:'flame'},{id:'blue',n:'Blue',r:'Kanto',c:'#2a55c8',em:'drop'},{id:'green',n:'Green',r:'Kanto',c:'#2c8538',em:'leaf'},
+ {id:'yellow',n:'Yellow',r:'Kanto',c:'#f2c200',em:'bolt'},{id:'firered',n:'FireRed',r:'Kanto',c:'#f0602a',em:'flame'},{id:'leafgreen',n:'LeafGreen',r:'Kanto',c:'#7cc85a',em:'leaf'},
+ {id:'gold',n:'Gold',r:'Johto',c:'#c9a227',fx:'metal',em:'sun'},{id:'silver',n:'Silver',r:'Johto',c:'#a7b0ba',fx:'metal',em:'moon'},{id:'crystal',n:'Crystal',r:'Johto',c:'#7fd3e6',fx:'gem',em:'gem'},
+ {id:'ruby',n:'Ruby',r:'Hoenn',c:'#a5122e',fx:'gem',em:'gem'},{id:'sapphire',n:'Sapphire',r:'Hoenn',c:'#1d3f9e',fx:'gem',em:'gem'},{id:'emerald',n:'Emerald',r:'Hoenn',c:'#0b875a',fx:'gem',em:'gem'},
+ {id:'diamond',n:'Diamond',r:'Sinnoh',c:'#b9d6f2',fx:'gem',em:'gem'},{id:'pearl',n:'Pearl',r:'Sinnoh',c:'#f0d6e0',fx:'pearl',em:'pearl'},{id:'platinum',n:'Platinum',r:'Sinnoh',c:'#8f969c',fx:'metal',em:'shield'},
+ {id:'black',n:'Black',r:'Unova',c:'#2b2d31',em:'bolt'},{id:'white',n:'White',r:'Unova',c:'#ecebe6',em:'flame'},
+ {id:'black-2',n:'Black 2',r:'Unova',c:'#e8751a',top:'#1f1f22',fx:'fade',em:'flame'},{id:'white-2',n:'White 2',r:'Unova',c:'#1e90ff',top:'#f4f4f2',fx:'fade',em:'bolt'},
+ {id:'x',n:'X',r:'Kalos',c:'#183a8c',em:'star'},{id:'y',n:'Y',r:'Kalos',c:'#8e1330',em:'star'},{id:'legends-z-a',n:'Legends: Z-A',r:'Kalos',c:'#3ccf6e',em:'shield'},
+ {id:'sun',n:'Sun',r:'Alola',c:'#f28c28',em:'sun'},{id:'moon',n:'Moon',r:'Alola',c:'#5b4fb3',em:'moon'},
+ {id:'ultra-sun',n:'Ultra Sun',r:'Alola',c:'#f28c28',top:'#111214',fx:'fade',em:'sun'},{id:'ultra-moon',n:'Ultra Moon',r:'Alola',c:'#5b4fb3',top:'#111214',fx:'fade',em:'moon'},
+ {id:'sword',n:'Sword',r:'Galar',c:'#3fb6e6',em:'shield'},{id:'shield',n:'Shield',r:'Galar',c:'#c2185b',em:'shield'},
+ {id:'scarlet',n:'Scarlet',r:'Paldea',c:'#d9392c',em:'star'},{id:'violet',n:'Violet',r:'Paldea',c:'#7d3cc8',em:'star'}];
+const THMAP=new Map(THEMES.map(t=>[t.id,t]));
+const themeOf=id=>id&&THMAP.get(id)||null;
+// Original emblems (drawn in the icon sprite as #i-em-<id>)
+const EMBLEMS=[['star','Star'],['bolt','Bolt'],['leaf','Leaf'],['flame','Flame'],['drop','Drop'],['moon','Moon'],['sun','Sun'],['gem','Gem'],['pearl','Pearl'],['shield','Shield']];
+// Text on a colour: white, or near-black when that reads better (WCAG relative luminance)
+function lumOf(hex){const n=parseInt(String(hex).slice(1),16);if(!Number.isFinite(n))return 0;const f=c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)}
+const INK='#1b1b1f',INKL=lumOf(INK);
+function inkOn(hex){const L=lumOf(hex),w=1.05/(L+.05),d=(L+.05)/(INKL+.05);return d>w?INK:'#fff'}
+// a colour mixed toward black (k = 0..1), as CSS color-mix does for --c2
+function mixBlack(hex,k){const n=parseInt(String(hex).slice(1),16);if(!Number.isFinite(n))return hex;return'#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.round(v*(1-k)).toString(16).padStart(2,'0')).join('')}
 // Evolution families: FAM[dex-1] = familyFirstDex*100 + stage rank (built from Pokémon Showdown data).
 const FAM=[100,101,102,400,401,402,700,701,702,1000,1001,1002,1300,1301,1302,1600,1601,1602,1900,1901,2100,2101,2300,2301,2501,2502,2700,2701,2900,2901,2902,3200,3201,3202,3501,3502,3700,3701,3901,3902,4100,4101,4300,4301,4302,4600,4601,4800,4801,5000,5001,5200,5201,5400,5401,5600,5601,5800,5801,6000,6001,6002,6300,6301,6302,6600,6601,6602,6900,6901,6902,7200,7201,7400,7401,7402,7700,7701,7900,7901,8100,8101,8300,8400,8401,8600,8601,8800,8801,9000,9001,9200,9201,9202,9500,9600,9601,9800,9801,10000,10001,10200,10201,10400,10401,10601,10602,10800,10900,10901,11100,11101,11301,11400,11500,11600,11601,11800,11801,12000,12001,12201,12300,12401,12501,12601,12700,12800,12900,12901,13100,13200,13300,13301,13302,13303,13700,13800,13801,14000,14001,14200,14301,14400,14500,14600,14700,14701,14702,15000,15100,15200,15201,15202,15500,15501,15502,15800,15801,15802,16100,16101,16300,16301,16500,16501,16700,16701,4102,17000,17001,2500,3500,3900,17500,17501,17700,17701,17900,17901,17902,4303,18301,18302,18501,6003,18700,18701,18702,19000,19100,19101,19300,19400,19401,13304,13305,19800,7902,20000,20100,20201,20300,20400,20401,20600,20700,9501,20900,20901,21100,12301,21300,21400,21500,21600,21601,21800,21801,22000,22001,22200,22300,22301,22500,22601,22700,22800,22801,11602,23100,23101,13701,23400,23500,10600,10603,12400,12500,12600,24100,11302,24300,24400,24500,24600,24601,24602,24900,25000,25100,25200,25201,25202,25500,25501,25502,25800,25801,25802,26100,26101,26300,26301,26500,26501,26503,26502,26504,27000,27001,27002,27300,27301,27302,27600,27601,27800,27801,28000,28001,28002,28300,28301,28500,28501,28700,28701,28702,29000,29001,29002,29300,29301,29302,29600,29601,18300,29900,30000,30001,30200,30300,30400,30401,30402,30700,30701,30900,30901,31100,31200,31300,31400,31501,31600,31601,31800,31801,32000,32001,32200,32201,32400,32500,32501,32700,32800,32801,32802,33100,33101,33300,33301,33500,33600,33700,33800,33900,33901,34100,34101,34300,34301,34500,34501,34700,34701,34900,34901,35100,35200,35300,35301,35500,35501,35700,35801,35900,20200,36100,36101,36300,36301,36302,36600,36601,36602,36900,37000,37100,37101,37102,37400,37401,37402,37700,37800,37900,38000,38100,38200,38300,38400,38500,38600,38700,38701,38702,39000,39001,39002,39300,39301,39302,39600,39601,39602,39900,39901,40100,40101,40300,40301,40302,31500,31502,40800,40801,41000,41001,41200,41201,41202,41500,41501,41700,41800,41801,42000,42001,42200,42201,19001,42500,42501,42700,42701,20001,19801,43100,43101,35800,43400,43401,43600,43601,18500,12200,11300,44100,44200,44300,44301,44302,14300,44700,44701,44900,44901,45100,45101,45300,45301,45500,45600,45601,22600,45900,45901,21501,8102,10801,11102,11401,12502,12602,17502,19301,13306,13307,20701,22002,13702,28003,29901,35502,36102,47900,48000,48100,48200,48300,48400,48500,48600,48700,48800,48900,49000,49100,49200,49300,49400,49500,49501,49502,49800,49801,49802,50100,50101,50102,50400,50401,50600,50601,50602,50900,50901,51100,51101,51300,51301,51500,51501,51700,51701,51900,51901,51902,52200,52201,52400,52401,52402,52700,52701,52900,52901,53100,53200,53201,53202,53500,53501,53502,53800,53900,54000,54001,54002,54300,54301,54302,54600,54601,54800,54801,55000,55100,55101,55102,55400,55401,55600,55700,55701,55900,55901,56100,56200,56201,56400,56401,56600,56601,56800,56801,57000,57001,57200,57201,57400,57401,57402,57700,57701,57702,58000,58001,58200,58201,58202,58500,58501,58700,58800,58801,59000,59001,59200,59201,59400,59500,59501,59700,59701,59900,59901,59902,60200,60201,60202,60500,60501,60700,60701,60702,61000,61001,61002,61300,61301,61500,61600,61601,61800,61900,61901,62100,62200,62201,62400,62401,62600,62700,62701,62900,62901,63100,63200,63300,63301,63302,63600,63601,63800,63900,64000,64100,64200,64300,64400,64500,64600,64700,64800,64900,65000,65001,65002,65300,65301,65302,65600,65601,65602,65900,65901,66100,66101,66102,66400,66401,66402,66700,66701,66900,66901,66902,67200,67201,67400,67401,67600,67700,67701,67900,67901,67902,68200,68201,68400,68401,68600,68601,68800,68801,69000,69001,69200,69201,69400,69401,69600,69601,69800,69801,13308,70100,70200,70300,70400,70401,70402,70700,70800,70801,71000,71001,71200,71201,71400,71401,71600,71700,71800,71900,72000,72100,72200,72201,72202,72500,72501,72502,72800,72801,72802,73100,73101,73102,73400,73401,73600,73601,73602,73900,73901,74100,74200,74201,74400,74401,74600,74700,74701,74900,74901,75100,75101,75300,75301,75500,75501,75700,75701,75900,75901,76100,76101,76102,76400,76500,76600,76700,76701,76900,76901,77100,77200,77201,77400,77500,77600,77700,77800,77900,78000,78100,78200,78201,78202,78500,78600,78700,78800,78900,78901,78902,78903,79300,79400,79500,79600,79700,79800,79900,80000,80100,80200,80300,80301,80500,80600,80700,80800,80900,81000,81001,81002,81300,81301,81302,81600,81601,81602,81900,81901,82100,82101,82102,82400,82401,82402,82700,82701,82900,82901,83100,83101,83300,83301,83500,83501,83700,83701,83702,84000,84001,84002,84300,84301,84500,84600,84601,84800,84801,85000,85001,85200,85201,85400,85401,85600,85601,85602,85900,85901,85902,26302,5202,22201,8301,12202,56202,86800,86801,87000,87100,87200,87201,87400,87500,87600,87700,87800,87801,88000,88100,88200,88300,88400,88500,88501,88502,88800,88900,89000,89100,89101,89300,89400,89500,89600,89700,89800,23401,12302,21602,55001,21502,21101,90500,90600,90601,90602,90900,90901,90902,91200,91201,91202,91500,91501,91700,91701,91900,91901,92100,92101,92102,92400,92401,92600,92601,92800,92801,92802,93100,93200,93201,93202,93500,93501,93502,93800,93801,94000,94001,94200,94201,94400,94401,94600,94601,94800,94801,95000,95100,95101,95300,95301,95500,95501,95700,95701,95702,96000,96001,96200,96300,96301,96500,96501,96700,96800,96900,96901,97100,97101,97300,97400,97401,97600,97700,97800,5602,19402,20301,20601,62402,98400,98500,98600,98700,98800,98900,99000,99100,99200,99300,99400,99500,99600,99601,99602,99900,99901,100100,100200,100300,100400,100500,100600,100700,100800,100900,101000,84003,101200,101201,101400,101500,101600,101700,88401,84004,102000,102100,102200,102300,102400,102500];
 const famKey=d=>d>=1&&d<=FAM.length?FAM[d-1]:d*100;
@@ -1192,7 +1388,10 @@ const SPEC={'nidoran-f':'Nidoran♀','nidoran-m':'Nidoran♂','mr-mime':'Mr. Mim
 const newState=()=>({ownedAt:{},pday:{},chProg:true,ins:false,split:true,img:'tdx',pref:'rev',fam:false,binders:[],cur:null,key:'',status:{},cats:[],mode:'binders',plan:{sets:[],series:[],gens:[],types:['Pokémon','Trainer','Energy'],q:'',sort:'set',show:'all',exp:false,cat:null,rg:{en:true,ja:false,zh:false},rsets:[],rser:[],xr:[],xst:true,xtags:false},view:innerWidth<760?'single':'spread',filter:'all',grey:true,tab:'cards',side:false});let S=newState();
 /* ---------- v25: one check for every binder that comes in (saved copy, file, snapshot, sync and, later, shared).
    A well-formed binder passes through unchanged, so nothing is re-synced because of it. ---------- */
-const MAXSHEETS=5000,MAXSLOTS=160000;
+const MAXSHEETS=5000,MAXSLOTS=160000,MAXCH=200;
+// v39: the type saved on a pocket, for the type-colour overview (no card data needed). Kept here: cleanSlot runs while this file loads.
+const TYS=new Set(['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Fairy','Dragon','Colorless','Trainer','Energy']);
+const IDRX=/^[a-z0-9-]{1,32}$/;
 const plainText=(v,n)=>String(v).replace(/[<>"`]/g,'').slice(0,n);
 const intIn=(v,a,z,d)=>{const n=typeof v==='number'?v:typeof v==='string'&&/^\d+$/.test(v)?+v:NaN;return Number.isInteger(n)&&n>=a&&n<=z?n:d};
 function cleanSlot(s){if(!s||typeof s!=='object'||Array.isArray(s))return null;const o={};
@@ -1201,15 +1400,28 @@ function cleanSlot(s){if(!s||typeof s!=='object'||Array.isArray(s))return null;c
   else if(k==='d'){const n=intIn(v,1,9999,0);if(n)o.d=n}
   else if(k==='s'){o.s=Array.isArray(v)?v.filter(x=>typeof x==='string').map(x=>plainText(x,4)).slice(0,12):[]}
   else if(k==='at'){if(Number.isFinite(v))o.at=v}
+  else if(k==='ty'){if(TYS.has(v))o.ty=v}
   else if(typeof v==='string')o[k]=v.slice(0,20000);else if(typeof v==='number'||typeof v==='boolean'||v===null)o[k]=v}
  return o}
+// v39: chapters are named runs of pages, saved as a JSON string so an older app (which drops arrays) keeps them untouched.
+// Takes the string, or a list. No overlaps: a later chapter starts after the one before it. Page numbers are clipped to the binder when drawn, not here.
+function cleanChapters(v){let l=v;if(typeof v==='string'){try{l=JSON.parse(v)}catch(e){return[]}}if(!Array.isArray(l))return[];
+ const o=[],seen=new Set(),hx=x=>HEXC.test(x||'')?String(x).toLowerCase():'',id=x=>typeof x==='string'&&IDRX.test(x)?x:'';
+ for(const x of l.slice(0,MAXCH)){if(!x||typeof x!=='object'||Array.isArray(x))continue;const a=intIn(x.a,1,2*MAXSHEETS,0),z=intIn(x.z,1,2*MAXSHEETS,0);if(!a||z<a)continue;
+  const k=plainText(x.id||'c'+Math.random().toString(36).slice(2,10),24).replace(/[^\w-]/g,'')||'c'+Math.random().toString(36).slice(2,10);if(seen.has(k))continue;seen.add(k);
+  o.push({id:k,n:String(x.n??'Chapter').replace(/[<>]/g,'').slice(0,60)||'Chapter',a,z,th:id(x.th),tn:hx(x.tn)})}
+ o.sort((p,q)=>p.a-q.a);for(let i=1;i<o.length;i++)if(o[i].a<=o[i-1].z)o[i].a=o[i-1].z+1;
+ return o.filter(c=>c.a<=c.z)}
 function cleanBinder(b){if(!b||typeof b!=='object'||!Array.isArray(b.slots)||(typeof b.id!=='string'&&typeof b.id!=='number'))return null;const o={};
  for(const k of Object.keys(b)){const v=b[k];if(k==='__proto__')continue;
   if(k==='id')o.id=plainText(v,120).replace(/[\/]/g,'-')||'b'+Math.random().toString(36).slice(2,9);else if(k==='name')o.name=String(v??'Binder').slice(0,200);
   else if(k==='rows'||k==='cols')o[k]=intIn(v,1,4,3);else if(k==='color'){if(HEXC.test(v))o.color=v.toLowerCase()}else if(k==='sheets')o.sheets=intIn(v,1,MAXSHEETS,1);
   else if(k==='slots')o.slots=v.slice(0,MAXSLOTS).map(cleanSlot);else if(k==='ds')o.ds=!!v;else if(k==='at')o.at=intIn(v,0,1e6,0);
   else if(k==='mode')o.mode=['custom','master','dex','cat'].includes(v)?v:'custom';else if(k==='tpl')o.tpl=typeof v==='string'&&/^vx\w{0,12}$/.test(v)?v:'';
-  else if(k==='meta')o.meta=v&&typeof v==='object'&&!Array.isArray(v)?v:{};else if(typeof v==='string')o[k]=v.slice(0,20000);else if(typeof v==='number'||typeof v==='boolean'||v===null)o[k]=v}
+  else if(k==='meta')o.meta=v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+  else if(k==='th'||k==='em'){if(typeof v==='string'&&IDRX.test(v))o[k]=v}
+  else if(k==='ch'){const c=cleanChapters(v);if(c.length)o.ch=JSON.stringify(c)}
+  else if(typeof v==='string')o[k]=v.slice(0,20000);else if(typeof v==='number'||typeof v==='boolean'||v===null)o[k]=v}
  o.name??='Binder';o.rows??=3;o.cols??=3;o.sheets??=1;o.mode??='custom';return o}
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},arr=v=>Array.isArray(v)?v:[];
 function cleanMarks(m){const o={};for(const [k,v] of Object.entries(obj(m)))if(v==='h'||v==='w')o[plainText(k,320)]=v;return o}
@@ -1241,7 +1453,7 @@ function setOwn(s,val){if(s.c){const k=skey(s.c,vkey(s));if(val){S.status[k]='h'
 for(const b of S.binders)for(const s of b.slots||[])if(s?.c&&s.o){S.status[skey(s.c,vkey(s))]='h';delete s.o}
 const MS=new Set();let MSMODE=false,MSANCHOR=null,DRAG=null,flipT=null;
 function syncOwnedAt(){S.ownedAt??={};const now=Date.now();for(const k in S.status)if(S.status[k]==='h'&&!S.ownedAt[k])S.ownedAt[k]=now;for(const k in S.ownedAt)if(S.status[k]!=='h')delete S.ownedAt[k]}
-let saveT,dirty=false;function save(){dirty=true;clearTimeout(saveT);saveT=setTimeout(saveNow,150)}
+let saveT,dirty=false,HMEMO=null;function save(){dirty=true;HMEMO=null;clearTimeout(saveT);saveT=setTimeout(saveNow,150)}
 // Writes both copies. _t says which copy is newer if one of them couldn't be written.
 function persist(){fixVers();try{const cur=localStorage.getItem(LS);if(cur&&SEEN&&cur!==SEEN){takeOther(cur);setTimeout(()=>redraw())}}catch(e){console.warn('combine',e)}
   S._t=Math.max(Date.now(),(S._t||0)+1);syncOwnedAt();const json=JSON.stringify(S);let ok=true;try{localStorage.setItem(LS,json);SEEN=json}catch(e){ok=false}return{json,ok,p:DB.set('state',{t:S._t,json})}}
@@ -1348,9 +1560,17 @@ function oldStamp(set,p){if(/^mcd1[1-6]$/.test(set)&&p[2]==='box'&&!p[3]&&!p[4])
 /* Marks and pockets saved under the old name move to the reverse holo. Owned wins over wanted, and the earliest date is kept. */
 function oldVer(c,v){if(typeof v!=='string'||!v.startsWith('x.')||typeof c!=='string')return null;const p=v.split('.'),set=c.slice(0,c.lastIndexOf('-'));if(set==='sv5'&&v==='x.normal..poke-ball-league.')return'normal'; // up to v33 a Battle Box League card was taken for a stamped one
  return g3rev(set,p[1],p[2],p[3],p[4])?'reverse':playE(set,p[1],p[3])?xkey(playE(set,p[1],p[3])):oldStamp(set,p)}
+// v39: the PokéPark Forest cards went back to their own set. Marks, pockets and Collection copies saved under the old ids move (fixVers).
+function jxMove(id){return({'ja:PCG-P-044':'ja:PPF-001','ja:PCG-P-047':'ja:PPF-002','ja:PCG-P-048':'ja:PPF-003','ja:PCG-P-043':'ja:PPF-004','ja:PCG-P-045':'ja:PPF-006','ja:PCG-P-046':'ja:PPF-007','ja:PCG-P-040':'ja:PPF-008','ja:PCG-P-050':'ja:PPF-009'})[id]}   // a function, so it works even if a save runs before this file has loaded
 function fixVers(){const st=S.status||{},oa=S.ownedAt||{};let n=0;
+ // v39: cards that changed id: marks, dates, pockets (planned and held for now) and Collection copies
+ {const mv=jxMove;
+  for(const k of Object.keys(st)){const i=k.indexOf('|'),to=mv(k.slice(0,i));if(!to)continue;const nk=to+k.slice(i);if(!st[nk]||st[k]==='h')st[nk]=st[k];delete st[k];if(oa[k]){oa[nk]=Math.min(oa[nk]||Infinity,oa[k]);delete oa[k]}n++}
+  for(const b of S.binders)for(const s of b.slots||[]){if(s?.c&&mv(s.c)){s.c=mv(s.c);n++}if(s?.hc&&mv(s.hc)){s.hc=mv(s.hc);n++}}
+  for(const e of arr(S.coll))if(e?.c&&mv(e.c)){e.c=mv(e.c);n++}}
  for(const k in st){const i=k.indexOf('|'),c=k.slice(0,i),v=oldVer(c,k.slice(i+1));if(!v)continue;const nk=skey(c,v);if(!st[nk]||st[k]==='h')st[nk]=st[k];delete st[k];if(oa[k]){oa[nk]=Math.min(oa[nk]||Infinity,oa[k]);delete oa[k]}n++}
- for(const b of S.binders)for(const s of b.slots||[]){const v=s?.c&&oldVer(s.c,s.v);if(v){s.v=v;n++}}return n}
+ for(const b of S.binders)for(const s of b.slots||[]){const v=s?.c&&oldVer(s.c,s.v);if(v){s.v=v;n++}const h=s?.hv&&oldVer(s.hc||s.c,s.hv);if(h){s.hv=h;n++}}
+ for(const e of arr(S.coll)){const v=e?.c&&e.v&&oldVer(e.c,e.v);if(v){e.v=v;n++}}return n}
 /* A special foil that is the only holo (or only non-holo) of its card, when the price list already shows that version: one card, so one entry */
 function twinX(c){const r=tdxInfo(c),o=new Set();for(const h of r?.hx||[]){if(!c.pv?.includes(h))continue;const f=r.vd.filter(e=>e.t===h&&e.f&&!e.st.length&&!e.sz);if(f.length===1)o.add(xkey(f[0]))}return o}
 const tdxInfo=c=>c?TDXD.get(c.set)?.get(nn(c.num)):null;
@@ -1512,7 +1732,9 @@ const errByKey=k=>ERRS?.find(e=>e.k===k);
 
 /* Pokédex names */
 let SPECIES=null;
-async function loadSpecies(){if(SPECIES)return SPECIES;SPECIES=await cached('species',30*DAY,async()=>{const j=await getJSON('https://pokeapi.co/api/v2/pokemon-species?limit=2000');const o={};for(const r of j.results){const id=+r.url.match(/\/(\d+)\/?$/)[1];o[id]=SPEC[r.name]||r.name.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')}return o}).catch(()=>({}));return SPECIES}
+let SPFAIL=0;
+// v39: a list that didn't load is kept as {} (callers can read it) but asked for again after a minute
+async function loadSpecies(){if(SPECIES&&!(SPFAIL&&Date.now()-SPFAIL>60000))return SPECIES;SPECIES=await cached('species',30*DAY,async()=>{const j=await getJSON('https://pokeapi.co/api/v2/pokemon-species?limit=2000');const o={};for(const r of j.results){const id=+r.url.match(/\/(\d+)\/?$/)[1];o[id]=SPEC[r.name]||r.name.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')}return o}).catch(()=>null);if(SPECIES)SPFAIL=0;else{SPECIES={};SPFAIL=Date.now()}return SPECIES}
 const sprite=n=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${n}.png`;
 
 /* ---------- binder model ---------- */
@@ -1587,7 +1809,7 @@ $('#bFold').onchange=e=>{const n=e.target.value==='+';$('#bFoldN').hidden=!n;if(
 const ICO=(n,c='')=>`<svg class="ic${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const binCount=b=>{const n=b.slots.filter(filled);return[n.length,n.filter(isOwn).length]};
 const binSub=b=>{const[n,o]=binCount(b);return(n?`${n.toLocaleString()} cards, ${o.toLocaleString()} owned`:`Empty · ${cap(b).toLocaleString()} pockets`)+(shareOf(b)?' · Shared':'')};
-const spine=b=>`<span class="sp" style="background:${binCol(b)}" aria-hidden="true"></span>`;
+const spine=b=>{const c=binCol(b),em=b.em||themeOf(b.th)?.em;return`<span class="sp" style="background:${c};color:${inkOn(c)}" aria-hidden="true">${em&&(b.em||b.th)?ICO('em-'+em,' spem'):''}</span>`};
 const hbRow=b=>`<button type="button" class="hb" data-home="${esc(b.id)}">${spine(b)}<span class="tx"><b>${esc(b.name)}</b><small>${binSub(b)}</small></span>${ICO('r')}</button>`;
 const foldSub=l=>{let n=0,o=0;for(const b of l){const c=binCount(b);n+=c[0];o+=c[1]}return`${l.length} binder${l.length===1?'':'s'}${n?` · ${o.toLocaleString()} of ${n.toLocaleString()} owned`:''}`};
 function renderHome(){const g=$('#hgrid');if(ARRD||ARR&&g.contains(document.activeElement)&&document.activeElement.matches('input'))return;const l=shelfList(),nf=l.filter(x=>x.f).length;
@@ -1626,6 +1848,75 @@ function arrEnd(e){const d=ARRD;if(!d||e.pointerId!==d.id)return;const up=e.type
 for(const t of['pointerup','pointercancel'])document.addEventListener(t,arrEnd);
 $('#hgrid').addEventListener('keydown',e=>{const gr=e.target.closest?.('.grip');if(!gr||!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const el=gr.closest('.ar')||gr.closest('.af'),up=e.key==='ArrowUp',box=el.closest('.af'),nx=up?el.previousElementSibling:el.nextElementSibling,row=nx?.matches?.('.ar,.af')?nx:null;
  if(el.matches('.ar')&&row?.matches('.af')){const b=row.querySelector('.afb');up?b.append(el):b.prepend(el)}else if(row)up?row.before(el):row.after(el);else if(box&&box!==el)up?box.before(el):box.after(el);else return;readShelf();gr.focus();el.scrollIntoView({block:'nearest'})});
+/* ---------- v39: pages and chapters. The model only: 16b (page controls) and 16c (overview, chapter editor) draw it. ----------
+   A chapter is a named run of pages next to each other ({id,n,a,z,th,tn}: id, name, first page, last page, theme, tint).
+   Saved on the binder as a JSON string (b.ch), so an older app that drops arrays keeps them. Nothing reads b.ch directly. */
+const CHC=new Map();
+function chList(b){const s=b?.ch;if(!s)return[];let l=CHC.get(s);if(!l){l=cleanChapters(s);if(CHC.size>40)CHC.clear();CHC.set(s,l)}return l}
+// chapters clipped to the pages the binder has now
+function chaptersOf(b){if(!b?.ch)return[];const F=faces(b);return chList(b).filter(c=>c.a<=F).map(c=>c.z>F?{...c,z:F}:c)}
+function setChapters(b,l){const c=cleanChapters(l);if(c.length)b.ch=JSON.stringify(c);else delete b.ch}
+function chapterAt(b,f){return chaptersOf(b).find(c=>f>=c.a&&f<=c.z)||null}
+const thCol=id=>themeOf(id)?.c||'';
+// colour on the slider, the dropdown dots and the overview headers: tint, else the chapter's theme, else the binder's colour
+function chCol(c,b){return c?.tn||thCol(c?.th)||binCol(b)}
+const chRange=c=>c.a===c.z?`p${c.a}`:`p${c.a}–${c.z}`;
+
+/* ---------- page positions ---------- */
+function lastFilledFace(b){let i=b.slots.length-1;while(i>=0&&!filled(b.slots[i]))i--;return i<0?0:Math.floor(i/per(b))+1}
+function spreadOf(b,f){return Math.max(0,spreads(b).findIndex(x=>x.includes(f)))}
+// What the last-page arrow does from here: go to the last page with cards, then to the very last page, then nothing. An empty binder goes straight to the end.
+function lastStep(b){const n=spreads(b).length-1,lf=lastFilledFace(b);if(lf&&b.at<spreadOf(b,lf))return'cards';return b.at<n?'end':null}
+// Every page turn (arrows, slider, chapter list, keys, page box) comes through here
+function goSpread(i){const b=B();if(!b)return;const n=spreads(b).length-1,to=Math.max(0,Math.min(n,Math.round(+i)||0));if(to===(b.at||0)){pageUI(b);return}b.at=to;save();renderStage()}
+const lastTarget=b=>{const s=lastStep(b);return s==='cards'?spreadOf(b,lastFilledFace(b)):s==='end'?spreads(b).length-1:(b.at||0)};
+// In a two-page spread the right-hand page decides the chapter (page 1 sits alone on the right)
+function curFace(b){const s=spreads(b)[b.at]||[1];return s.filter(Boolean).at(-1)||1}
+
+/* ---------- moving pages ---------- */
+// Moves pages (1-based) so the first lands at position `to`; their cards move with them. A whole chapter that moves keeps its name and never lands
+// inside another chapter; any other moved page joins the chapter on both sides of where it lands, else none. Returns {next, gone}: next[newPos-1] = old page.
+function movePages(b,pages,to){const P=per(b),F=faces(b),set=new Set(pages.filter(f=>f>=1&&f<=F)),ch=chaptersOf(b).map(c=>({...c})),cOf=f=>f?ch.find(c=>f>=c.a&&f<=c.z)?.id||null:null;
+ const pg=[...set].sort((x,y)=>x-y);if(!pg.length)return{next:[...Array(F)].map((_,i)=>i+1),gone:[]};
+ const whole=new Set(ch.filter(c=>{for(let f=c.a;f<=c.z;f++)if(!set.has(f))return false;return true}).map(c=>c.id));
+ const keep=[...Array(F)].map((_,i)=>i+1).filter(f=>!set.has(f));
+ let at=Math.max(0,Math.min(keep.length,to-1-pg.filter(f=>f<to).length));
+ if(whole.size){const h=cOf(keep[at-1]);if(h&&h===cOf(keep[at]))while(at<keep.length&&cOf(keep[at])===h)at++}
+ const next=[...keep.slice(0,at),...pg,...keep.slice(at)];
+ const cid=next.map(f=>set.has(f)?(whole.has(cOf(f))?cOf(f):null):cOf(f));
+ for(let i=0;i<next.length;i++)if(set.has(next[i])&&!cid[i]){let l=i-1,r=i+1;while(l>=0&&set.has(next[l]))l--;while(r<next.length&&set.has(next[r]))r++;
+  const L=l>=0?cid[l]:null,R=r<next.length?cid[r]:null;cid[i]=L&&L===R?L:null}
+ const old=b.slots;b.slots=next.flatMap(f=>{const s=old.slice((f-1)*P,f*P);while(s.length<P)s.push(null);return s});
+ for(const c of ch){const ix=cid.flatMap((x,i)=>x===c.id?[i+1]:[]);c.a=ix[0]||0;c.z=ix.at(-1)||0}
+ const gone=ch.filter(c=>!c.a);keepClip(b,ch.filter(c=>c.a));normalize(b);return{next,gone}}
+// chapters past the current page count (clipped when drawn) are kept as they were
+function keepClip(b,l){const F=faces(b),past=chList(b).filter(c=>c.a>F);setChapters(b,[...l,...past])}
+
+// A new chapter over pages a..z. Pages already in other chapters leave them; a chapter cut in two keeps both parts, the second named "… (2)".
+function makeChapter(b,a,z,o={}){const F=faces(b);a=Math.max(1,Math.min(a,F));z=Math.max(a,Math.min(z,F));const out=[],split=[],gone=[];
+ for(const c of chaptersOf(b)){if(c.z<a||c.a>z){out.push({...c});continue}
+  const L=c.a<a?{...c,z:a-1}:null,R=c.z>z?{...c,a:z+1,...(L?{id:'c'+uid(),n:(c.n+' (2)').slice(0,60)}:{})}:null;
+  if(L)out.push(L);if(R)out.push(R);if(L&&R)split.push(c.n);if(!L&&!R)gone.push(c.n)}
+ const used=new Set(chList(b).map(c=>c.n));let k=chList(b).length+1;while(used.has('Chapter '+k))k++;
+ const c={id:'c'+uid(),n:String(o.n||'Chapter '+k).slice(0,60),a,z,th:o.th||'',tn:o.tn||''};out.push(c);keepClip(b,out);return{c,split,gone}}
+
+/* ---------- undo for page and chapter changes ---------- */
+function snapPages(b){return{slots:b.slots.map(s=>s&&{...s}),ch:b.ch,sheets:b.sheets}}
+// puts the snapshot back only if the binder hasn't changed since `after` (a fingerprint taken right after the change)
+function undoPages(b,snap,after){if(!S.binders.includes(b)||hstr(bj(b))!==after){toast('This binder has changed since, so it can\'t be undone.');return false}
+ b.slots=snap.slots;if(snap.ch)b.ch=snap.ch;else delete b.ch;b.sheets=snap.sheets;normalize(b);return true}
+const pagesPrint=b=>hstr(bj(b));
+
+// Rows or columns changed: cards keep their order, so each chapter follows its first and last pocket to their new pages
+function remapChapters(b,oldPer,newPer){if(!b.ch||oldPer===newPer)return false;const l=chList(b).map(c=>({...c,a:Math.floor((c.a-1)*oldPer/newPer)+1,z:Math.floor((c.z*oldPer-1)/newPer)+1}));setChapters(b,l);return true}
+
+/* ---------- the look of each page: the chapter's theme, else the binder's; a chapter's tint on top ---------- */
+function pageLook(b,f){const c=chapterAt(b,f);return{t:themeOf(c?.th)||themeOf(b.th),tn:c?.tn||''}}
+function faceAttr(b,f){const{t,tn}=pageLook(b,f);if(!t&&!tn)return'';let st='',a='';
+ if(t){a+=` data-th="${t.id}"${t.fx?` data-fx="${t.fx}"`:''}`;st+=`--c:${t.c};`;if(t.top)st+=`--ft:${t.top};`;if(lumOf(t.c)>.45)a+=' data-light'}
+ if(tn){st+=`--tn:${tn};`;a+=' data-tn'}return`${a} style="${st}"`}
+// The app's colour: the chapter you're in (its tint, else its theme), else the binder's colour
+function curCol(b){if(!b)return C_HOME;const c=chapterAt(b,curFace(b));return c&&(c.tn||thCol(c.th))||binCol(b)}
 /* ---------- render ---------- */
 function renderTop(){applyShell();if(HOME)renderHome();const op=b=>`<option value="${esc(b.id)}"${b.id===S.cur?' selected':''}>${esc(b.name)}</option>`,o=shelfList().map(x=>x.f?x.b.length?`<optgroup label="${esc(x.n)}">${x.b.map(op).join('')}</optgroup>`:'':op(x.b)).join('');$('#binderSel').innerHTML=o;const d=$('#dockSel');if(d)d.innerHTML=o}
 function renderStats(){const b=B();if(!b){$('#stats').innerHTML='';return}
@@ -1662,14 +1953,16 @@ async function renderStage(){const b=B();const sp=$('#spread');if(!b){sp.innerHT
  sp.style.gridTemplateColumns=`repeat(${cur.length},minmax(0,1fr))`;sp.classList.toggle('two',cur.length>1);
  fitSpread();
  const draw=()=>{const fi=document.activeElement?.closest?.('#spread .pk')?.dataset.i;sp.innerHTML=cur.map(f=>{if(!f)return`<div class="face blank" aria-hidden="true"></div>`;const st=(f-1)*P;let h='';for(let i=st;i<st+P;i++)h+=pocket(i,b.slots[i],b);
-  const sheet=b.ds?`sheet ${Math.ceil(f/2)} ${f%2?'front':'back'}`:`sheet ${f}`;return`<div class="face">${h}<span class="fl">Page ${f} · ${sheet}</span></div>`}).join('');if(fi!=null)sp.querySelector(`.pk[data-i="${fi}"]`)?.focus({preventScroll:true});watchImgs(sp);glowSoon()};
+  const sheet=b.ds?`sheet ${Math.ceil(f/2)} ${f%2?'front':'back'}`:`sheet ${f}`;return`<div class="face"${faceAttr(b,f)}>${h}<span class="fl">Page ${f} · ${sheet}</span></div>`}).join('');if(fi!=null)sp.querySelector(`.pk[data-i="${fi}"]`)?.focus({preventScroll:true});watchImgs(sp);glowSoon()};
  const real=cur.filter(Boolean);$('#where').innerHTML=`${real.length>1?`Pages ${real[0]}–${real[1]}`:`Page ${real[0]}`} <small>of ${faces(b)}</small>`;
- $('#jump').max=faces(b);$('#prev').disabled=b.at===0;$('#next').disabled=b.at>=list.length-1;
+ $('#jump').max=faces(b);$('#prev').disabled=b.at===0;$("#next").disabled=b.at>=list.length-1;pageUI(b);applyShell();
  draw();const n=++renderN;
  const ids=[];for(const f of real)for(let i=(f-1)*P;i<f*P;i++)if(b.slots[i]?.c)ids.push(b.slots[i].c);
  const hcs=[];for(const f of real)for(let i=(f-1)*P;i<f*P;i++)if(b.slots[i]?.hc)hcs.push(b.slots[i].hc);
  if(b.slots.some(s=>s?.d)&&!SPECIES)loadSpecies().then(()=>n===renderN&&draw());
- const got=await ensureCards([...ids,...hcs]);if(n!==renderN)return;const vsets=[...ids,...hcs].map(id=>CARDS.get(id)?.set);const pend=thumbsPending(vsets);if(pend)await ensureThumbs(vsets);
+ const got=await ensureCards([...ids,...hcs]);if(n!==renderN)return;
+ {const on=[];for(const f of real)for(let i=(f-1)*P;i<f*P;i++)on.push(b.slots[i]);fillTy(on)}
+const vsets=[...ids,...hcs].map(id=>CARDS.get(id)?.set);const pend=thumbsPending(vsets);if(pend)await ensureThumbs(vsets);
  if((got||pend)&&n===renderN){resolveAuto(b);draw();renderStats()}
  verifyVisible(b,ids,()=>{if(n===renderN)draw()});
  // preload the next spread's thumbnails only
@@ -2005,15 +2298,15 @@ async function openBinder(edit,mode,rb){editing=edit?B():null;rebuilding=rb||nul
  const b=editing||{name:'',mode:mode||'custom',rows:3,cols:3,sheets:10,ds:true};
  $('#bName').value=b.name||DEFN[b.mode];$$('input[name=mode]').forEach(r=>{r.checked=r.value===b.mode;r.disabled=!!editing});
  $('#bRows').value=b.rows;$('#bCols').value=b.cols;$('#bSheets').value=b.sheets;$('#bTpl').value=b.tpl||'';$('#bDs').checked=b.ds;
- BCOL=editing?binCol(editing):rb?binCol(rb):newCol();renderSws($('#bCol'),BCOL,c=>{BCOL=c;if(S.shell!=='red')applyShell(c)});$('#bShow').hidden=!!(editing||rb);renderShow();if(S.shell!=='red')applyShell(BCOL);modeUI();gridPrev();$('#catRefresh').hidden=!(editing&&editing.mode==='cat');$('#editTools').hidden=!editing;$('#bRebuild').hidden=!(editing&&editing.mode==='master'&&editing.meta?.set);$('#bZone').hidden=!editing;$('#bFoldBox').hidden=!!rb;foldPick(editing?.id);$$('.famChk').forEach(x=>x.checked=!!S.fam);d.showModal();$('#dlgTitle').focus({preventScroll:true}); // the title, not the name box: that would open the phone's keyboard
+ BCP=false;BTH=(editing||rb)?.th||'';BEM=(editing||rb)?.em||'';{const x=editing||rb;BCOL=x?(HEXC.test(x.color||'')?x.color:''):newCol()}$('#bTh').innerHTML=themeOpts(BTH,'Plain (no theme)');renderCover();renderEms();$('#bShow').hidden=!!(editing||rb);renderShow();if(S.shell!=='red')applyShell(coverCol());modeUI();gridPrev();$('#catRefresh').hidden=!(editing&&editing.mode==='cat');$('#editTools').hidden=!editing;$('#bRebuild').hidden=!(editing&&editing.mode==='master'&&editing.meta?.set);$('#bZone').hidden=!editing;$('#bFoldBox').hidden=!!rb;foldPick(editing?.id);$$('.famChk').forEach(x=>x.checked=!!S.fam);d.showModal();$('#dlgTitle').focus({preventScroll:true}); // the title, not the name box: that would open the phone's keyboard
 
  if(!SETS.length){try{await loadSets()}catch(e){toast('Couldn\'t load the set list from pokemontcg.io.')}}if(SETS.length&&$('#bSet').options.length<2){fillSetSelect($('#bSet'));fillSetSelect($('#qset'),true);if(MO&&!rebuilding&&!$('#masterOpts').hidden)mEnsure()}}
 $('#fBinder').addEventListener('submit',async ev=>{if(ev.submitter?.value!=='ok')return;ev.preventDefault();const d=$('#dlgBinder');
  if(rebuilding){await doRebuild();return}
  const rows=+$('#bRows').value,cols=+$('#bCols').value,ds=$('#bDs').checked,name=$('#bName').value.trim()||'Binder',sheets=Math.max(1,Math.min(300,+$('#bSheets').value||1));
  const tpl=$('#bTpl').value||'';
- if(editing){const b=editing;if(goneBinder(b))return;const items=b.slots;Object.assign(b,{name,rows,cols,ds,sheets,tpl,color:BCOL});b.slots=items;foldSet(b.id);normalize(b);d.close();save();render();return}
- const mode=$('input[name=mode]:checked').value;const b={id:uid(),name,mode,rows,cols,ds,sheets,tpl,color:BCOL,slots:[],at:0,created:Date.now()};
+ if(editing){const b=editing;if(goneBinder(b))return;const items=b.slots,op=per(b),moved=op!==rows*cols&&remapChapters(b,op,rows*cols);if(moved)setTimeout(()=>toast('Chapters moved with their cards to match the new page size.'),400);Object.assign(b,{name,rows,cols,ds,sheets,tpl,color:BCOL});lookSet(b);b.slots=items;foldSet(b.id);normalize(b);d.close();save();render();return}
+ const mode=$('input[name=mode]:checked').value;const b={id:uid(),name,mode,rows,cols,ds,sheets,tpl,color:BCOL,slots:[],at:0,created:Date.now()};lookSet(b);
  if(mode==='master'&&!$('#bSet').value){toast('Pick a set first');return}
  d.close();
  try{if(mode==='master'){const n=$('#bSet');const mo=MO||mDefault(),tr=mTierOf(mo),tn=(MTIERS.find(x=>x[0]===tr)||[0,'master set'])[1].toLowerCase();if(b.name===DEFN.master)b.name=n.options[n.selectedIndex].text.replace(/ \(\d+\)$/,'')+' '+(tn==='custom'?'master set':tn);await buildMaster(b,n.value,mo)}
@@ -2088,11 +2381,27 @@ $('#sFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let j=
  if(Array.isArray(j.cats))for(const c of j.cats)if(c?.id&&!S.cats.some(x=>x.id===c.id))S.cats.push(c);let n=0;for(const b of list){if(!b||!Array.isArray(b.slots))continue;const ex=S.binders.findIndex(x=>x.id===b.id);if(ex>=0){if(confirm(`You already have "${S.binders[ex].name}". OK replaces it with the copy in this file. Cancel keeps your layout and only adds the file's dates and ★/✓ marks.`))S.binders[ex]=b;else{const old=S.binders[ex];const byC={};for(const x of b.slots)if(x?.c&&x.at)byC[x.c]??=x.at;for(const x of old.slots){if(!x?.c||!byC[x.c])continue;if(!x.at)x.at=byC[x.c];const ak=skey(x.c,'auto');let own=false;for(const v of VORD){const k=skey(x.c,v);if(S.status[k]==='h'){own=true;S.ownedAt[k]=Math.min(S.ownedAt[k]||Infinity,byC[x.c])}}if(own){delete S.status[ak];delete S.ownedAt[ak]}}}}else S.binders.push(b);n++}if(n){for(const b of list)if(b?.slots)normalize(b);S.cur=list[0].id;S.sel=null;if(S.mode!=='binders')setMode('binders');save();render()}toast(`Restored ${n} binder${n===1?'':'s'}`)}catch(x){toast('That file isn\'t a binder backup')}e.target.value=''};
 $('#sClear').onclick=async()=>{await DB.clearCache();CARDS.clear();toast('Cached card data cleared. Your binders are untouched.')};
 
+
+/* ---------- v39: theme, cover colour and emblem in Binder settings ---------- */
+let BTH='',BEM='',BCP=false;   // BCP: a cover colour was picked in this dialog, so a new theme doesn't replace it
+const coverCol=()=>BCOL||themeOf(BTH)?.c||autoCol(editing||{id:'new',name:$('#bName').value});
+function lookSet(b){if(BCOL)b.color=BCOL;else delete b.color;if(BTH)b.th=BTH;else delete b.th;if(BEM)b.em=BEM;else delete b.em}
+function renderCover(){const el=$('#bCol'),th=themeOf(BTH),inS=SWS.some(x=>x[1]===BCOL),own=BCOL&&!inS;
+ el.innerHTML=`<button type="button" role="radio" aria-checked="${!BCOL}" data-sw="" title="${th?'Theme colour':'Automatic'}" aria-label="${th?'Theme colour':'Automatic'}"><i class="thc" style="background:${th?th.c:autoCol(editing||{id:'new',name:$('#bName').value})}"><b>${th?'T':'A'}</b></i></button>`+
+  SWS.map(([n,c])=>`<button type="button" role="radio" aria-checked="${c===BCOL}" aria-label="${n}" title="${n}" data-sw="${c}"><i style="background:${c}"></i></button>`).join('')+
+  `<label class="swx" title="Any colour"><input type="color" id="bColX" value="${own?BCOL:'#3a6ea5'}" aria-label="Any colour"><i style="background:${own?BCOL:'conic-gradient(#e33,#ee3,#3e3,#3ee,#33e,#e3e,#e33)'}"${own?' class="on"':''}></i></label>`}
+function renderEms(){const th=themeOf(BTH),te=th?.em;$('#bEm').innerHTML=`<button type="button" role="radio" aria-checked="${!BEM}" data-em="" title="${te?'The theme\'s emblem':'No emblem'}" aria-label="${te?'The theme\'s emblem':'No emblem'}">${te?ICO('em-'+te):'<span class="emno">None</span>'}</button>`+
+  EMBLEMS.map(([id,n])=>`<button type="button" role="radio" aria-checked="${id===BEM}" data-em="${id}" title="${n}" aria-label="${n}">${ICO('em-'+id)}</button>`).join('')}
+$('#bCol').addEventListener('click',e=>{const t=e.target.closest('[data-sw]');if(!t)return;BCOL=t.dataset.sw;BCP=true;renderCover();if(S.shell!=='red')applyShell(coverCol())});
+$('#bCol').addEventListener('input',e=>{if(e.target.id!=='bColX')return;BCOL=e.target.value.toLowerCase();BCP=true;const i=e.target.nextElementSibling;i.style.background=BCOL;i.classList.add('on');for(const x of $$('#bCol [role=radio]'))x.setAttribute('aria-checked','false');if(S.shell!=='red')applyShell(coverCol())});
+$('#bTh').addEventListener('change',e=>{BTH=e.target.value;if(!BCP&&BTH)BCOL='';renderCover();renderEms();if(S.shell!=='red')applyShell(coverCol())});
+$('#bEm').addEventListener('click',e=>{const t=e.target.closest('[data-em]');if(!t)return;BEM=t.dataset.em;for(const x of $$('#bEm [data-em]'))x.setAttribute('aria-checked',x===t)});
 /* ---------- events ---------- */
 $('#btnNew').onclick=()=>openBinder(false);$('#btnEdit').onclick=()=>B()&&openBinder(true);$('#btnExport').onclick=()=>{if(!B())return;$('#dlgExport').showModal();exportCount()};
 $('#binderSel').onchange=e=>{S.cur=e.target.value;S.sel=null;MS.clear();renderMsBar();save();render()};
-$('#prev').onclick=()=>{const b=B();b.at=Math.max(0,(b.at||0)-1);save();renderStage()};$('#next').onclick=()=>{const b=B();b.at=(b.at||0)+1;save();renderStage()};
-$('#jump').onchange=e=>{const b=B();const f=Math.max(1,Math.min(faces(b),+e.target.value||1));b.at=spreads(b).findIndex(x=>x.includes(f));e.target.value='';save();renderStage()};
+$('#prev').onclick=()=>B()&&goSpread((B().at||0)-1);$('#next').onclick=()=>B()&&goSpread((B().at||0)+1);
+$('#first').onclick=()=>goSpread(0);$('#last').onclick=()=>{const b=B();if(b)goSpread(lastTarget(b))};
+$('#jump').onchange=e=>{const b=B();const f=Math.max(1,Math.min(faces(b),+e.target.value||1));e.target.value='';goSpread(spreadOf(b,f))};
 $('#viewSel').onchange=e=>{const b=B();const f=b&&spreads(b)[b.at||0].filter(Boolean)[0];S.view=e.target.value;if(b)b.at=spreads(b).findIndex(x=>x.includes(f));save();renderStage()};
 $('#filterSel').onchange=e=>{S.filter=e.target.value;save();renderStage()};placeTools();$('#menuExport').onclick=()=>{$('#navMore').open=false;$('#btnExport').click()};$('#navMore').addEventListener('click',e=>{if(e.target.closest('[data-charts]')){$('#navMore').open=false;openCharts()}});$('#insChk').checked=!!S.ins;$('#flagChk').checked=S.flag!==false;$('#flagChk').onchange=e=>{S.flag=e.target.checked;save();renderStage()};$('#insChk').onchange=e=>{S.ins=e.target.checked;save()};$('#greyChk').onchange=e=>{S.grey=e.target.checked;save();renderStage()};
 $$('.tabs button').forEach(t=>t.onclick=()=>setTab(t.dataset.tab));
@@ -2100,7 +2409,7 @@ $('#searchForm').onsubmit=e=>{e.preventDefault();search()};$('#qset').onchange=(
 let eqT;$('#eq').oninput=()=>{clearTimeout(eqT);eqT=setTimeout(()=>{eShow=150;renderErrors()},200)};$('#eera').onchange=()=>{eShow=150;renderErrors()};
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,dialog'))return;
  // A button that was just pressed in the enlarged card can be gone by now, which leaves the keys with the page behind it: they still belong to the card
- if($('#dlgZoom').open){const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(d){e.preventDefault();zoomStep(d)}return}if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'&&MS.size){MS.clear();renderStage();renderMsBar();return}if(VIEW||$('.stage').closest('[hidden]'))return;if(e.key==='ArrowLeft')$('#prev').click();if(e.key==='ArrowRight')$('#next').click()});
+ if($('#dlgZoom').open){const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(d){e.preventDefault();zoomStep(d)}return}if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'&&MS.size){MS.clear();renderStage();renderMsBar();return}if(VIEW||$('.stage').closest('[hidden]'))return;if(e.key==='ArrowLeft')$('#prev').click();if(e.key==='ArrowRight')$('#next').click();if(e.key==='Home'){e.preventDefault();$('#first').click()}if(e.key==='End'){e.preventDefault();$('#last').click()}});
 
 const sp=$('#spread');
 sp.addEventListener('click',e=>{const b=B();const dl=e.target.closest('[data-del]');if(dl){e.stopPropagation();removeAt(b,[+dl.dataset.del]);return}const o=e.target.closest('[data-own]');if(o){const s=b.slots[+o.dataset.own];setOwn(s,!isOwn(s));renderStage();renderStats();if(S.sel===+o.dataset.own)renderSlot();if(S.mode==='plan'&&s.c){refreshTiles(s.c);renderGridSummaryOnly()}return}
@@ -2133,8 +2442,8 @@ $$('#dragNav .dz').forEach(z=>{z.addEventListener('dragover',e=>{if(!DRAGANY)ret
  z.addEventListener('dragleave',()=>{z.classList.remove('over');clearTimeout(flipT);flipT=null});z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over')})});
 function endDrag(){DRAG=null;DCARD=null;DRAGANY=false;$('#dragNav').hidden=true;$$('.dz.over').forEach(x=>x.classList.remove('over'));$('#dropEnd').hidden=true;$('#dropEnd').classList.remove('over');clearTimeout(flipT);flipT=null;$$('.dragflip').forEach(x=>x.classList.remove('dragflip'))}
 // While dragging pockets, hover over ◀ ▶ to turn pages
-for(const id of['prev','next']){const btn=$('#'+id);
- btn.addEventListener('dragover',e=>{if(!DRAG&&!DRAGANY)return;e.preventDefault();btn.classList.add('dragflip');if(!flipT)flipT=setTimeout(()=>{flipT=null;const b=B();const n=spreads(b).length;b.at=Math.max(0,Math.min(n-1,(b.at||0)+(id==='next'?1:-1)));renderStage()},550)});
+for(const id of['prev','next','first','last']){const btn=$('#'+id);
+ btn.addEventListener('dragover',e=>{if(!DRAG&&!DRAGANY)return;e.preventDefault();btn.classList.add('dragflip');if(!flipT)flipT=setTimeout(()=>{flipT=null;const b=B();const n=spreads(b).length;b.at=Math.max(0,Math.min(n-1,id==='first'?0:id==='last'?lastTarget(b):(b.at||0)+(id==='next'?1:-1)));renderStage()},550)});
  btn.addEventListener('dragleave',()=>{btn.classList.remove('dragflip');clearTimeout(flipT);flipT=null})}
 const de=$('#dropEnd');de.addEventListener('dragover',e=>{if(!DRAG)return;e.preventDefault();de.classList.add('over')});de.addEventListener('dragleave',()=>de.classList.remove('over'));
 de.addEventListener('drop',e=>{e.preventDefault();const b=B();if(!DRAG||!b)return;const ix=DRAG.idxs,t=endTarget(b,ix);dragFrom=null;endDrag();if(S.ins&&ix.length===1&&filled(b.slots[ix[0]]))shiftMove(b,ix[0],t);else moveBlock(b,ix,t)});
@@ -2184,6 +2493,159 @@ document.addEventListener('change',e=>{if(e.target.classList?.contains('famChk')
 document.addEventListener('input',e=>{const b=B(),s=b?.slots[S.sel];if(!s)return;if(e.target.id==='noteTx'||e.target.id==='zNote'){s.n=e.target.value;save()}if(e.target.id==='vlab'){s.vl=e.target.value;save();renderStage()}});
 // Dragging a version (Reverse, Holo …) carries a small copy of the card with the version's name on it
 function dragGhost(e,it,v){const g=document.createElement('div'),im=it.querySelector('img');g.className='vghost';if(im)g.append(im.cloneNode());const b=document.createElement('b');b.textContent=VAR[v]||v;g.append(b);document.body.append(g);try{e.dataTransfer.setDragImage(g,55,70)}catch(x){}setTimeout(()=>g.remove(),0)}
+/* ---------- v39: first and last page arrows, the page slider and the chapter list ---------- */
+// Pages shown at spread i, with the chapter of the right-hand page
+function spreadTxt(b,i){const r=(spreads(b)[i]||[1]).filter(Boolean),c=chapterAt(b,r.at(-1));return{pg:r.length>1?`Pages ${r[0]}–${r[1]}`:`Page ${r[0]}`,ch:c?c.n:''}}
+// Called by renderStage: arrow states, slider position and colours, chapter list
+function pageUI(b){if(!b)return;const n=spreads(b).length,ls=lastStep(b),lb=$('#last');$('#first').disabled=!b.at;lb.disabled=!ls;
+ const t=ls==='end'?'Very last page (empty)':'Last page with cards';lb.title=t+' (End)';lb.setAttribute('aria-label',t);
+ const s=$('#pslide'),on=n>1;s.hidden=!on;document.body.classList.toggle('hasSlide',on);
+ if(on){s.setAttribute('aria-valuemax',n);if(!PSL.drag)psSet(b,b.at||0);const bg=slideBg(b);if(bg)s.style.setProperty('--psbg',bg);else s.style.removeProperty('--psbg')}
+ chbarUI(b)}
+// One colour per chapter along the track, grey where there's none. Built once per page turn, not while dragging.
+function slideBg(b){const cs=chaptersOf(b),L=spreads(b),n=L.length;if(!cs.length||n<2)return'';const gap='rgba(255,255,255,.18)',g=[],h=50/(n-1),
+  at=f=>spreadOf(b,f)/(n-1)*100,cl=v=>Math.max(0,Math.min(100,v)).toFixed(2);let p=0;
+ for(const c of cs){const a=+cl(at(c.a)-h),z=+cl(at(c.z)+h);if(a>p)g.push(`${gap} ${cl(p)}% ${cl(a)}%`);const col=chCol(c,b);g.push(`${col} ${cl(Math.max(a,p))}% ${cl(z)}%`);p=Math.max(p,z)}
+ if(p<100)g.push(`${gap} ${cl(p)}% 100%`);return`linear-gradient(90deg,${g.join(',')})`}
+const PSL={drag:false,i:0};
+function psSet(b,i){const s=$('#pslide'),n=spreads(b).length,{pg,ch}=spreadTxt(b,i);s.style.setProperty('--p',n>1?i/(n-1):0);s.setAttribute('aria-valuenow',i+1);s.setAttribute('aria-valuetext',pg+(ch?', '+ch:''));
+ const col=chapterAt(b,(spreads(b)[i]||[1]).filter(Boolean).at(-1));s.style.setProperty('--pc',col?chCol(col,b):'#23282b')}
+function psAt(x){const b=B(),r=$('#pslide .pstrack').getBoundingClientRect(),n=spreads(b).length;return Math.round(Math.max(0,Math.min(1,(x-r.left)/(r.width||1)))*(n-1))}
+// While dragging only the bubble and the page number change: art loads once, for the page you let go on
+function psShow(i){const b=B(),u=$('#pslide .psbub'),{pg,ch}=spreadTxt(b,i);psSet(b,i);u.hidden=false;u.innerHTML=`<b>${pg}</b>${ch?`<span>${esc(ch)}</span>`:''}`;
+ $('#where').innerHTML=`${pg} <small>of ${faces(b)}</small>`}
+{const s=$('#pslide');
+ s.addEventListener('pointerdown',e=>{const b=B();if(!b||e.button>0)return;e.preventDefault();try{s.setPointerCapture(e.pointerId)}catch(x){}PSL.drag=true;s.classList.add('drag');PSL.i=psAt(e.clientX);psShow(PSL.i)});
+ s.addEventListener('pointermove',e=>{if(!PSL.drag)return;const i=psAt(e.clientX);if(i!==PSL.i){PSL.i=i;psShow(i)}});
+ const end=go=>{if(!PSL.drag)return;PSL.drag=false;s.classList.remove('drag');$('#pslide .psbub').hidden=true;if(go)goSpread(PSL.i);else{const b=B();if(b)renderStage()}};
+ s.addEventListener('pointerup',()=>end(true));s.addEventListener('pointercancel',()=>end(false));s.addEventListener('lostpointercapture',()=>end(true));
+ s.addEventListener('keydown',e=>{const b=B();if(!b)return;const k={ArrowLeft:-1,ArrowRight:1,ArrowDown:-1,ArrowUp:1,PageUp:-10,PageDown:10}[e.key];
+  if(k){e.preventDefault();e.stopPropagation();goSpread((b.at||0)+k)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();e.stopPropagation();goSpread(e.key==='Home'?0:spreads(b).length-1)}})}
+
+/* ---------- chapter list (hidden until the binder has a chapter) ---------- */
+function chbarUI(b){const bar=$('#chbar');if(!bar)return;const cs=chaptersOf(b);bar.hidden=!cs.length;if(!cs.length)return;const c=chapterAt(b,curFace(b));
+ $('#chCur').innerHTML=`<i class="chdot" style="background:${c?chCol(c,b):'transparent'}"></i><span>${c?esc(c.n):'No chapter'}</span>`;
+ $('#chList').innerHTML=cs.map(x=>`<button type="button" data-chgo="${x.a}"${x===c||c&&x.id===c.id?' aria-current="true"':''}><i class="chdot" style="background:${chCol(x,b)}"></i><span>${esc(x.n)}</span><small>${chRange(x)}</small></button>`).join('')+`<button type="button" data-chedit class="chedit">${ICO('gear')}Edit chapters</button>`}
+$('#chbar')?.addEventListener('click',e=>{const g=e.target.closest('[data-chgo]');if(g){$('#chbar').open=false;const b=B();goSpread(spreadOf(b,+g.dataset.chgo));return}
+ if(e.target.closest('[data-chedit]')){$('#chbar').open=false;openChapters()}});
+// theme glints pause while the app is in the background
+document.addEventListener('visibilitychange',()=>document.body.classList.toggle('paused',document.hidden));
+/* ---------- v39: chapter editor (and, from phase 5, the page overview) ---------- */
+// Theme choices, grouped by region; "Same as binder" first
+function themeOpts(cur,first){const by=new Map();for(const t of THEMES){if(!by.has(t.r))by.set(t.r,[]);by.get(t.r).push(t)}
+ return`<option value=""${cur?'':' selected'}>${first}</option>`+[...by].map(([r,l])=>`<optgroup label="${r}">${l.map(t=>`<option value="${t.id}"${t.id===cur?' selected':''}>${esc(t.n)}</option>`).join('')}</optgroup>`).join('')}
+function chRowsUI(){const b=B(),box=$('#chRows');if(!b||!box)return;const cs=chaptersOf(b),F=faces(b);
+ box.innerHTML=cs.length?cs.map(c=>`<fieldset class="chrow" data-chid="${esc(c.id)}"><legend class="sr">${esc(c.n)}</legend>
+  <div class="chtop"><i class="chdot" style="background:${chCol(c,b)}"></i><input data-chf="n" value="${esc(c.n)}" maxlength="60" aria-label="Chapter name" autocomplete="off">
+   <button type="button" class="chdel" data-chdel aria-label="Delete ${esc(c.n)}" title="Delete chapter (cards stay)">×</button></div>
+  <div class="chpg"><label>From page <input data-chf="a" type="number" inputmode="numeric" min="1" max="${F}" value="${c.a}"></label><label>to <input data-chf="z" type="number" inputmode="numeric" min="1" max="${F}" value="${c.z}"></label>
+   <button type="button" data-chgo2="${c.a}">Go to</button></div>
+  <label class="chth">Theme <select data-chf="th">${themeOpts(c.th,'Same as binder')}</select></label>
+  <div class="chtn"><span>Tint</span><div class="sws" data-chtn role="radiogroup" aria-label="Tint for ${esc(c.n)}"><button type="button" role="radio" aria-checked="${!c.tn}" data-sw="" title="None" aria-label="None"><i class="none"></i></button>${SWS.map(([n,x])=>`<button type="button" role="radio" aria-checked="${x===c.tn}" data-sw="${x}" title="${n}" aria-label="${n}"><i style="background:${x}"></i></button>`).join('')}</div></div>
+ </fieldset>`).join(''):`<p class="small mute">No chapters yet. Add one, starting at the page you're on.</p>`}
+// Rows → chapters. Anything trimmed (overlaps, past the last page) is said in a message.
+function chFromRows(){const b=B();if(!b)return;const before=chList(b),past=before.filter(c=>c.a>faces(b)),l=[];
+ for(const f of $$('#chRows .chrow')){const c=before.find(x=>x.id===f.dataset.chid)||{};const v=k=>f.querySelector(`[data-chf="${k}"]`)?.value;
+  const a=Math.max(1,Math.min(faces(b),+v('a')||c.a||1)),z=Math.max(a,Math.min(faces(b),+v('z')||c.z||a));
+  l.push({id:c.id||f.dataset.chid,n:(v('n')||'').trim()||c.n||'Chapter',a,z,th:v('th')||'',tn:f.querySelector('[data-chtn] [aria-checked=true]')?.dataset.sw||''})}
+ const want=l.map(c=>c.n+':'+c.a+'-'+c.z);setChapters(b,[...l,...past]);const got=chaptersOf(b).map(c=>c.n+':'+c.a+'-'+c.z);
+ save();renderStage();
+ // rebuild the rows only when something was trimmed, so typing and Tab keep their place
+ if(want.join()!==got.join()){const m=chaptersOf(b).find(c=>!want.includes(c.n+':'+c.a+'-'+c.z));toast(m?`${m.n} now covers ${chRange(m).slice(1)}, so chapters don't overlap.`:'A chapter was removed: its pages are in the chapter before it.');chRowsUI()}
+ else for(const c of chaptersOf(b)){const d=$(`#chRows [data-chid="${c.id}"] .chdot`);if(d)d.style.background=chCol(c,b)}}
+function openChapters(){const b=B();if(!b)return;chRowsUI();$('#dlgChapter').showModal()}
+{const box=$('#chRows');
+ box.addEventListener('change',e=>{if(e.target.closest('[data-chf]'))chFromRows()});
+ box.addEventListener('click',e=>{const sw=e.target.closest('[data-chtn] [data-sw]');if(sw){for(const x of sw.parentNode.children)x.setAttribute('aria-checked',x===sw);chFromRows();return}
+  const g=e.target.closest('[data-chgo2]');if(g){$('#dlgChapter').close();const b=B();goSpread(spreadOf(b,+g.dataset.chgo2));return}
+  const d=e.target.closest('[data-chdel]');if(d){const b=B(),id=d.closest('.chrow').dataset.chid,c=chList(b).find(x=>x.id===id);if(!c)return;const was=b.ch;
+   setChapters(b,chList(b).filter(x=>x.id!==id));const now=b.ch;save();renderStage();chRowsUI();
+   toast(`Deleted the chapter ${c.n}. Its pages and cards stay.`,{label:'Undo',fn:()=>{if(b.ch!==now){toast('Chapters have changed since, so it can\'t be undone.');return}if(was)b.ch=was;else delete b.ch;save();renderStage();chRowsUI()}})}});
+ $('#chAdd').onclick=()=>{const b=B();if(!b)return;const F=faces(b),cs=chaptersOf(b),inCh=f=>cs.some(c=>f>=c.a&&f<=c.z);
+  let a=curFace(b);if(inCh(a)){let f=a;while(f<=F&&inCh(f))f++;if(f>F){f=1;while(f<=F&&inCh(f))f++}a=f}
+  if(a>F){toast('Every page is already in a chapter. Make one shorter first.');return}
+  const nx=cs.find(c=>c.a>a),z=nx?nx.a-1:F;const r=makeChapter(b,a,z);save();renderStage();chRowsUI();
+  requestAnimationFrame(()=>{const i=$(`#chRows [data-chid="${r.c.id}"] [data-chf=n]`);i?.focus();i?.select()})}}
+for(const el of[$('#tools'),$('#navMore')])el.addEventListener('click',e=>{if(e.target.closest('[data-chapters]')){$('#navMore').open=false;openChapters()}});
+
+/* ---------- page overview: every page at once, coloured by card type (no card art, no data calls) ---------- */
+const TYC={Grass:'G',Fire:'R',Water:'W',Lightning:'L',Psychic:'P',Fighting:'F',Darkness:'D',Metal:'M',Dragon:'N',Fairy:'Y',Colorless:'C',Trainer:'T',Energy:'E'};
+const OV={sel:new Set(),selMode:false,drag:null,last:0};
+function ovTile(b,f){const P=per(b),st=(f-1)*P;let h='',n=0;for(let i=st;i<st+P;i++){const s=b.slots[i];if(filled(s)){n++;h+=`<i class="t${TYC[tyOf(s)]||'U'}"></i>`}else h+='<i class="t0"></i>'}
+ const on=OV.sel.has(f);return`<button type="button" class="ot${on?' on':''}" data-f="${f}" aria-pressed="${on}" aria-label="Page ${f}, ${n} card${n===1?'':'s'}"><span class="otg" style="--r:${b.rows};--k:${b.cols}">${h}</span><b>${f}</b></button>`}
+function ovRender(){const b=B(),g=$('#ovGrid');if(!b||!g)return;const F=faces(b),cs=chaptersOf(b),shut=new Set(arr(S.ovShut?.[b.id]));let h='',f=1;
+ while(f<=F){const c=cs.find(x=>f>=x.a&&f<=x.z);const z=c?c.z:Math.min(F,(cs.find(x=>x.a>f)?.a||F+1)-1);
+  h+=c?`<section class="ovsec${shut.has(c.id)?' shut':''}" data-sec="${esc(c.id)}"><button type="button" class="ovch" data-ovch="${esc(c.id)}" aria-expanded="${!shut.has(c.id)}"><i class="chdot" style="background:${chCol(c,b)}"></i><span>${esc(c.n)}</span><small>${chRange(c)}</small></button>`
+   :`<section class="ovsec none"><div class="ovch plain"><span>No chapter</span><small>${f===z?'p'+f:`p${f}–${z}`}</small></div>`;
+  h+='<div class="ovpages">';for(let k=f;k<=z;k++)h+=ovTile(b,k);h+='</div></section>';f=z+1}
+ g.innerHTML=h;g.classList.toggle('selmode',OV.selMode);$('#ovSel').setAttribute('aria-pressed',OV.selMode);$('#ovSel').textContent=OV.selMode?'Cancel':'Select';
+ $('#ovHint').textContent=OV.selMode?'Tap pages to select them. On a phone, swipe sideways across pages to select a run.':'Tap a page to open it. Press and hold a page, then drag it to move it with its cards.';ovBar()}
+function ovBar(){const bar=$('#ovBar'),b=B();if(!OV.selMode||!OV.sel.size){bar.hidden=true;return}const cs=chaptersOf(b),n=OV.sel.size,inCh=[...OV.sel].some(f=>chapterAt(b,f));bar.hidden=false;
+ bar.innerHTML=`<b>${n} page${n===1?'':'s'} selected</b><button type="button" data-ovact="make">Make chapter</button>${cs.length?`<select data-ovact="add" aria-label="Add to chapter"><option value="">Add to chapter…</option>${cs.map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join('')}</select>`:''}${inCh?'<button type="button" data-ovact="rem">Remove from chapter</button>':''}<label class="ovmv">Move to page <input type="number" inputmode="numeric" min="1" max="${faces(b)}" data-ovact="move" aria-label="Move to page"></label><button type="button" data-ovact="clear">Clear</button>`}
+async function openOverview(){const b=B();if(!b)return;dropPick();OV.sel.clear();OV.selMode=false;ovRender();$('#dlgOverview').showModal();
+ // types for pockets that don't have one yet: from cards already in memory, then this device's card cache. Nothing goes online.
+ const need=b.slots.filter(s=>s?.c&&!tyOf(s));if(!need.length)return;let ch=fillTy(need);const ids=[...new Set(need.filter(s=>!tyOf(s)).map(s=>s.c))].slice(0,3000);
+ for(let i=0;i<ids.length;i+=50)await Promise.all(ids.slice(i,i+50).map(async id=>{try{const d=await DB.get('card2:'+id);const t=tyKey(d?.v);if(t&&TYS.has(t)){TYM.set(id,t);ch=true}}catch(e){}}));
+ if(ch&&$('#dlgOverview').open)ovRender()}
+// After pages move: the selected pocket follows its page, multi-select is cleared, then redraw everything
+function ovAfter(b,r,snap,msg){const P=per(b);if(r&&S.sel!=null&&r.next){const op=Math.floor(S.sel/P)+1,np=r.next.indexOf(op)+1;if(np)S.sel=(np-1)*P+S.sel%P}MS.clear();renderMsBar();
+ const after=pagesPrint(b);save();renderStage();renderStats();OV.sel.clear();ovRender();
+ const gone=r?.gone?.length?` Removed the chapter ${r.gone.map(c=>c.n).join(', ')}: it has no pages left.`:'';
+ toast(msg+gone,{label:'Undo',fn:()=>{if(undoPages(b,snap,after)){save();renderStage();renderStats();if($('#dlgOverview').open)ovRender()}}})}
+function ovMove(pages,to){const b=B(),snap=snapPages(b),r=movePages(b,pages,to);const n=pages.length;ovAfter(b,r,snap,n>1?`Moved ${n} pages.`:`Moved page ${pages[0]}.`)}
+function ovAct(k,v){const b=B();if(!b)return;let pg=[...OV.sel].sort((x,y)=>x-y);if(!pg.length)return;const snap=snapPages(b);let r=null,msg='';
+ if(k==='make'){const first=pg[0];const apart=pg.some((f,i)=>i&&f!==pg[i-1]+1);if(apart)r=movePages(b,pg,first);const m=makeChapter(b,first,first+pg.length-1);
+  msg=`Made the chapter ${m.c.n}${apart?', gathering the pages together':''}.`+(m.split.length?` ${m.split.join(', ')} was split in two.`:'')}
+ else if(k==='add'){const c=chList(b).find(x=>x.id===v);if(!c)return;pg=pg.filter(f=>!(f>=c.a&&f<=c.z));if(pg.length){r=movePages(b,pg,c.z+1);const l=chList(b).map(x=>({...x})),x=l.find(y=>y.id===v);if(x){x.z+=pg.length;setChapters(b,l)}}msg=`Added to ${c.n}.`}
+ else if(k==='rem'){for(const c of chaptersOf(b)){const ids=pg.filter(f=>f>=c.a&&f<=c.z);if(!ids.length)continue;const cur=chList(b).find(x=>x.id===c.id);
+   if(ids.length===cur.z-cur.a+1){setChapters(b,chList(b).filter(x=>x.id!==c.id));continue}
+   // pages at either end just leave; pages from the middle move to just after the chapter
+   const pre=ids.every((f,i)=>f===cur.a+i),suf=ids.every((f,i)=>f===cur.z-ids.length+1+i);
+   if(pre||suf){setChapters(b,chList(b).map(x=>x.id!==c.id?x:pre?{...x,a:ids.at(-1)+1}:{...x,z:ids[0]-1}));pg=pg.filter(f=>!ids.includes(f));continue}
+   const rr=movePages(b,ids,cur.z+1);r=r?{next:rr.next.map(f=>r.next[f-1]),gone:[...r.gone,...rr.gone]}:rr;const l=chList(b).map(x=>({...x})),x=l.find(y=>y.id===c.id);if(x&&x.z>=x.a){setChapters(b,l)}
+   pg=pg.filter(f=>!ids.includes(f))}msg='Removed from the chapter.'}
+ else if(k==='move'){const to=Math.max(1,Math.min(faces(b)+1,+v||0));if(!to)return;r=movePages(b,pg,to);msg=pg.length>1?`Moved ${pg.length} pages.`:`Moved page ${pg[0]}.`}
+ else if(k==='clear'){OV.sel.clear();ovRender();return}
+ ovAfter(b,r,snap,msg)}
+{const g=$('#ovGrid'),d=$('#dlgOverview');
+ $('#ovBtn').onclick=()=>openOverview();$('#ovClose').onclick=()=>d.close();$('#ovChap').onclick=()=>{d.close();openChapters()};
+ $('#ovSel').onclick=()=>{OV.selMode=!OV.selMode;OV.sel.clear();ovRender()};
+ $('#ovBar').addEventListener('click',e=>{const a=e.target.closest('button[data-ovact]');if(a)ovAct(a.dataset.ovact)});
+ $('#ovBar').addEventListener('change',e=>{const a=e.target.closest('[data-ovact]');if(a&&a.value)ovAct(a.dataset.ovact,a.value)});
+ const tileAt=(x,y)=>document.elementFromPoint(x,y)?.closest?.('#ovGrid .ot');
+ const pick=(f,on)=>{if(on)OV.sel.add(f);else OV.sel.delete(f);const t=g.querySelector(`.ot[data-f="${f}"]`);if(t){t.classList.toggle('on',on);t.setAttribute('aria-pressed',on)}};
+ // chapter headers: open and close (outside Select), or select the whole chapter (in Select)
+ g.addEventListener('click',e=>{const h=e.target.closest('[data-ovch]');if(h){const b=B(),c=chaptersOf(b).find(x=>x.id===h.dataset.ovch);if(!c)return;
+   if(OV.selMode){const all=[...Array(c.z-c.a+1)].every((_,i)=>OV.sel.has(c.a+i));for(let f=c.a;f<=c.z;f++)pick(f,!all);ovBar();return}
+   S.ovShut??={};const l=new Set(arr(S.ovShut[b.id]));if(l.has(c.id))l.delete(c.id);else l.add(c.id);S.ovShut[b.id]=[...l];save();ovRender();return}
+  const t=e.target.closest('.ot');if(!t||OV.dragged){OV.dragged=false;return}const f=+t.dataset.f;
+  if(OV.selMode){if(e.shiftKey&&OV.last){const[a,z]=[Math.min(OV.last,f),Math.max(OV.last,f)];for(let k=a;k<=z;k++)pick(k,true)}else pick(f,!OV.sel.has(f));OV.last=f;ovBar();return}
+  d.close();goSpread(spreadOf(B(),f))});
+ // Dragging: press and hold (touch) or drag (mouse). The tile stays put, hidden; a ghost follows the finger and a bar shows where it will land.
+ let hold=null,start=null,ghost=null,mark=null,swipe=null,raf=0,lastPt=null;
+ const clearMark=()=>{mark?.classList.remove('dropL','dropR');mark=null};
+ const begin=(t,e)=>{const f=+t.dataset.f,pages=OV.sel.has(f)&&OV.sel.size?[...OV.sel].sort((x,y)=>x-y):[f];OV.drag={f,pages};navigator.vibrate?.(12);
+  ghost=t.cloneNode(true);ghost.classList.add('ovghost');ghost.removeAttribute('data-f');const r=t.getBoundingClientRect();ghost.style.width=r.width+'px';
+  if(pages.length>1)ghost.dataset.n=pages.length;d.append(ghost);for(const p of pages)g.querySelector(`.ot[data-f="${p}"]`)?.classList.add('lifted');moveGhost(e.clientX,e.clientY);
+  try{g.setPointerCapture(e.pointerId)}catch(x){}};
+ const moveGhost=(x,y)=>{lastPt=[x,y];if(!ghost)return;ghost.style.transform=`translate(${x-ghost.offsetWidth/2}px,${y-ghost.offsetHeight*.6}px)`;
+  ghost.hidden=true;const t=tileAt(x,y);ghost.hidden=false;clearMark();if(t&&!OV.drag.pages.includes(+t.dataset.f)){const r=t.getBoundingClientRect();mark=t;t.classList.add(x<r.left+r.width/2?'dropL':'dropR')}};
+ const edge=()=>{raf=0;if(!OV.drag||!lastPt)return;const r=g.getBoundingClientRect(),y=lastPt[1],k=y<r.top+56?-1:y>r.bottom-56?1:0;if(k){g.scrollTop+=k*14;moveGhost(...lastPt);raf=requestAnimationFrame(edge)}};
+ const finish=ok=>{clearTimeout(hold);hold=null;const dr=OV.drag;if(dr){const t=mark,side=mark?.classList.contains('dropR');clearMark();ghost?.remove();ghost=null;$$('#ovGrid .lifted').forEach(x=>x.classList.remove('lifted'));OV.drag=null;OV.dragged=true;setTimeout(()=>OV.dragged=false,50);
+   if(ok&&t){const f=+t.dataset.f;ovMove(dr.pages,side?f+1:f)}}swipe=null;start=null};
+ g.addEventListener('pointerdown',e=>{const t=e.target.closest('.ot');if(!t||e.button>0)return;start={x:e.clientX,y:e.clientY,t,id:e.pointerId,touch:e.pointerType!=='mouse'};
+  if(OV.selMode&&start.touch){swipe={on:!OV.sel.has(+t.dataset.f),armed:false};return}
+  if(start.touch)hold=setTimeout(()=>{hold=null;if(start)begin(t,e)},350)});
+ g.addEventListener('pointermove',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;
+  if(OV.drag){moveGhost(e.clientX,e.clientY);if(!raf)raf=requestAnimationFrame(edge);return}
+  if(swipe){if(!swipe.armed&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){swipe.armed=true;try{g.setPointerCapture(e.pointerId)}catch(x){}}if(swipe.armed){const t=tileAt(e.clientX,e.clientY);if(t){pick(+t.dataset.f,swipe.on);OV.last=+t.dataset.f;ovBar()}OV.dragged=true}return}
+  if(hold&&Math.hypot(dx,dy)>8){clearTimeout(hold);hold=null;start=null;return}   // it was a scroll
+  if(!start.touch&&!OV.selMode&&Math.hypot(dx,dy)>5)begin(start.t,e);else if(!start.touch&&OV.selMode&&OV.sel.has(+start.t.dataset.f)&&Math.hypot(dx,dy)>5)begin(start.t,e)});
+ g.addEventListener('pointerup',()=>finish(true));g.addEventListener('pointercancel',()=>finish(false));
+ // iPhone: once a page is lifted, stop the list from scrolling under the finger
+ g.addEventListener('touchmove',e=>{if(OV.drag||swipe?.armed)e.preventDefault()},{passive:false});
+ g.addEventListener('contextmenu',e=>{if(e.target.closest('.ot'))e.preventDefault()});
+ d.addEventListener('close',()=>{finish(false);OV.selMode=false;OV.sel.clear()})}
 /* ---------- plan collection ---------- */
 const PL=new Map();let PLOAD={on:false};let PSHOW=240,LAST=[],planTok=0;
 const SHORT={first:'1st Ed',shadowless:'Shadowless',normal:'Normal',holo:'Holo',reverse:'Reverse',pokeball:'Poké Ball',masterball:'Master Ball',wpromo:'W stamp'};
@@ -2293,7 +2755,7 @@ function itemsFor(F){let cards=srcCards(F);
  cards=cards.filter(c=>{const t=TYPES.includes(c.type)?c.type:'Pokémon';if(!F.types.includes(t))return false;if(F.gens.length&&!(t==='Pokémon'&&c.dex.some(d=>F.gens.includes(genOf(d)))))return false;if(tf&&!(xo.has(c.id)&&!F.xtags)&&!tagOk(F,c))return false;return!q||c.name.toLowerCase().includes(q)||(c.jn||'').toLowerCase().includes(q)||artHas(artOf(c),q)||!!c.src&&anorm(c.src+' '+jstName(c)).includes(anorm(q))});
  let items=F.exp?cards.flatMap(c=>varsOf(c).map(v=>({c,v}))):cards.flatMap(c=>[{c},...(isSolo(c,'normal')&&baseVars(c)[0]!=='normal'?['normal']:[]).concat(extrasOf(c)).map(v=>({c,v,x:true}))]);
  const st=it=>(it.v?[it.v]:baseVars(it.c)).map(v=>S.status[skey(it.c.id,v)]);
- if(F.show!=='all')items=items.filter(it=>{const a=st(it);return F.show==='plan'?a.some(Boolean):F.show==='want'?a.includes('w'):F.show==='have'?a.includes('h'):!a.some(Boolean)});
+ if(F.show!=='all')items=items.filter(it=>{const a=st(it);return F.show==='plan'?a.some(Boolean):F.show==='want'?a.includes('w'):F.show==='have'?a.includes('h'):F.show==='nob'?nobOf(it.c,it.v?[it.v]:baseVars(it.c)).length>0:!a.some(Boolean)});
  const pmax=it=>Math.max(-1,...(it.v?[it.v]:baseVars(it.c)).map(v=>it.c.pr[v]??-1));const d0=c=>dexKey(c);const sk=c=>rel(c.set)+'|'+c.set;
  const cmp={set:(a,b)=>rel(a.c.set).localeCompare(rel(b.c.set))||a.c.set.localeCompare(b.c.set)||numCmp(a.c.num,b.c.num),
   setnew:(a,b)=>rel(b.c.set).localeCompare(rel(a.c.set))||a.c.set.localeCompare(b.c.set)||numCmp(a.c.num,b.c.num),
@@ -2309,8 +2771,8 @@ const ownTile=(c,v)=>String(v||'').startsWith('x.')||isSolo(c,v)&&baseVars(c)[0]
 function xbadgeTxt(k){const [,t,f,st,sz]=k.split('.');if(f==='box')return boxName(t);const p=[];if(st)p.push(st.split('+').map(stampName).join(' + ')+' stamp');if(f)p.push(foilName(f)+(t==='reverse'?' reverse':' holo'));else if(/play-pokemon/.test(st)&&t)p.push(t==='holo'?'holo':'non-holo');if(sz)p.push(tcase(sz));return p.join(' · ')||xlabel(k)}
 function tile(it){const c=it.c,vs=it.v?[it.v]:baseVars(c);const xv=ownTile(c,it.v)?it.v:null,so=xv==='normal';const sts=vs.map(v=>S.status[skey(c.id,v)]);const has=sts.includes('h'),want=sts.includes('w');
  const pick=it.v||vs.find(v=>S.status[skey(c.id,v)])||pickBest(c);const p=vs.map(v=>c.pr[v]).filter(x=>x!=null);
- const inb=xv?(INBV.get(c.id+'|'+xv)||0):(INB.get(c.id)||0);
- return`<div class="pt${has?' has':want?' want':''}" data-tc="${esc(c.id)}" data-card="${esc(c.id)}" data-tv="${esc(it.v||'')}" draggable="true"><button class="ptimg" data-zc="${esc(c.id)}" data-tv="${esc(it.v||'')}" aria-label="Enlarge ${esc(c.name)} ${esc(c.setName)} ${esc(c.num)} (${has?'owned':want?'wanted':'not marked'})">${imgTag(c,'loading="lazy" decoding="async"')}${c.reg?`<span class="rgb ${c.reg}${isExcl(c)?' x':''}">${REGS[c.reg]}${xFlag(c)}</span>`:''}${xv?`<span class="xbadge" title="${esc(so?'Not in packs. Only from: '+soloNote(soloOf(c)):VAR[xv])}. Shown with the regular card's picture; no photo of this printing is available.">${esc(so?'Non-holo · '+soloFrom(c):xbadgeTxt(xv))}</span>`:''}${has?'<span class="mk">✓</span>':want?'<span class="mk">★</span>':''}</button>
+ const inb=xv?(INBV.get(c.id+'|'+xv)||0):(INB.get(c.id)||0),nob=has&&nobOf(c,vs).length>0;
+ return`<div class="pt${has?' has':want?' want':''}${nob?' nob':''}" data-tc="${esc(c.id)}" data-card="${esc(c.id)}" data-tv="${esc(it.v||'')}" draggable="true"><button class="ptimg" data-zc="${esc(c.id)}" data-tv="${esc(it.v||'')}" aria-label="Enlarge ${esc(c.name)} ${esc(c.setName)} ${esc(c.num)} (${has?(nob?'owned, not in a binder':'owned'):want?'wanted':'not marked'})">${imgTag(c,'loading="lazy" decoding="async"')}${c.reg?`<span class="rgb ${c.reg}${isExcl(c)?' x':''}">${REGS[c.reg]}${xFlag(c)}</span>`:''}${xv?`<span class="xbadge" title="${esc(so?'Not in packs. Only from: '+soloNote(soloOf(c)):VAR[xv])}. Shown with the regular card's picture; no photo of this printing is available.">${esc(so?'Non-holo · '+soloFrom(c):xbadgeTxt(xv))}</span>`:''}${has?'<span class="mk">✓</span>':want?'<span class="mk">★</span>':''}${nob?'<span class="nobt">No binder</span>':''}</button>
  <div class="ptn">${skB('mon',c,c.name)}${c.jn&&c.jn!==c.name?`<span class="jn" lang="ja">${esc(c.jn)}</span>`:''}${xv?`<span class="small mute" style="display:block;font-weight:400">${esc(so?'Only from: '+soloNote(soloOf(c)):VAR[xv])}</span>`:''}${inb?`<span class="inb" title="Already in this binder">In binder${inb>1?' ×'+inb:''}</span><button type="button" class="inbx" data-unbind="${esc(c.id)}" data-uv="${esc(xv||'')}" aria-label="Remove ${esc(c.name)} from the binder" title="Remove from binder">✕</button>`:''}</div><div class="mute">${skB('set',c,c.reg?RSET.get(c.set)?.code||c.setName:c.setName)}${c.num==='—'?'':' · '+esc(c.num)}${p.length?' · '+money(Math.min(...p)):''}</div>
  <div class="chips">${vs.map(v=>{const s=S.status[skey(c.id,v)],pp=patternOf(c,v);return`<button class="vc${s?' '+s:''}" draggable="true" data-cyc="${esc(c.id)}" data-v="${esc(v)}" title="Drag to a pocket to put this version there. ${esc(VAR[v])}${c.pr[v]!=null?' · '+money(c.pr[v]):''}">${s==='h'?'✓ ':s==='w'?'★ ':''}${esc(so?'Non-holo':SHORT[v]||XSHORT[v]||VAR[v])}${pp?' ✦'+esc(patTxt(pp)):''}</button>`}).join('')}</div><button class="padd" data-add="${esc(c.id)}" data-v="${esc(it.v||'')}">${pickOn()?`Put in pocket ${PICK.i+1}`:'+ Add to binder'}</button></div>`}
 function renderGrid(){const g=$('#pgrid');const F=PS();calcINB();
@@ -2501,7 +2963,8 @@ for(const c of ZHMAP.values())CARDS.set(c.id,c);
 const nk=s=>String(s||'').normalize('NFKC').replace(/[\s.'’\-:・]/g,'').toLowerCase();
 let JNS=null,ENS=null;
 const jns=()=>JNS??=JNAMES.map((n,i)=>[nk(n),i+1]).sort((a,b)=>b[0].length-a[0].length);
-const ens=()=>ENS??=Object.entries(SPECIES||{}).map(([d,n])=>[nk(n),+d]).filter(x=>x[0].length>2).sort((a,b)=>b[0].length-a[0].length);
+// v39: only kept once there are names, so a list that failed to load is tried again later
+const ens=()=>{if(ENS?.length)return ENS;const l=Object.entries(SPECIES||{}).map(([d,n])=>[nk(n),+d]).filter(x=>x[0].length>2).sort((a,b)=>b[0].length-a[0].length);if(l.length)ENS=l;return l};
 const findSp=(nm,list)=>{const k=nk(nm);for(const [n,d] of list)if(k.includes(n))return[n,d];return null};
 const dexFromJa=nm=>{const r=findSp(nm,jns());return r?[r[1]]:[]};
 const dexFromEn=nm=>{const r=findSp(nm,ens());return r?[r[1]]:[]};
@@ -2528,8 +2991,8 @@ function loadJx(){if(JXM)return Promise.resolve(JXM);return JXP??=(async()=>{
  for(const [si,k,tot,nm,jn,dex,kind,a,x,src,d,holo,pg,tp,stp] of j.cards)ids[si].l.push({id:'ja:'+ids[si].id+'-'+k,sid:ids[si].id,num:tot?k+'/'+tot:/^\d+$/.test(k)?k:'',name:nm,jn,dex,kind,ill:a,xj:x,src,d,holo,pg:pg||nm,tp:tp||0,stp:stp||''});
  JXM=m;for(let v=35;v<APP_VER;v++)DB.del('jx:'+v);DB.del('enidx');return m})().catch(e=>{JXP=null;throw e})}
 const jxNum=c=>String(c.num).split('/')[0];
-function jxCard(c){const rid='ja:'+c.sid,st=RSET.get(rid);const dex=c.dex?.length?c.dex:c.kind==='P'?dexFromEn(c.name):[];
- return{id:c.id,reg:'ja',name:c.name,jn:c.jn,num:c.num?jxNum(c):'—',set:rid,setName:st?st.name:c.sid,rarity:'Promo',dex,type:c.kind==='P'?'Pokémon':c.kind==='E'?'Energy':'Trainer',sub:[],s:tcgPic(c.tp,'200w'),l:tcgPic(c.tp,'in_1000x1000'),pv:[c.holo?'holo':'normal'],pr:{},url:'',upd:'',ill:c.ill,tt:'',xj:c.xj===4?0:c.xj,src:c.src,stp:c.stp||'',pg:c.pg,tp:c.tp,yr:(c.d||'').slice(0,4)}}
+function jxCard(c){const rid='ja:'+c.sid,st=RSET.get(rid);const dex=c.dex?.length?c.dex:c.kind==='P'?(r=>r.length?r:dexFromJa(c.jn))(dexFromEn(c.name)):[];
+ return{id:c.id,reg:'ja',name:c.name,jn:c.jn,num:c.num?jxNum(c):'—',full:c.num||'',set:rid,setName:st?st.name:c.sid,rarity:'Promo',dex,type:c.kind==='P'?'Pokémon':c.kind==='E'?'Energy':'Trainer',sub:[],s:tcgPic(c.tp,'200w'),l:tcgPic(c.tp,'in_1000x1000'),pv:[c.holo?'holo':'normal'],pr:{},url:'',upd:'',ill:c.ill,tt:'',xj:c.xj===4?0:c.xj,src:c.src,stp:c.stp||'',pg:c.pg,tp:c.tp,yr:(c.d||'').slice(0,4)}}
 const jxOn=(h,c)=>Object.assign(h,{name:c.name,jn:c.jn||h.jn,src:c.src,stp:c.stp,pg:c.pg,yr:(c.d||'').slice(0,4),...(h.s?{}:{s:tcgPic(c.tp,'200w'),l:tcgPic(c.tp,'in_1000x1000'),tp:c.tp}),ill:h.ill||c.ill,dex:h.dex.length?h.dex:c.dex},c.xj===4&&h.ill?{}:{xj:c.xj===4?0:c.xj});
 // Put what Bulbapedia knows onto TCGdex's list of the same set, and add the cards TCGdex lacks
 function jxMerge(sid,list){const s=JXM?.get(sid);if(!s)return list;const by=new Map(list.map(c=>[nn(c.num),c])),add=[];
@@ -2697,7 +3160,7 @@ $('#fOwn').addEventListener('submit',async e=>{if(e.submitter?.value!=='ok')retu
 
 
 /* ---------- version, updates, What's new, Home Screen install ---------- */
-const APP_VER=38,NOTES=[{"v": 38, "d": "2026-12-20", "t": "Cards you have for now", "n": ["Press Own on a different version of a card in a pocket (like the Normal when the pocket is planned as Reverse holo) and the pocket shows the one you have for now. The planned version stays as a greyed Goal tag, until you press Own on it.", "Using a Japanese card until you find the English one? Open the pocket, press \"Have a different card here for now?\" and choose it. The pocket shows its picture, with the English card as the goal.", "Press Want on another version in a pocket and that version becomes the pocket's goal.", "Replacing a card with another version of the same card keeps its condition, date and price paid."]}, {"v": 37, "d": "2026-12-20", "t": "Collection, card details and type colours", "n": ["Opening a card now colours the card view by the Pokémon's type, like green for Grass and red for Fire. Trainers keep your binder's colour.", "Every pocket has boxes for Condition (NM to Damaged), Date bought, Price paid and Notes. Your old notes are in Notes.", "New Collection, the fanned-cards tile on the Binders page: cards you own that aren't in a binder. Press + Collection on any card to add a copy. Collection copies can also be marked Graded, with the company and grade.", "In the Collection, turn on Show cards in binders to see what you own in each binder. Each binder opens and closes, and has its own Show switch.", "If you have the card somewhere else, the card view lists it under Other copies, like \"Pidgeotto δ · Reverse holo – Eras Binder, page 12\". The ↗ button takes you straight to it.", "Undo now works on messages that pop up while a window is open."]}, {"v": 36, "d": "2026-12-20", "t": "Bug fixes", "n": ["Adding a card from the Plan page no longer replaces one by accident. On a phone, this happened after you cancelled Replace, or just looked at a card, and then pressed + Add. It now goes to the next empty pocket, unless you started with Replace.", "Undo no longer overwrites a card you put in that pocket in the meantime.", "Remove from binder now works for stamped and other special versions, and an empty Pokédex pocket can be removed.", "Arrow keys only turn the pages of the binder you're looking at. With a shared binder open, they also turned pages in your own.", "Japanese cards that haven't been compared with English ones yet say so and have a Check it now button, instead of staying on \"Checking…\".", "Smaller fixes: the Plan page updates after you change a pocket from its details, and syncing no longer clears the password box when you delete an account."]}, {"v": 35, "d": "2026-12-20", "t": "Japanese promos and exclusives", "n": ["Japanese exclusives now include the promos: Pokémon Center, CoroCoro, McDonald's, tournament and movie cards from 1996 on, plus vending machine, VS and other cards only Japan got. That's over 1,000 more cards, like the poncho Pikachu cards.", "What counts as exclusive: art English never had, or had only in another era, like old cards Japan reprinted years later.", "New JP stamp switch under Regional exclusives, on by default: over 900 cards whose art is in English too, but with a stamp only Japan used, like Pokémon Card Gym, Pokémon Center or CoroCoro. Set logos don't count.", "Each card says where it came from and which stamp it has, and links to its Bulbapedia page. The filter box on the Plan page searches that too: try \"Pokémon Center\".", "Turn on Japanese under Sets to browse whole promo sets, like XY-P or BW-P. Most have a picture, shown from TCGplayer; for the rest you can add a picture link from the enlarged card."]}, {"v": 34, "d": "2026-12-19", "t": "Share links, folders and a better way to add cards", "n": ["Share a binder with a link: the new link button next to the binder's name. Anyone can open it and turn the pages, without an account. It follows your changes, and you can switch it off at any time. Your notes are never included, and what you own only if you choose to.", "Put binders on your public page, and add friends by username under Binders to see theirs.", "Folders for your binders. Press Arrange on the Binders page to drag binders and folders into any order. It's the same on all your devices, and the binder list at the top follows it.", "Phone: the Find tab is gone. Tap an empty pocket, or Replace on a card, to search every set on the Plan page; the card you add goes into that pocket and brings you back. The spot is now Binders.", "Computer: the side panel is folded away, so the binder gets the whole window. Add cards opens it.", "Plan page: with no sets ticked, the search box looks through every set. Error cards moved here too, now with pictures.", "Non-holo cards that aren't in packs, like the Build & Battle or League Battle Deck ones, have their own purple flag that says where they come from, and their own tile on the Plan page.", "Master sets: those non-holos now belong to Box and blister exclusives. A plain Master set keeps to what packs have, so rebuilding one leaves them out unless you tick that option."]}, {"v": 33, "d": "2026-12-19", "t": "Smoother Google sign-in", "n": ["Continue with Google now has a waiting screen. Going to another app for a two-step code and coming back no longer shows an error while the sign-in is still going.", "If your phone closes the app while you're getting the code, it picks up where you left off. If Google's window gets lost, you can try again or use your email.", "\"Your binders are only saved in this browser\" no longer shows while you're signed in, because your binders are in your account.", "If syncing stops, because you got signed out or something can't be saved to your account, that spot now says so and has a button to fix it or see why.", "Opening Binder settings no longer opens your phone's keyboard. Tap the name when you want to change it.", "The rebuild preview now says why each card is removed: listed twice before, a different card with the same name, left out by your choices, or a card database that didn't answer. Versions show their names instead of codes."]}, {"v": 32, "d": "2026-12-19", "t": "True reprints and Play! stamps", "n": ["Master sets: \"Reprints and promos\" now means the same card again, with the same HP, attacks and abilities and only the art, foil or stamp different. Other cards of the same Pokémon, like Black Bolt's Dwebble in Destined Rivals, are left out. Rebuild an existing binder to apply it.", "Play! Pokémon Prize Pack stamps, holo and non-holo, for every card in Series One to Ten.", "Premier Ball League stamps have their own name, including the Judge versions and this season's Shaymin. Pokémon TCG Gym stamps from Asia do too.", "Non-holo cards from League Battle Decks no longer show as a league stamp, and Build & Battle promos no longer show up twice."]}, {"v": 31, "d": "2026-12-19", "t": "Drag a version into a pocket", "n": ["Grab a version (Normal, Reverse, Holo, a stamp) on the Plan page or in the Cards tab and drop it on a pocket to put exactly that version there. Dropping it on a pocket with the same card switches the version and keeps your note. A click still marks it as wanted or owned.", "With the binder alongside on the Plan page, the scrollbar for the results is now at the edge of the results, not past the binder. Sets, results and binder each scroll on their own, and the top bar stays in view.", "The mouse wheel over the binder still scrolls the results. Switching Binder alongside on or off keeps you at the same card.", "Dropping a card into a binder with no saved empty pockets could put it in the first free pocket instead of the one you chose; fixed."]}, {"v": 30, "d": "2026-12-19", "t": "Subsets that light up, Team Plasma and easier long lists", "n": ["Subsets & special cards now light up when your ticked sets have them, with how many cards each has. They're all on to begin with; tap one to hide it.", "Only what I pick: starts with nothing, then shows just the subsets you choose.", "New subset: Team Plasma. It goes by the marking on the card, so it finds the Pokémon, Trainers and Energy in any set.", "Long lists on the Plan page: scroll up a little and the top bar, filter and sort slide back in, without losing your place. A button takes you to the top and then back to the card you were at.", "Clearing the name filter, or closing Sets and filters on a phone, returns you to where you were. The search box in the Cards tab stays in view while you scroll the results.", "The EX (Black & White, XY) button found nothing; fixed. Owner's, Dark and Light Pokémon no longer pick up Trainer cards such as Professor's Research.", "Trial: Continue with Google now shows in the iPhone Home Screen app too. If it doesn't bring you back signed in, it says so with a code, and email sign-in still works."]}, {"v": 29, "d": "2026-12-18", "t": "Bigger cards, artist search and Back", "n": ["Enlarged cards are much bigger. On a computer the card fills the height of the window, with its details and buttons beside it. On phones it's about half again as wide.", "Search by artist: type a name in the Cards tab, or in the filter on the Plan page. The Plan page can also search every set for what you typed.", "Click a Pokémon's name, a set or an artist to see every matching card from every set. Tick sets while you're there to narrow it down.", "Back returns to the search, filters and place you came from, step by step. Your browser's own Back and the swipe on a phone do the same.", "Anything you look up this way can be saved as a category or made into a binder.", "McDonald's cards from 2011 to 2016 no longer show a \"Box or blister version\" that never existed.", "When a whole set has the same stamp on every card, it no longer shows up as a second version: McDonald's 2012, 2014 and 2021, and 30th Celebration.", "Want and own marks and binder pockets saved on those extra copies moved to the real card."]}, {"v": 28, "d": "2026-12-18", "t": "Promo versions listed once", "n": ["Promos that Bulbapedia lists on two pages show up once, with their finish, e.g. Crosshatch Holo for championship promos.", "1st to 4th Place, League Cup and Battle Academy stamps are recognized on every set, and a theme deck's non-holo counts as the non-holo version.", "The Plan page on a medium-wide window or tablet no longer lets the binder slide over the list of sets.", "On a computer, scrollbars are slim and no longer cut off the rounded corners of the side panel and other windows."]}, {"v": 27, "d": "2026-12-18", "t": "A new look", "n": ["The whole app takes the color of the open binder, and turns red when none is open. Prefer it always bright red? Choose Pokédex red under You.", "Page light: the colors of the cards on the page glow behind the binder through frosted glass, and change with every page. You can turn it off under You.", "Cards pop out when you tap them: the shell splits open on clear glass with the card, its versions, your note and its prices. Move, Replace and Remove sit at the bottom.", "The blue light flashes whenever something is loading, with lines that circle it differently every time.", "On phones, the page buttons and Binder, Find, Plan and You sit at the bottom, within reach of your thumb.", "All binders: a new page that lists every binder with its color. On a phone, tap Binder while a binder is open.", "Every binder has a color. Yours got a starting color; change it in the binder's settings or under You.", "Choose what shows on each card: owned tick, version badge, remove button and price. Prices on cards are off to begin with.", "Menus are dark to match the new look. Light is still there under You, Panels and menus.", "Insert mode now works when you move a card that's already in the binder: the ones in between move over by one, with Undo. On a phone, the switch is next to Move. The switch could also show on while the setting was off; fixed.", "Gen 3 reverse holos are listed once. The set logo printed on them made 934 cards show up a second time as \"Set logo stamp\", and a few energy and Cosmos holos were doubled too. Marks and pockets under the old name moved to the reverse holo.", "Regional exclusives load again. TCGdex changed what it accepts, and some Japanese sets could also show another set's cards.", "New pockets now pick holo over reverse holo, and reverse holo over non-holo. Versions are listed the other way up: non-holo, reverse holo, holo, each followed by its own promos. Pockets you already filled don't change. You can still pick reverse holo first under You.", "Far more versions: staff and prerelease promos, regional, state and national championship cards, Pokémon League and placement stamps, jumbos, and box or blister versions, for every set. They come from Bulbapedia and fill in what TCGdex doesn't have, which was nearly everything for XY, Sun & Moon and most promos. Tap a card to see where each version came from.", "Master sets with box exclusives no longer add an extra \"Common\" or \"Uncommon\" copy of ordinary cards in older sets.", "Fixed: after adding a card from its enlarged view, the arrow keys move to the next card again instead of turning the page behind it. Dragging a card from the plan also works when the browser loses the drag data.", "Fixed: removing a card from its enlarged view can be undone again, and two open tabs that save at the same moment now keep both changes."]}, {"v": 26, "d": "2026-12-18", "t": "Profile files load again", "n": ["Fixed: loading a profile file with price history stopped with \"Couldn't read that profile\". Your files were fine; version 25 had a mistake in it.", "A damaged price history entry is now skipped instead of stopping your binders from loading."]}, {"v": 25, "d": "2026-12-18", "t": "Safer saving and sync", "n": ["Turning pages no longer syncs. Each device keeps its own place, so browsing on your phone and PC can't create duplicate binders.", "Delete always removes the binder you opened, even if another device changes it at that moment.", "Loading a profile file or snapshot while signed in now asks whether to add it to your binders or replace everything on every device.", "Categories and presets made on different devices are combined instead of overwriting each other.", "Changes are saved when you switch apps on iPhone, and the newest copy always loads, even if the browser's storage filled up.", "Signing out sends your last changes first and tells you if anything hasn't been saved. Clearing a shared computer now removes snapshots and API keys too.", "Sync starts again by itself if the app was opened without signal. A binder that's too big to sync no longer holds up the others.", "Rebuilding a master set keeps the day each card was added, so price charts stay right.", "Every binder is checked when it's loaded or synced, ready for sharing with friends."]}, {"v": 24, "d": "2026-12-18", "t": "Accounts and sync", "n": ["Create a free account to keep your binders on every device: changes on your phone show up on your PC within seconds, and the other way round.", "Only you can read or change your binders. Friends will see your username, never your email.", "New welcome page for first-time visitors, also at the #join link, to share with friends.", "Everything still saves on your device first and works offline; it syncs when you're back online.", "If the same binder changes on two devices while offline, both versions are kept.", "Account panel in Data & backup: sync status, sign out (optionally clearing a shared computer) and delete account."]}, {"v": 23, "d": "2026-12-18", "t": "Master sets your way", "n": ["Build a master set now has five levels, each with a short description: Base, Complete, Master, Grandmaster and Completionist.", "Tick exactly what to include: reverse holos, pattern reverses, stamped versions, box and blister exclusives, error cards, jumbos, and same-name reprints from later sets (like Ascended Heroes), which you can untick one by one.", "Rarity checklist split into Pokémon, Trainer and Energy. For example, keep Trainer special illustration rares but skip the Pokémon ones.", "Keep full arts, golds, illustration rares and promos next to the regular card with the same name.", "Save your mix as a named preset and make it the default. Rebuild an existing master set from Binder settings, with a preview of what changes and Undo.", "Fixed: Ascended Heroes cards with two pattern reverses (Energy and a ball, or Team Rocket) now show both."]}, {"v": 22, "d": "2026-12-18", "t": "Dialogs fit your phone", "n": ["Windows like Data & backup no longer slide sideways on iPhone.", "The Save and Close buttons now stay at the bottom of the window while you scroll, above Safari's toolbar.", "Long windows fit the visible screen, even when Safari's address bar is showing."]}, {"v": 21, "d": "2026-12-18", "t": "Install it and get updates", "n": ["The planner now lives at a web address, so everyone always has the latest version.", "When an update is out, a bar at the top says so. Reload to get it, and see what changed under What's new.", "On iPhone, add it to your Home Screen (Share, then Add to Home Screen). It opens like an app and keeps your binders saved.", "Works offline after your first visit. Card pictures you've already seen stay available.", "Your version number and these notes are under Data & backup."]}, {"v": 20, "d": "2026-12-18", "t": "Mark many cards owned or not owned", "n": ["New Mark owned / not owned button next to Price charts. Set a whole binder, the pages on screen, selected pockets or every binder at once.", "It can also clear the marks an imported binder put on the wrong version of a card.", "Everything can be undone right after."]}, {"v": 19, "d": "2026-12-18", "t": "Japanese and Chinese cards", "n": ["Plan view now has English, Japanese and Simplified Chinese blocks. Switch each on or off; ones that are off fold away.", "Regional exclusives: mix in cards whose art was never printed in English, from the same eras you've picked.", "Japanese and Chinese cards can go in binders and show JP or CN badges (with a star when the art is exclusive)."]}, {"v": 18, "d": "2026-12-17", "t": "New look and fixes", "n": ["Cleaner Pokédex-style design. The open binder fits your screen, with a spine between the pages.", "Binders can be duplicated or deleted (with Undo) from Binder settings.", "Undo for replacing, emptying and removing cards. Pressing Enter in a dialog now saves it.", "Light or dark theme under Data & backup. Fixed the PNG export and messages hidden behind dialogs."]}],UPDATE_URL="https://wmonprode.github.io/binder-planner/",SCHEMA=1;
+const APP_VER=39,NOTES=[{"v": 39, "d": "2026-12-22", "t": "Chapters, themes and faster page turning", "n": ["New arrows take you to the first page, or to the last page with cards. Tap the last-page arrow again to go to the very last page, even if it's empty. On a computer, Home and End do the same.", "Page slider: drag along the bottom to flip through your binder, with the page number and chapter shown as you go. Tap anywhere on it to jump.", "Chapters: name a run of pages, like Kanto for pages 1 to 20, and give it its own colour or theme. Jump to any chapter from the list above the binder. The slider shows each chapter's colour.", "Page overview: the new grid button shows every page at once, with pockets coloured by card type. Press and hold a page to drag it somewhere else, and its cards move with it. Select several pages to move them together or make them a chapter.", "Themes: 30 game version themes from Red to Scarlet and Violet, including gem, pearl and metallic finishes. Choose one for a whole binder or a single chapter. Plain keeps today's look.", "Binder covers: choose an emblem and a cover colour for each binder in Binder settings, or let it follow the theme.", "Cards you own that aren't in a binder now have a red ring and a No binder tag on the Plan page. Show: owned, not in a binder lists them, and the Collection tile counts them. Graded and sealed Collection copies don't count, and Collection copies can now be marked Sealed.", "Search eBay: every card view has a link that searches eBay for that card by name, number and set.", "Six more Arceus movie promos: the three Spiky-eared Pichu M and three Arceus cards from the 2009 Movie Random Pack. The PokéPark Forest cards are back together as one set, numbered 001 to 009, and cards you already placed move with them.", "Japanese cards like PokéPark's Latias and Latios no longer go missing when you filter by Pokémon generation.", "Fixed: the Melee! Pokémon Scramble cards showed each other's pictures, and Add the cards marked Own that aren't in a binder added cards a second time when they were in a pocket for now.", "Friends who open your shared binders see your chapters and themes too."]}, {"v": 38, "d": "2026-12-20", "t": "Cards you have for now", "n": ["Press Own on a different version of a card in a pocket (like the Normal when the pocket is planned as Reverse holo) and the pocket shows the one you have for now. The planned version stays as a greyed Goal tag, until you press Own on it.", "Using a Japanese card until you find the English one? Open the pocket, press \"Have a different card here for now?\" and choose it. The pocket shows its picture, with the English card as the goal.", "Press Want on another version in a pocket and that version becomes the pocket's goal.", "Replacing a card with another version of the same card keeps its condition, date and price paid."]}, {"v": 37, "d": "2026-12-20", "t": "Collection, card details and type colours", "n": ["Opening a card now colours the card view by the Pokémon's type, like green for Grass and red for Fire. Trainers keep your binder's colour.", "Every pocket has boxes for Condition (NM to Damaged), Date bought, Price paid and Notes. Your old notes are in Notes.", "New Collection, the fanned-cards tile on the Binders page: cards you own that aren't in a binder. Press + Collection on any card to add a copy. Collection copies can also be marked Graded, with the company and grade.", "In the Collection, turn on Show cards in binders to see what you own in each binder. Each binder opens and closes, and has its own Show switch.", "If you have the card somewhere else, the card view lists it under Other copies, like \"Pidgeotto δ · Reverse holo – Eras Binder, page 12\". The ↗ button takes you straight to it.", "Undo now works on messages that pop up while a window is open."]}, {"v": 36, "d": "2026-12-20", "t": "Bug fixes", "n": ["Adding a card from the Plan page no longer replaces one by accident. On a phone, this happened after you cancelled Replace, or just looked at a card, and then pressed + Add. It now goes to the next empty pocket, unless you started with Replace.", "Undo no longer overwrites a card you put in that pocket in the meantime.", "Remove from binder now works for stamped and other special versions, and an empty Pokédex pocket can be removed.", "Arrow keys only turn the pages of the binder you're looking at. With a shared binder open, they also turned pages in your own.", "Japanese cards that haven't been compared with English ones yet say so and have a Check it now button, instead of staying on \"Checking…\".", "Smaller fixes: the Plan page updates after you change a pocket from its details, and syncing no longer clears the password box when you delete an account."]}, {"v": 35, "d": "2026-12-20", "t": "Japanese promos and exclusives", "n": ["Japanese exclusives now include the promos: Pokémon Center, CoroCoro, McDonald's, tournament and movie cards from 1996 on, plus vending machine, VS and other cards only Japan got. That's over 1,000 more cards, like the poncho Pikachu cards.", "What counts as exclusive: art English never had, or had only in another era, like old cards Japan reprinted years later.", "New JP stamp switch under Regional exclusives, on by default: over 900 cards whose art is in English too, but with a stamp only Japan used, like Pokémon Card Gym, Pokémon Center or CoroCoro. Set logos don't count.", "Each card says where it came from and which stamp it has, and links to its Bulbapedia page. The filter box on the Plan page searches that too: try \"Pokémon Center\".", "Turn on Japanese under Sets to browse whole promo sets, like XY-P or BW-P. Most have a picture, shown from TCGplayer; for the rest you can add a picture link from the enlarged card."]}, {"v": 34, "d": "2026-12-19", "t": "Share links, folders and a better way to add cards", "n": ["Share a binder with a link: the new link button next to the binder's name. Anyone can open it and turn the pages, without an account. It follows your changes, and you can switch it off at any time. Your notes are never included, and what you own only if you choose to.", "Put binders on your public page, and add friends by username under Binders to see theirs.", "Folders for your binders. Press Arrange on the Binders page to drag binders and folders into any order. It's the same on all your devices, and the binder list at the top follows it.", "Phone: the Find tab is gone. Tap an empty pocket, or Replace on a card, to search every set on the Plan page; the card you add goes into that pocket and brings you back. The spot is now Binders.", "Computer: the side panel is folded away, so the binder gets the whole window. Add cards opens it.", "Plan page: with no sets ticked, the search box looks through every set. Error cards moved here too, now with pictures.", "Non-holo cards that aren't in packs, like the Build & Battle or League Battle Deck ones, have their own purple flag that says where they come from, and their own tile on the Plan page.", "Master sets: those non-holos now belong to Box and blister exclusives. A plain Master set keeps to what packs have, so rebuilding one leaves them out unless you tick that option."]}, {"v": 33, "d": "2026-12-19", "t": "Smoother Google sign-in", "n": ["Continue with Google now has a waiting screen. Going to another app for a two-step code and coming back no longer shows an error while the sign-in is still going.", "If your phone closes the app while you're getting the code, it picks up where you left off. If Google's window gets lost, you can try again or use your email.", "\"Your binders are only saved in this browser\" no longer shows while you're signed in, because your binders are in your account.", "If syncing stops, because you got signed out or something can't be saved to your account, that spot now says so and has a button to fix it or see why.", "Opening Binder settings no longer opens your phone's keyboard. Tap the name when you want to change it.", "The rebuild preview now says why each card is removed: listed twice before, a different card with the same name, left out by your choices, or a card database that didn't answer. Versions show their names instead of codes."]}, {"v": 32, "d": "2026-12-19", "t": "True reprints and Play! stamps", "n": ["Master sets: \"Reprints and promos\" now means the same card again, with the same HP, attacks and abilities and only the art, foil or stamp different. Other cards of the same Pokémon, like Black Bolt's Dwebble in Destined Rivals, are left out. Rebuild an existing binder to apply it.", "Play! Pokémon Prize Pack stamps, holo and non-holo, for every card in Series One to Ten.", "Premier Ball League stamps have their own name, including the Judge versions and this season's Shaymin. Pokémon TCG Gym stamps from Asia do too.", "Non-holo cards from League Battle Decks no longer show as a league stamp, and Build & Battle promos no longer show up twice."]}, {"v": 31, "d": "2026-12-19", "t": "Drag a version into a pocket", "n": ["Grab a version (Normal, Reverse, Holo, a stamp) on the Plan page or in the Cards tab and drop it on a pocket to put exactly that version there. Dropping it on a pocket with the same card switches the version and keeps your note. A click still marks it as wanted or owned.", "With the binder alongside on the Plan page, the scrollbar for the results is now at the edge of the results, not past the binder. Sets, results and binder each scroll on their own, and the top bar stays in view.", "The mouse wheel over the binder still scrolls the results. Switching Binder alongside on or off keeps you at the same card.", "Dropping a card into a binder with no saved empty pockets could put it in the first free pocket instead of the one you chose; fixed."]}, {"v": 30, "d": "2026-12-19", "t": "Subsets that light up, Team Plasma and easier long lists", "n": ["Subsets & special cards now light up when your ticked sets have them, with how many cards each has. They're all on to begin with; tap one to hide it.", "Only what I pick: starts with nothing, then shows just the subsets you choose.", "New subset: Team Plasma. It goes by the marking on the card, so it finds the Pokémon, Trainers and Energy in any set.", "Long lists on the Plan page: scroll up a little and the top bar, filter and sort slide back in, without losing your place. A button takes you to the top and then back to the card you were at.", "Clearing the name filter, or closing Sets and filters on a phone, returns you to where you were. The search box in the Cards tab stays in view while you scroll the results.", "The EX (Black & White, XY) button found nothing; fixed. Owner's, Dark and Light Pokémon no longer pick up Trainer cards such as Professor's Research.", "Trial: Continue with Google now shows in the iPhone Home Screen app too. If it doesn't bring you back signed in, it says so with a code, and email sign-in still works."]}, {"v": 29, "d": "2026-12-18", "t": "Bigger cards, artist search and Back", "n": ["Enlarged cards are much bigger. On a computer the card fills the height of the window, with its details and buttons beside it. On phones it's about half again as wide.", "Search by artist: type a name in the Cards tab, or in the filter on the Plan page. The Plan page can also search every set for what you typed.", "Click a Pokémon's name, a set or an artist to see every matching card from every set. Tick sets while you're there to narrow it down.", "Back returns to the search, filters and place you came from, step by step. Your browser's own Back and the swipe on a phone do the same.", "Anything you look up this way can be saved as a category or made into a binder.", "McDonald's cards from 2011 to 2016 no longer show a \"Box or blister version\" that never existed.", "When a whole set has the same stamp on every card, it no longer shows up as a second version: McDonald's 2012, 2014 and 2021, and 30th Celebration.", "Want and own marks and binder pockets saved on those extra copies moved to the real card."]}, {"v": 28, "d": "2026-12-18", "t": "Promo versions listed once", "n": ["Promos that Bulbapedia lists on two pages show up once, with their finish, e.g. Crosshatch Holo for championship promos.", "1st to 4th Place, League Cup and Battle Academy stamps are recognized on every set, and a theme deck's non-holo counts as the non-holo version.", "The Plan page on a medium-wide window or tablet no longer lets the binder slide over the list of sets.", "On a computer, scrollbars are slim and no longer cut off the rounded corners of the side panel and other windows."]}, {"v": 27, "d": "2026-12-18", "t": "A new look", "n": ["The whole app takes the color of the open binder, and turns red when none is open. Prefer it always bright red? Choose Pokédex red under You.", "Page light: the colors of the cards on the page glow behind the binder through frosted glass, and change with every page. You can turn it off under You.", "Cards pop out when you tap them: the shell splits open on clear glass with the card, its versions, your note and its prices. Move, Replace and Remove sit at the bottom.", "The blue light flashes whenever something is loading, with lines that circle it differently every time.", "On phones, the page buttons and Binder, Find, Plan and You sit at the bottom, within reach of your thumb.", "All binders: a new page that lists every binder with its color. On a phone, tap Binder while a binder is open.", "Every binder has a color. Yours got a starting color; change it in the binder's settings or under You.", "Choose what shows on each card: owned tick, version badge, remove button and price. Prices on cards are off to begin with.", "Menus are dark to match the new look. Light is still there under You, Panels and menus.", "Insert mode now works when you move a card that's already in the binder: the ones in between move over by one, with Undo. On a phone, the switch is next to Move. The switch could also show on while the setting was off; fixed.", "Gen 3 reverse holos are listed once. The set logo printed on them made 934 cards show up a second time as \"Set logo stamp\", and a few energy and Cosmos holos were doubled too. Marks and pockets under the old name moved to the reverse holo.", "Regional exclusives load again. TCGdex changed what it accepts, and some Japanese sets could also show another set's cards.", "New pockets now pick holo over reverse holo, and reverse holo over non-holo. Versions are listed the other way up: non-holo, reverse holo, holo, each followed by its own promos. Pockets you already filled don't change. You can still pick reverse holo first under You.", "Far more versions: staff and prerelease promos, regional, state and national championship cards, Pokémon League and placement stamps, jumbos, and box or blister versions, for every set. They come from Bulbapedia and fill in what TCGdex doesn't have, which was nearly everything for XY, Sun & Moon and most promos. Tap a card to see where each version came from.", "Master sets with box exclusives no longer add an extra \"Common\" or \"Uncommon\" copy of ordinary cards in older sets.", "Fixed: after adding a card from its enlarged view, the arrow keys move to the next card again instead of turning the page behind it. Dragging a card from the plan also works when the browser loses the drag data.", "Fixed: removing a card from its enlarged view can be undone again, and two open tabs that save at the same moment now keep both changes."]}, {"v": 26, "d": "2026-12-18", "t": "Profile files load again", "n": ["Fixed: loading a profile file with price history stopped with \"Couldn't read that profile\". Your files were fine; version 25 had a mistake in it.", "A damaged price history entry is now skipped instead of stopping your binders from loading."]}, {"v": 25, "d": "2026-12-18", "t": "Safer saving and sync", "n": ["Turning pages no longer syncs. Each device keeps its own place, so browsing on your phone and PC can't create duplicate binders.", "Delete always removes the binder you opened, even if another device changes it at that moment.", "Loading a profile file or snapshot while signed in now asks whether to add it to your binders or replace everything on every device.", "Categories and presets made on different devices are combined instead of overwriting each other.", "Changes are saved when you switch apps on iPhone, and the newest copy always loads, even if the browser's storage filled up.", "Signing out sends your last changes first and tells you if anything hasn't been saved. Clearing a shared computer now removes snapshots and API keys too.", "Sync starts again by itself if the app was opened without signal. A binder that's too big to sync no longer holds up the others.", "Rebuilding a master set keeps the day each card was added, so price charts stay right.", "Every binder is checked when it's loaded or synced, ready for sharing with friends."]}, {"v": 24, "d": "2026-12-18", "t": "Accounts and sync", "n": ["Create a free account to keep your binders on every device: changes on your phone show up on your PC within seconds, and the other way round.", "Only you can read or change your binders. Friends will see your username, never your email.", "New welcome page for first-time visitors, also at the #join link, to share with friends.", "Everything still saves on your device first and works offline; it syncs when you're back online.", "If the same binder changes on two devices while offline, both versions are kept.", "Account panel in Data & backup: sync status, sign out (optionally clearing a shared computer) and delete account."]}, {"v": 23, "d": "2026-12-18", "t": "Master sets your way", "n": ["Build a master set now has five levels, each with a short description: Base, Complete, Master, Grandmaster and Completionist.", "Tick exactly what to include: reverse holos, pattern reverses, stamped versions, box and blister exclusives, error cards, jumbos, and same-name reprints from later sets (like Ascended Heroes), which you can untick one by one.", "Rarity checklist split into Pokémon, Trainer and Energy. For example, keep Trainer special illustration rares but skip the Pokémon ones.", "Keep full arts, golds, illustration rares and promos next to the regular card with the same name.", "Save your mix as a named preset and make it the default. Rebuild an existing master set from Binder settings, with a preview of what changes and Undo.", "Fixed: Ascended Heroes cards with two pattern reverses (Energy and a ball, or Team Rocket) now show both."]}, {"v": 22, "d": "2026-12-18", "t": "Dialogs fit your phone", "n": ["Windows like Data & backup no longer slide sideways on iPhone.", "The Save and Close buttons now stay at the bottom of the window while you scroll, above Safari's toolbar.", "Long windows fit the visible screen, even when Safari's address bar is showing."]}, {"v": 21, "d": "2026-12-18", "t": "Install it and get updates", "n": ["The planner now lives at a web address, so everyone always has the latest version.", "When an update is out, a bar at the top says so. Reload to get it, and see what changed under What's new.", "On iPhone, add it to your Home Screen (Share, then Add to Home Screen). It opens like an app and keeps your binders saved.", "Works offline after your first visit. Card pictures you've already seen stay available.", "Your version number and these notes are under Data & backup."]}, {"v": 20, "d": "2026-12-18", "t": "Mark many cards owned or not owned", "n": ["New Mark owned / not owned button next to Price charts. Set a whole binder, the pages on screen, selected pockets or every binder at once.", "It can also clear the marks an imported binder put on the wrong version of a card.", "Everything can be undone right after."]}, {"v": 19, "d": "2026-12-18", "t": "Japanese and Chinese cards", "n": ["Plan view now has English, Japanese and Simplified Chinese blocks. Switch each on or off; ones that are off fold away.", "Regional exclusives: mix in cards whose art was never printed in English, from the same eras you've picked.", "Japanese and Chinese cards can go in binders and show JP or CN badges (with a star when the art is exclusive)."]}, {"v": 18, "d": "2026-12-17", "t": "New look and fixes", "n": ["Cleaner Pokédex-style design. The open binder fits your screen, with a spine between the pages.", "Binders can be duplicated or deleted (with Undo) from Binder settings.", "Undo for replacing, emptying and removing cards. Pressing Enter in a dialog now saves it.", "Light or dark theme under Data & backup. Fixed the PNG export and messages hidden behind dialogs."]}],UPDATE_URL="https://wmonprode.github.io/binder-planner/",SCHEMA=1;
 const APP_BASE=/^https?:$/.test(location.protocol)?new URL('.',location.href).href:(UPDATE_URL?UPDATE_URL.replace(/[^/]*$/,''):'');
 S.schema??=SCHEMA;
 function newsHTML(list,cur){return list.map(n=>`<h3>${esc(n.t)} <span class="mono">v${n.v} · ${esc(n.d)}</span>${n.v===cur?' <span class="now">You have this</span>':''}</h3><ul>${n.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
@@ -2928,6 +3391,13 @@ async function gradedPanel(c,ver,load){const el=$('#zGraded');if(!el)return;
 // The card view takes the Pokémon's type colour. Trainers, and cards without a type, keep the binder's colour
 const TCOL={Grass:'#3a7d1e',Fire:'#b8361a',Water:'#1f63b5',Lightning:'#8a6d00',Psychic:'#7b3b9c',Fighting:'#8c4a1c',Darkness:'#34404a',Metal:'#56636d',Fairy:'#b03a7a',Dragon:'#7a6514',Colorless:'#5f6368'};
 const TYPEQ=new Set();
+// v39: the type saved on a pocket (s.ty), for the overview's type colours. Energy and Trainers get their own colour.
+const TYCOL={...TCOL,Trainer:'#8a8f96',Energy:'#c9a227'};
+function tyKey(c){if(!c)return'';if(c.type==='Energy')return'Energy';if(c.type==='Trainer')return'Trainer';return typeOf(c)}
+// Types learned on this device, by card: kept in memory only, so learning them never changes a binder (no saves, no sync).
+// A pocket's saved s.ty (from a share link or an import) is used first.
+const TYM=new Map();const tyOf=s=>s?.ty||(s?.c&&TYM.get(s.c))||'';
+function fillTy(slots){let ch=false;for(const s of slots){if(!s?.c||s.ty||TYM.has(s.c))continue;const t=tyKey(CARDS.get(s.c));if(t&&TYS.has(t)){TYM.set(s.c,t);ch=true}}return ch}
 function typeOf(c){if(!c||c.type==='Trainer')return'';const t=arr(c.ty).find(x=>TCOL[x]);if(t)return t;if(c.type==='Energy'){const m=/^(?:Basic\s+)?(\w+)\s+Energy/i.exec(c.name||''),k=m&&m[1][0].toUpperCase()+m[1].slice(1).toLowerCase();if(k&&TCOL[k])return k}return''}
 // Cards saved before v37 don't know their type: look it up once, the first time the card is opened
 async function ensureType(c){if(c.ty||c.reg||isReg(c.id)||c.type==='Trainer'||TYPEQ.has(c.id))return false;TYPEQ.add(c.id);
@@ -2936,7 +3406,7 @@ function zoomTint(c){const d=$('#dlgZoom'),t=typeOf(c),col=t?TCOL[t]:'';if(col){
 
 // Condition, date bought, price paid and notes, for a pocket (raw conditions only) or a Collection copy (graded too)
 // Function declarations here: other files can draw these before this one has run
-function detFields(e,coll,nid){const CONDS=[['NM','Near Mint'],['LP','Lightly Played'],['MP','Moderately Played'],['HP','Heavily Played'],['DMG','Damaged']],cs=coll?[...CONDS,['G','Graded']]:CONDS,cur=e.cond||'',odd=cur&&!cs.some(x=>x[0]===cur);
+function detFields(e,coll,nid){const CONDS=[['NM','Near Mint'],['LP','Lightly Played'],['MP','Moderately Played'],['HP','Heavily Played'],['DMG','Damaged']],cs=coll?[...CONDS,['G','Graded'],['S','Sealed']]:CONDS,cur=e.cond||'',odd=cur&&!cs.some(x=>x[0]===cur);
  return`<div class="cdet"${coll?` data-coll-id="${esc(e.id)}"`:''}><label>Condition<select data-sf="cond"><option value="">Not set</option>${cs.map(([k,n])=>`<option value="${k}"${cur===k?' selected':''}>${k==='G'?n:`${k} · ${n}`}</option>`).join('')}${odd?`<option value="${esc(cur)}" selected>${esc(cur)}</option>`:''}</select></label>
  <label>Date bought<input type="date" data-sf="date" value="${esc(e.date||'')}"></label><label>Price paid<input data-sf="paid" inputmode="decimal" maxlength="12" placeholder="$0.00" value="${esc(e.paid||'')}"></label>
  ${coll?`<label class="cgr"${cur==='G'?'':' hidden'}>Company and grade<input data-sf="gr" maxlength="40" placeholder="PSA 10" value="${esc(e.gr||'')}"></label>`:''}<label class="cn">Notes<textarea${nid?` id="${nid}"`:''} data-sf="n" rows="2" placeholder="Where you got it, anything else">${esc(e.n||'')}</textarea></label></div>`}
@@ -2955,11 +3425,20 @@ function verName(v){return verOk(v)?VAR[v]||'':''}
 function collAdd(cid,v,quiet){const e={id:uid(),c:cid,v:verOk(v)?v:'',t:Date.now()};COLL().push(e);const k=skey(cid,e.v);if(e.v&&S.status[k]!=='h')S.status[k]='h';save();
  if(!quiet)toast('Added to your Collection',{label:'Undo',fn:()=>{const i=COLL().indexOf(e);if(i>=0)COLL().splice(i,1);save();zoomRefresh();renderHome?.();if($('#dlgColl').open)renderColl()}});return e}
 // Cards marked Own that no binder holds and the Collection doesn't have yet
-function loose(){const inB=new Set(),inC=new Set(COLL().map(e=>skey(e.c,e.v)));for(const b of S.binders)for(const s of b.slots||[])if(s?.c)inB.add(skey(s.c,vkey(s)));
+function loose(){const inB=new Set(),inC=new Set(COLL().map(e=>skey(e.c,e.v)));for(const b of S.binders)for(const s of b.slots||[])if(s?.c){inB.add(skey(s.c,vkey(s)));const h=heldOf(s);if(h)inB.add(skey(h.c,h.v||defVar(CARDS.get(h.c))))}   // v39: a copy held in a pocket for now is in a binder too
  return Object.keys(S.status).filter(k=>S.status[k]==='h'&&!inB.has(k)&&!inC.has(k)&&verOk(k.slice(k.indexOf('|')+1)))}
+// v39: owned card versions with no home: marked Own, in no pocket (planned or held for now), and not a graded or sealed Collection copy.
+// Ungraded Collection copies still count: the Collection is where cards wait for a binder. Cached until the next save.
+function homeless(){if(HMEMO)return HMEMO;const inB=new Set(),ex=new Set();for(const b of S.binders)for(const s of b.slots||[])if(s?.c){inB.add(skey(s.c,vkey(s)));const h=heldOf(s);if(h)inB.add(skey(h.c,h.v||defVar(CARDS.get(h.c))))}
+ for(const e of COLL())if(e?.c&&(e.cond==='G'||e.cond==='S'))ex.add(skey(e.c,e.v));const o=new Set();for(const k of Object.keys(S.status))if(S.status[k]==='h'&&!inB.has(k)&&!ex.has(k)&&verOk(k.slice(k.indexOf('|')+1)))o.add(k);return HMEMO=o}
+const nobOf=(c,vs)=>{const H=homeless();return vs.filter(v=>H.has(skey(c.id,v)))};
+function nobLine(c,vs,s,ce){if(s)return'';const l=nobOf(c,vs);if(!l.length)return'';const inC=COLL().some(e=>e.c===c.id&&l.includes(e.v));
+ return`<div class="nobl" role="note"><b>${inC?'In your Collection, but not in a binder':'You own this, but it isn\'t in a binder'}</b><span>${l.map(v=>esc(verName(v)||VAR[v]||v)).join(', ')}</span><button type="button" data-zadd="${esc(l[0])}">${pickOn()?'Put here':'Add to binder'}</button>${!inC&&collable(l[0])?`<button type="button" data-zcoll="${esc(l[0])}">+ Collection</button>`:''}</div>`}
 function fanIcon(){return'<svg class="cofan" viewBox="0 0 32 32" aria-hidden="true"><rect x="9.5" y="4.5" width="13" height="19" rx="2.2" transform="rotate(-20 16 27)"/><rect x="9.5" y="4.5" width="13" height="19" rx="2.2" transform="rotate(-2 16 27)"/><rect x="9.5" y="4.5" width="13" height="19" rx="2.2" transform="rotate(17 16 27)"/></svg>'}
-function collTile(){const n=COLL().length;return`<button type="button" class="hb hcoll" data-coll>${fanIcon()}<span class="tx"><b>Collection</b><small>${n?`${n.toLocaleString()} card${n===1?'':'s'} not in a binder`:'Cards you own that aren\'t in a binder'}</small></span>${ICO('r')}</button>`}
-$('#hgrid').addEventListener('click',e=>{if(e.target.closest('[data-coll]'))openColl()});
+function collTile(){const n=COLL().length;return`<button type="button" class="hb hcoll" data-coll>${fanIcon()}<span class="tx"><b>Collection</b><small>${n?`${n.toLocaleString()} card${n===1?'':'s'} not in a binder`:'Cards you own that aren\'t in a binder'}${(h=>h?` · <b class="nobn" data-nobgo>${h.toLocaleString()} need${h===1?'s':''} a binder</b>`:'')(homeless().size)}</small></span>${ICO('r')}</button>`}
+$('#hgrid').addEventListener('click',e=>{if(e.target.closest('[data-nobgo]')){e.stopPropagation();nobGo();return}if(e.target.closest('[data-coll]'))openColl()});
+// the Binders page count opens the Plan page showing just those cards
+function nobGo(){const F=PS();F.show='nob';HOME=false;save();setMode('plan')}
 
 let COLIM={},COFL=null;const COSTEP=60;
 const coName=(c,id)=>c?c.name:'Loading…';
@@ -3059,10 +3538,10 @@ async function zoomRender(){const it=ZL.list[ZL.i];const b=B();let cid=it.cid,v=
  const inb=vw?0:(b?.slots||[]).filter(x=>x?.c===c.id).length,extra=(c.reg?regRows(c):'')+(inb&&!ce&&(!s||inb>1)?`<dt>In binder</dt><dd>${inb}× in ${esc(b.name)}</dd>`:'');
  const cps=vw?'':copiesHtml(c,ce?null:b,ce);
  $('#zInfo').innerHTML=`${c.reg?`<span class="rgb ${c.reg}${isExcl(c)?' x':''}">${esc(REGN[c.reg])}${xFlag(c)}</span>`:''}<h2>${skb('mon',c.name)}</h2><p class="zsub">${skb('set',c.setName)}${c.num==='—'?'':' #'+esc(c.num)}${c.rarity?`, ${esc(c.rarity)}`:''}${c.dex.length?` · No. ${esc(String(c.dex[0]).padStart(4,'0'))}`:''}${artOf(c)?`<br>Art by ${skb('artist',artOf(c))}`:''}</p>
- <table class="vtab"><tbody>${rows}</tbody></table>${extra?`<dl>${extra}</dl>`:''}${s&&!vw?holdHtml(s,c):''}${cps}${c.reg?regActs(c):''}
+ <table class="vtab"><tbody>${rows}</tbody></table>${extra?`<dl>${extra}</dl>`:''}${s&&!vw?holdHtml(s,c):''}${vw?'':nobLine(c,vs,s,ce)}${cps}${c.reg?regActs(c):''}
  ${s?`${detFields(s,false,'zNote')}<button type="button" class="zmore" data-zmore>More: sources, known errors, gaps</button>`:ce?detFields(ce,true):vw?'':`<p class="small">${pickOn()?`Put here puts that version into pocket ${PICK.i+1}`:`+ Add puts that version into ${addSel()!=null?'the selected':'the next empty'} pocket of ${esc(b?.name||'your binder')}${S.ins?' (insert mode)':''}`}.</p>`}
  ${vw?'':'<h3 class="sub">Price history</h3><div class="chart" id="zChart"></div>\n <h3 class="sub">Graded prices</h3><div id="zGraded"></div>'}
- <p class="small" style="margin-bottom:0">${webUrl(c.url)?`<a href="${esc(c.url)}">TCGplayer</a> · `:''}<a href="https://bulbapedia.bulbagarden.net/w/index.php?search=${encodeURIComponent(c.name+' '+c.setName+' '+c.num)}">Bulbapedia</a>${vw?'':` · ${ZL.i+1} of ${ZL.list.length}`}</p>`;if(!vw){cardChart(c);gradedPanel(c,s?s.v:ce?ce.v||pickBest(c):v||pickBest(c),false)}
+ <p class="small" style="margin-bottom:0">${webUrl(c.url)?`<a href="${esc(c.url)}">TCGplayer</a> · `:''}<a href="${esc(ebayUrl(c))}" target="_blank" rel="noopener" data-ebay>Search eBay</a> · <a href="https://bulbapedia.bulbagarden.net/w/index.php?search=${encodeURIComponent(c.name+' '+c.setName+' '+c.num)}">Bulbapedia</a>${vw?'':` · ${ZL.i+1} of ${ZL.list.length}`}</p>`;if(!vw){cardChart(c);gradedPanel(c,s?s.v:ce?ce.v||pickBest(c):v||pickBest(c),false)}
  $('#zActs').innerHTML=ce?`<button type="button" data-zcdel>Remove from Collection</button>`:s?`<button type="button" data-zmove>Move</button><button type="button" data-zrep>Replace</button><button type="button" data-zdel="pocket">Remove</button>`:inb?`<button type="button" data-zdel="all">Remove from binder${inb>1?` (all ${inb})`:''}</button>`:'';
  $('#zPrev').disabled=ZL.i===0;$('#zNext').disabled=ZL.i>=ZL.list.length-1}
 function zoomStep(d){if(!ZL)return;const n=ZL.i+d;if(n<0||n>=ZL.list.length)return;ZL.i=n;zoomRender();const it=ZL.list[n];if(it.pocket!=null){const b=B();goTo(b,it.pocket);renderStage();renderSlot()}}
@@ -3092,6 +3571,12 @@ if(!S.binders.length){const b={id:uid(),name:'My binder',mode:'custom',rows:3,co
 if(S.mode!=='plan')S.mode='binders';applyTheme();render();navUI();if(S.mode==='plan')setMode('plan');
 loadSets().then(()=>{fillSetSelect($('#qset'),true);fillSetSelect($('#bSet'));if(S.mode==='plan')renderPlan()}).catch(()=>{$('#hint').insertAdjacentHTML('afterbegin',`<div class="empty-hint"><p><b>Can't reach the card sites from here.</b> If this page is open in a preview pane (like inside the Claude app), download the file and open it in Chrome, Edge or Firefox. Preview panes block outside websites. Otherwise, check your internet connection.</p></div>`)});
 setTimeout(loadErrors,1500);
+
+// v39: search eBay for this card: name, number (with the set's total when the number is plain digits) and set; Japanese or Chinese for regional cards
+function ebayQ(c){if(!c)return'';let n=String(c.full&&c.full.includes('/')?c.full:c.num||'').trim();if(n==='—')n='';
+ if(/^\d+$/.test(n)&&!c.reg){const t=arr(SETS).find(s=>s.id===c.set)?.printedTotal;if(t)n=`${n}/${t}`}
+ return[c.name,n,c.setName,c.reg==='ja'?'Japanese':c.reg==='zh'?'Chinese':''].filter(Boolean).join(' ').replace(/\s+/g,' ').trim()}
+const ebayUrl=c=>'https://www.ebay.com/sch/i.html?_nkw='+encodeURIComponent(ebayQ(c));
 /* ---------- v24: accounts and cloud sync (Firebase). Binders stay on the device first; changes sync within a few seconds. ---------- */
 const FB_CFG={apiKey:'AIzaSyCWhuRmn-PF5dCzGPCGmMl6MuH4Dyf9JCU',authDomain:'binder-planner-c9afe.firebaseapp.com',projectId:'binder-planner-c9afe',storageBucket:'binder-planner-c9afe.firebasestorage.app',messagingSenderId:'1055017111713',appId:'1:1055017111713:web:feb6abca215954d630a0e0'};
 const SYNC_KEYS=['pref','img','fam','theme','cats','mpre','mpreDef','xov','chProg','grey','rimg','shell','show','glow','shelf','friends','shares','coll'];
@@ -3114,10 +3599,15 @@ async function loadBase(){BASE.clear();try{for(const [k,v] of await DB.entries('
 /* three-way merge: keep each side's change to a different field or pocket; null when both changed the same one differently */
 function merge3(bj,lj,rj){let b,l,r;try{b=JSON.parse(bj);l=JSON.parse(lj);r=JSON.parse(rj)}catch(e){return null}const J=JSON.stringify;const out={};
  const pick=(bv,lv,rv)=>{const B=J(bv),L=J(lv),R=J(rv);if(L===B)return[true,rv];if(R===B||R===L)return[true,lv];return[false]};
- for(const k of new Set([...Object.keys(b),...Object.keys(l),...Object.keys(r)])){if(k==='slots'||k==='at')continue;const x=pick(b[k],l[k],r[k]);if(!x[0])return null;if(x[1]!==undefined)out[k]=x[1]}
+ for(const k of new Set([...Object.keys(b),...Object.keys(l),...Object.keys(r)])){if(k==='slots'||k==='at'||k==='ch')continue;const x=pick(b[k],l[k],r[k]);if(!x[0])return null;if(x[1]!==undefined)out[k]=x[1]}
  const bs=b.slots||[],ls=l.slots||[],rs=r.slots||[],n=Math.max(bs.length,ls.length,rs.length),sl=[];
  for(let i=0;i<n;i++){const x=pick(bs[i]??null,ls[i]??null,rs[i]??null);if(!x[0])return null;sl.push(x[1]??null)}
- while(sl.length>Math.max(ls.length,rs.length)&&sl[sl.length-1]===null)sl.pop();out.slots=sl;return out}
+ while(sl.length>Math.max(ls.length,rs.length)&&sl[sl.length-1]===null)sl.pop();out.slots=sl;
+ // v39: chapters merge one by one, so two devices editing different chapters don't make a copy of the binder
+ if(b.ch!==undefined||l.ch!==undefined||r.ch!==undefined){if(l.ch===r.ch){if(l.ch)out.ch=l.ch}else{const M=s=>new Map(cleanChapters(s||'[]').map(c=>[c.id,c])),B=M(b.ch),L=M(l.ch),R=M(r.ch),v=[];
+  for(const id of new Set([...L.keys(),...R.keys()])){const x=pick(B.get(id),L.get(id),R.get(id));if(!x[0])return null;if(x[1]!==undefined)v.push(x[1])}
+  const c=cleanChapters(v);if(c.length)out.ch=JSON.stringify(c)}}
+ return out}
 function loadFBX(){if(window.FBX)return Promise.resolve(window.FBX);return new Promise((res,rej)=>{const s=document.createElement('script');s.src=APP_BASE+'fb.js?v='+APP_VER;s.async=true;
  const t=setTimeout(()=>rej(new Error('timeout')),20000);addEventListener('fbx-ready',()=>{clearTimeout(t);res(window.FBX)},{once:true});s.onerror=()=>{clearTimeout(t);rej(new Error('Couldn\'t load the sign-in code. Check your connection.'))};document.head.append(s)})}
 function fbInit(){if(AUTH)return Promise.resolve();return FBINIT??=fbStart().catch(e=>{FBINIT=null;throw e})}
@@ -3253,7 +3743,7 @@ let SHERR='',SHQ=Promise.resolve(),SHB=null;
 const shUrl=id=>APP_BASE+'#b/'+id,prUrl=n=>APP_BASE+'#u/'+n;
 const newCode=()=>[...crypto.getRandomValues(new Uint8Array(20))].map(x=>'abcdefghijkmnopqrstuvwxyz23456789'[x%33]).join('');
 function sharePack(b,own){let n=b.slots.length;while(n&&!filled(b.slots[n-1]))n--;
- return{name:b.name,rows:b.rows,cols:b.cols,ds:b.ds,sheets:b.sheets,tpl:b.tpl||'',color:binCol(b),own,slots:b.slots.slice(0,n).map(s=>{if(!filled(s))return null;const o={};for(const k of['c','v','x','vl','d'])if(s[k])o[k]=s[k];if(!s.c&&s.t)o.t=s.t;if(own&&isOwn(s))o.o=true;return o})}}
+ return{name:b.name,rows:b.rows,cols:b.cols,ds:b.ds,sheets:b.sheets,tpl:b.tpl||'',color:binCol(b),...(b.th?{th:b.th}:{}),...(b.em?{em:b.em}:{}),...(b.ch?{ch:b.ch}:{}),own,slots:b.slots.slice(0,n).map(s=>{if(!filled(s))return null;const o={};for(const k of['c','v','x','vl','d','ty'])if(s[k])o[k]=s[k];if(!s.c&&s.t)o.t=s.t;if(own&&isOwn(s))o.o=true;return o})}}
 async function pushShares(){if(!linked()||!USER||USER.uid!==S.sy.uid)return;const sp=S.sy.sp??={},on=S.binders.map(b=>[b,shareOf(b)]).filter(x=>x[1]),ids=new Set(on.map(x=>x[1].id));SHERR='';
  try{
   for(const[b,sh]of on){const j=JSON.stringify(sharePack(b,sh.own)),h=hstr(j);if(sp[sh.id]===h)continue;if(j.length>300000&&new Blob([j]).size>900000){SHERR=`"${b.name}" is too big to share (over 900 KB).`;continue}
@@ -3315,8 +3805,8 @@ function vPocket(i,s){if(!filled(s))return'<div class="pk empty"></div>';const c
  return`<div class="pk" data-vi="${i}" tabindex="0" role="button" aria-label="${esc(t||'Card')}${s.o?', owned':''}">${inner}${c?verBadge(c,s):''}${s.o?'<span class="own on" aria-hidden="true"><i>✓</i></span>':''}</div>`}
 async function renderView(){const V=VIEW,b=V?.b;if(!b)return;const L=spreads(b);b.at=Math.max(0,Math.min(b.at,L.length-1));const cur=L[b.at],P=per(b),sp=$('#vspread'),real=cur.filter(Boolean);
  for(const[k,v]of[['rows',b.rows],['cols',b.cols],['nf',cur.length],['top','26px']])sp.parentNode.style.setProperty('--'+k,v);sp.style.gridTemplateColumns=`repeat(${cur.length},minmax(0,1fr))`;
- const draw=()=>{sp.innerHTML=cur.map(f=>f?`<div class="face">${b.slots.slice((f-1)*P,f*P).map((s,k)=>vPocket((f-1)*P+k,s)).join('')}<span class="fl">Page ${f}</span></div>`:'<div class="face blank" aria-hidden="true"></div>').join('');watchImgs(sp)};draw();
- const n=b.slots.filter(filled),o=n.filter(s=>s.o).length;$('#vWhere').innerHTML=`${real.length>1?`Pages ${real[0]}–${real[1]}`:`Page ${real[0]}`} <small>of ${faces(b)}</small>`;$('#vInfo').textContent=`${n.length.toLocaleString()} cards${V.own?`, ${o.toLocaleString()} owned`:''}`;$('#vPrev').disabled=!b.at;$('#vNext').disabled=b.at>=L.length-1;
+ const draw=()=>{sp.innerHTML=cur.map(f=>f?`<div class="face"${faceAttr(b,f)}>${b.slots.slice((f-1)*P,f*P).map((s,k)=>vPocket((f-1)*P+k,s)).join('')}<span class="fl">Page ${f}</span></div>`:'<div class="face blank" aria-hidden="true"></div>').join('');watchImgs(sp)};draw();
+ const n=b.slots.filter(filled),o=n.filter(s=>s.o).length;{const ch=chapterAt(b,real.at(-1));$('#vWhere').innerHTML=`${real.length>1?`Pages ${real[0]}–${real[1]}`:`Page ${real[0]}`} <small>of ${faces(b)}${ch?' · '+esc(ch.n):''}</small>`}$('#vInfo').textContent=`${n.length.toLocaleString()} cards${V.own?`, ${o.toLocaleString()} owned`:''}`;$('#vPrev').disabled=!b.at;$('#vNext').disabled=b.at>=L.length-1;
  const on=b.slots.slice((real[0]-1)*P,real.at(-1)*P).filter(Boolean),ids=on.map(s=>s.c).filter(Boolean),at=b.at;if(on.some(s=>s.d)&&!SPECIES)await loadSpecies().catch(()=>{});
  await ensureCards(ids);await ensureThumbs(ids.map(i=>CARDS.get(i)?.set));if(VIEW===V&&b.at===at)draw()}
 function viewFlip(d){if(!VIEW?.b)return;VIEW.b.at+=d;renderView();$('#vBody').scrollTop=0}
