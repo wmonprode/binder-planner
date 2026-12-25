@@ -72,6 +72,14 @@ service cloud.firestore {
           && request.resource.data.j is string && request.resource.data.j.size() < 1000000
           && request.resource.data.rev is int;
       }
+      // v41: the pictures of your own themes, so your other devices have them. Only you can read these; a public theme is a copy in shared/.
+      match /themes/{tid} {
+        allow read, delete: if isMe(uid);
+        allow create, update: if isMe(uid) && tid.matches('^my-[a-z0-9]{10}$')
+          && request.resource.data.keys().hasOnly(['d', 'at'])
+          && request.resource.data.d is string && request.resource.data.d.size() < 420000
+          && request.resource.data.at is int;
+      }
       // marks (owned / wanted) and settings.
       match /data/{docId} {
         allow read, delete: if isMe(uid) && docId in ['marks', 'settings'];
