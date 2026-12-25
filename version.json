@@ -37,7 +37,8 @@
     "Fixed: marking many cards as owned left the For now card and its Goal tag in the pocket. Putting a different card in a pocket no longer keeps the old card's note.",
     "Fixed: pressing Undo twice put a card back twice, and a message with an Undo button kept blocking what was under it after it had faded. Swapping two cards, Move to # and Insert blank can now be undone.",
     "Fixed: a theme or colour chosen while rebuilding a master set was ignored, a promo set at the Base set level came out empty, and page ranges like 1 - 4 or 1–4 weren't understood when printing.",
-    "Smoother: the page is no longer drawn again when your iPhone's address bar slides away, sorting every card by price is about five times faster, and price charts work with a finger."
+    "Smoother: the page is no longer drawn again when your iPhone's address bar slides away, sorting every card by price is about five times faster, and price charts work with a finger.",
+    "41.01: on iPhones with the planner on the home screen, nothing slides under the clock and battery any more."
    ]
   },
   {
